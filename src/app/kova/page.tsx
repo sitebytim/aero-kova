@@ -1,0 +1,74 @@
+import Link from "next/link";
+import { KovaNav, PagePills } from "@/components/KovaNav";
+import { MemberGate } from "@/components/MemberGate";
+import { ClubBackground } from "@/components/ClubBackground";
+import { currentMember } from "@/lib/auth";
+import { canAccessMemberArea } from "@/lib/authz";
+
+export const dynamic = "force-dynamic";
+
+const memberSections = [
+  ["members", "Members", "The members-only directory shell. Member records stay private until the J:-only database is wired."],
+  ["member-settings", "Member settings", "Bio, Threads contact and account settings belong here for signed-in members."],
+  ["contributions", "Contributions", "Pledges and contributions are recorded by the desk; no public totals are invented here."],
+  ["services-work", "Services & Work", "Member services and work routes are arranged through the club desk and committee rules."],
+  ["prize-pool", "Prize Pool", "Browse the open catalogue in baubles; exchange remains members-only."],
+  ["redemptions", "Redemptions", "Redemption records appear only for the signed-in member once the database is connected."],
+  ["points-ledger", "Points Ledger", "Bauble rewards are threshold-based and ledgered privately for each member."],
+  ["directory", "Kova directory", "A privacy-safe directory for members, with Threads contact only where a member provides it."],
+] as const;
+
+export default async function KovaPage() {
+  const member = await currentMember();
+  const signedIn = canAccessMemberArea(member);
+
+  return (
+    <>
+      <section className="kova-hero" aria-labelledby="kova-title">
+        <div className="kova-hero-scene" aria-hidden="true"><ClubBackground variant="kova" /></div>
+        <div className="kova-hero-copy">
+          <p className="eyebrow eyebrow--gold">AERO &amp; KOVA · KOVA — MEMBERS ONLY</p>
+          <p className="kova-wordmark kova-wordmark--large">KovΛ</p>
+          <h1 id="kova-title">Kova, after dark.</h1>
+          <p className="hero-lede">
+            {signedIn
+              ? `Welcome, ${member.name}. The club side is quiet, member-led and arranged through the desk.`
+              : "A members' club, presented quietly. The catalogue is open; the exchange, directory and ledger are for members."}
+          </p>
+          <div className="kova-ctas" aria-label="Kova actions">
+            <Link href="/register" className="pill pill--gold">+ Register member</Link>
+            <Link href="#contributions" className="pill pill--white">+ Log contribution</Link>
+            <Link href="#services-work" className="pill">Services &amp; work</Link>
+            <Link href="/vitrine" className="pill">◇ Service Vitrine</Link>
+            <Link href="/#apple" className="pill">Browse prize pool</Link>
+            <Link href="#directory" className="pill">Kova directory</Link>
+          </div>
+        </div>
+      </section>
+
+      <KovaNav active="Overview" />
+      <PagePills label="ALSO IN" links={[["◆ Shop", "/"], ["Aero", "/aero"], ["◇ Service Vitrine", "/vitrine"]]} />
+      <PagePills label="ON THIS PAGE" links={[["Overview", "#overview"], ["Members", "#members"], ["Prize Pool", "#prize-pool"], ["Points Ledger", "#points-ledger"]]} />
+
+      <section className="members-banner" id="overview" aria-label="Members banner">
+        <span>✦ Members</span>
+        <p>{signedIn ? "You are signed in to the Kova shell." : "Register or log in below to enter the Kova shell. Private records are never shown publicly."}</p>
+        <nav aria-label="Breadcrumb"><Link href="/">Shop</Link><span aria-hidden="true">›</span><span aria-current="page">Kova</span></nav>
+      </section>
+
+      {!signedIn && <MemberGate mode="register" />}
+
+      <section className="member-sections" aria-label="Kova member sections">
+        {memberSections.map(([id, title, copy]) => (
+          <article className="member-section" id={id} key={id}>
+            <p className="eyebrow eyebrow--gold">KOVΛ</p>
+            <h2>{title}</h2>
+            <p>{copy}</p>
+            {id === "prize-pool" && <Link href="/" className="pill pill--gold">Browse catalogue</Link>}
+            {id === "services-work" && <Link href="/vitrine" className="pill">◇ Service Vitrine</Link>}
+          </article>
+        ))}
+      </section>
+    </>
+  );
+}

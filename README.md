@@ -1,2 +1,154 @@
-# aero-kova
-aero-kova club app
+# Aero & Kova
+
+Standalone foundation for **Aero & Kova**, Allen's project: Aero is the travel
+side, Kova is the members' club side. The public Shop/catalogue is the open
+front door, Aero stays behind the staged fundraising ladder, and Kova stays
+behind a members gate.
+
+> **Ownership and tooling note.** Aero & Kova is Allen's project. Muse is
+> Meta's development tool/assistant, used here to edit and write code under
+> Allen's oversight. Muse/Meta is not the club operator or owner. This
+> repository is MIT-licensed (see `LICENSE`); keeping the repository private
+> is a separate access decision from the licence on the code.
+
+This is a foundation, not the finished migration. The Muse space remains the
+working prototype/reference until this standalone version is verified on
+Allen's PC.
+
+## What is in this foundation
+
+- Next.js + TypeScript app with the original dark, soft-club design language:
+  deeper blacks, Quicksand/Comfortaa/Noto Sans TC, the developed three-segment Shop/Aero/Kova switcher shell, animated
+  Three.js gold ring and sky-blue glass octahedron gem heroes, retained
+  **KovΛ** wordmark, transparent catalogue category box over the Shop hero,
+  sectioned catalogue, grouped Kova navigation/site map, member-gate sheet
+  with honest Threads-unavailable state, and Service Vitrine host layout. The SVG
+  emblem is the WebGL fallback; reduced-motion visitors get a still frame.
+- Full public catalogue: 38 cards — Apple 18, Jewelry 4, Stream Gear 1,
+  Urban Merch 15 — with Apple sub-filters (All / iPhone / iPad / Mac /
+  AirPods / Watch / Pencil / Home) plus MacBook/Desktop, Jewelry filters, image-first minimal cards
+  (photo, name, baubles), and details/galleries only after tapping a card.
+  Brand goods are **baubles-only** in public: no yen prices and no
+  supplier/brand purchase links are rendered or returned by the public API.
+- Product photos: 51 Allen-supplied product photos optimized to WebP, plus
+  emblem design previews reused for Urban Merch and the missing Apple Watch
+  Ultra 4 photo. Because the GitHub snapshot connector accepts UTF-8 files
+  only, photos are stored as base64 text bundles in `assets/catalogue/` and
+  materialized into `public/catalogue/` by `npm run assets:materialize`
+  (also run automatically before `dev`, `build`, and `start`). Generated
+  WebP files are gitignored; the bundles are the repository source.
+- Catalogue exclusions are deliberate: catalog-v2 cake/coffret are not
+  site-listed yet, so they are not in the public seed; tapered K18 hoops are
+  shown held/unpriced pending exact model confirmation. Administrator
+  sourcing records still import through a separate private script in
+  Allen's environment only.
+- Aero staged fundraising lock: ¥50,000 / ¥500,000 / ¥1,000,000 / ¥5,000,000,
+  starting at ¥0 raised, with no paid bookings.
+- Email/password member registration and login with server-side sessions.
+  Signed-out visitors cannot access member data; ordinary members cannot
+  access administrator routes. Threads quick login is shown only as an honest unavailable panel in the
+  standalone gate; there is no fake OAuth. Genuine
+  Meta/Threads OAuth needs a Meta developer app, an approved domain and
+  redirect URI, and credentials configured outside this repo.
+- Service Vitrine member shell with private interest registration
+  (one record per member, visible to that member and administrators).
+- Administrator shell behind founder/appointee role checks. Supplier links,
+  yen costs, stock and trade notes live only in `administrator_*` tables and
+  must never be selected by public queries or committed to this repo.
+- PostgreSQL schema for members, identities, sessions, catalogue
+  items/variants, contributions, bauble transactions, redemptions,
+  fundraising, vitrine interests, and administrator B2B records/hubs.
+- Health endpoint at `/api/health` and tests covering public catalogue
+  privacy, fundraising stage logic, and auth boundaries.
+
+## Run locally on Allen's PC (J:-only, no Docker)
+
+Allen's Windows PC keeps this project and its tooling on the J: drive.
+Docker is not the local route because Docker Desktop auto-installs to C:.
+Use portable Node from J: instead; nothing in this launch needs a C: install.
+
+Current local layout:
+
+```text
+J:\simbytim\aero-kova
+J:\simbytim\node-portable\node-v24.18.0-win-x64
+J:\simbytim\.npm-cache
+J:\simbytim\.tmp
+```
+
+To pull the latest `standalone-foundation`, rebuild and restart, stop the old
+server with Ctrl+C, then run in PowerShell:
+
+```powershell
+Set-Location J:\simbytim\aero-kova
+$env:Path = "J:\simbytim\node-portable\node-v24.18.0-win-x64;$env:Path"
+$env:npm_config_cache = "J:\simbytim\.npm-cache"
+$env:TEMP = "J:\simbytim\.tmp"
+$env:TMP = "J:\simbytim\.tmp"
+New-Item -ItemType Directory -Force $env:TEMP | Out-Null
+
+git pull origin standalone-foundation
+npm ci
+npm run build
+npm start
+```
+
+Open <http://localhost:3000>. Health check:
+<http://localhost:3000/api/health>. Leave PowerShell open while the site is
+running; Ctrl+C stops it.
+
+The public Shop/catalogue and the 3JS heroes run without a database. Member
+login, administrator records and other private data still need the J:-only
+database wiring; do not put secrets or private records in this repository.
+When that database is configured through a local `.env` on J:, the existing
+scripts are:
+
+```powershell
+npm run db:migrate
+npm run db:seed
+```
+
+Create/promote the founder administrator only from local environment values
+in Allen's environment, never from committed values.
+
+## Verify
+
+```sh
+npm test
+npm run typecheck
+npm run lint
+npm run build
+```
+
+## Backup and restore
+
+Back up before real members rely on the local database, and test a restore.
+Keep backups encrypted and off-PC as well as on J:. Never commit backups,
+`.env`, member exports, session data, or administrator sourcing records.
+The exact backup command depends on the J:-only database wiring chosen for
+Allen's PC and will be documented with that wiring.
+
+## Security checklist before any tunnel or public link
+
+- [ ] Repository stays private; no secrets, exports, or B2B sourcing data in Git history.
+- [ ] `.env` uses long random `POSTGRES_PASSWORD` and `SESSION_SECRET`; `APP_ORIGIN` is the real HTTPS origin.
+- [ ] Signed-out, ordinary-member, and administrator paths tested on desktop and phone.
+- [ ] Public catalogue/API checked for yen prices, supplier links, member private fields, and admin status.
+- [ ] Daily database backup plus a weekly off-PC copy; restore tested.
+- [ ] PC sleep/power, J:-only launcher/restart behaviour, firewall, and tunnel/reverse-proxy reviewed.
+- [ ] Legal/operational pages ready before paid bookings or public registration at scale:
+      operator identity/contact, privacy, terms, cancellation/refund, and
+      特定商取引法 display where applicable.
+- [ ] No paid Aero bookings before licensing/stage gates allow them.
+- [ ] Meta/Threads login only after a Meta developer app, approved domain/redirect URI,
+      and credentials are configured; no fake social-login buttons.
+
+## Remaining migration work
+
+1. Apple Watch Ultra 4 and Urban Merch product photography (emblem previews
+   are used until Allen supplies or approves product images).
+2. Private administrator B2B/hub import, appointees, and master-sync tooling.
+3. Members directory, settings, dues/contributions/bauble ledger/redemptions UI.
+4. Service Vitrine v7 imagery, administrator dispatch list/status workflow.
+5. Aero tour content and enquiry flow behind the correct stage/licence gates.
+6. Domain, HTTPS tunnel or hosted deployment, monitoring, and launch checks.

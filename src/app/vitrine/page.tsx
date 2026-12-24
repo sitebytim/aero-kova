@@ -1,0 +1,68 @@
+import Link from "next/link";
+import { ClubBackground } from "@/components/ClubBackground";
+import { KovaNav, PagePills } from "@/components/KovaNav";
+import { currentMember } from "@/lib/auth";
+import { VitrineInterestForm } from "./VitrineInterestForm";
+
+export const dynamic = "force-dynamic";
+
+export default async function VitrinePage() {
+  const member = await currentMember();
+  return (
+    <>
+      <section className="vitrine-hero" aria-labelledby="vitrine-title">
+        <ClubBackground variant="kova" />
+        <div className="vitrine-hero-copy">
+          <p className="eyebrow eyebrow--gold">KOVΛ · SERVICE VITRINE</p>
+          <p className="kova-wordmark kova-wordmark--large">KovΛ</p>
+          <h1 id="vitrine-title" className="brand-heading">Service Vitrine</h1>
+          <p className="hero-lede">Luxurious, mysterious, delightfully corporate.</p>
+          <p>Corporate minimalist display for cocoa butter cream, fragrance, light jewelry accessories, samples and new-member trinkets.</p>
+        </div>
+        <figure className="vitrine-image">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/catalogue/emblem-hero-1.webp" alt="KovΛ gold ring and sky-blue gem emblem" />
+          <figcaption>Steel-and-quartz emblem treatment · KovΛ</figcaption>
+        </figure>
+      </section>
+
+      <KovaNav active="Service Vitrine" />
+      <PagePills label="ALSO IN" links={[["Kova overview", "/kova#overview"], ["◆ Shop", "/"], ["Aero", "/aero"]]} />
+      <PagePills label="ON THIS PAGE" links={[["Host roles", "#host-roles"], ["Certification", "#certification"], ["Register interest", "#register-interest"]]} />
+
+      <section className="host-grid" id="host-roles" aria-label="Vitrine host roles">
+        <article className="host-card host-card--kova">
+          <p className="eyebrow eyebrow--gold">KOVA HOST</p>
+          <h2 className="brand-heading">Membership &amp; pledges</h2>
+          <p>The Kova host looks after membership, pledge interest, pickup verification and the quiet theatre of the counter.</p>
+        </article>
+        <article className="host-card host-card--aero">
+          <p className="eyebrow eyebrow--sky">AERO HOST</p>
+          <h2 className="brand-heading">Travel interest</h2>
+          <p>The Aero host registers travel interest and recruits guides and members, with no paid bookings before licensing and stage gates allow them.</p>
+        </article>
+      </section>
+
+      <section className="panel vitrine-panel" id="certification">
+        <h2 className="brand-heading">Certified before dispatch</h2>
+        <p>Members may register interest in hosting the vitrine and volunteering time toward dues and bauble rewards under committee/desk rules. No rate, threshold, shift or wage is promised here.</p>
+        <p>Volunteers and agents are certified before dispatch, including the food hygiene standard. Bonbons are saved as a sealed welcome gift for new members; espresso is served only where venue licence or a licensed partner covers it.</p>
+      </section>
+
+      <section className="panel vitrine-panel" id="register-interest">
+        <h2 className="brand-heading">Register interest</h2>
+        {member ? (
+          <VitrineInterestForm />
+        ) : (
+          <>
+            <p className="muted">Members only. Sign in to register private interest for the dispatch desk.</p>
+            <div className="hero-actions">
+              <Link href="/login" className="pill pill--gold">Log in</Link>
+              <Link href="/register" className="pill pill--white">Register member</Link>
+            </div>
+          </>
+        )}
+      </section>
+    </>
+  );
+}

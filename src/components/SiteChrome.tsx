@@ -1,0 +1,123 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const SUZURI_URL = "https://suzuri.jp/aero-kova";
+
+function activeArea(pathname: string) {
+  if (pathname === "/") return "shop";
+  if (pathname.startsWith("/aero")) return "aero";
+  return "kova";
+}
+
+export function SiteChrome({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const active = activeArea(pathname);
+  const isKova = active === "kova";
+
+  return (
+    <>
+      <div className="switcher-wrap">
+        <nav className="segment-switcher" aria-label="Aero and Kova areas">
+          <Link href="/" className={active === "shop" ? "segment segment--shop active" : "segment segment--shop"} aria-current={active === "shop" ? "page" : undefined}>
+            <span className="segment-title">◆ Shop</span>
+            <span className="segment-note">Open now · baubles + merch</span>
+          </Link>
+          <Link href="/aero" className={active === "aero" ? "segment segment--aero active" : "segment segment--aero"} aria-current={active === "aero" ? "page" : undefined}>
+            <span className="segment-title">Aero</span>
+            <span className="segment-note">Opening soon · Stage 1 0%</span>
+          </Link>
+          <Link href="/kova" className={active === "kova" ? "segment segment--kova active" : "segment segment--kova"} aria-current={active === "kova" ? "page" : undefined}>
+            <span className="segment-title">✦ Kova</span>
+            <span className="segment-note">Members only</span>
+          </Link>
+        </nav>
+      </div>
+      <main id="top">{children}</main>
+      {isKova ? <KovaFooter /> : <ShopFooter />}
+    </>
+  );
+}
+
+function ShopFooter() {
+  return (
+    <footer className="site-map-footer">
+      <div className="footer-grid">
+        <section>
+          <p className="footer-brand">◆ Shop</p>
+          <h2>Catalogue</h2>
+          <Link href="/#apple">Apple</Link>
+          <Link href="/#stream-gear">Stream Gear</Link>
+          <Link href="/#jewelry">Jewelry</Link>
+          <Link href="/#urban-merch">Urban merch</Link>
+        </section>
+        <section>
+          <p className="footer-brand footer-brand--sky">Aero</p>
+          <h2>Opening soon</h2>
+          <Link href="/aero">Stage 1 · Aero preview</Link>
+          <span>¥0 of ¥50,000 raised</span>
+          <span>Tokyo first · no paid bookings yet</span>
+        </section>
+        <section>
+          <p className="footer-brand footer-brand--gold">✦ KovΛ</p>
+          <h2>Members</h2>
+          <Link href="/register">Become a member</Link>
+          <Link href="/login">Log in</Link>
+          <Link href="/kova">Kova page</Link>
+          <a href={SUZURI_URL} target="_blank" rel="noreferrer">SUZURI shop ↗</a>
+          <span>Community fund · pledge threshold set by the desk</span>
+        </section>
+      </div>
+      <div className="footer-bottom">
+        <span>Aero &amp; Kova · Shop open · Aero opening soon · Kova members only</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+  );
+}
+
+function KovaFooter() {
+  return (
+    <footer className="site-map-footer site-map-footer--kova">
+      <div className="footer-grid">
+        <section>
+          <p className="footer-brand footer-brand--gold">✦ KovΛ</p>
+          <h2>Kova</h2>
+          <Link href="/kova#overview">Overview</Link>
+          <Link href="/kova#members">Members</Link>
+          <Link href="/kova#member-settings">Member settings</Link>
+          <Link href="/register">Register member</Link>
+          <Link href="/login">Log in</Link>
+        </section>
+        <section>
+          <p className="footer-eyebrow">Earn &amp; work</p>
+          <h2>Contribute</h2>
+          <Link href="/kova#contributions">Contributions</Link>
+          <Link href="/kova#services-work">Services &amp; Work</Link>
+          <Link href="/vitrine">◇ Service Vitrine</Link>
+          <Link href="/kova#directory">Kova directory</Link>
+        </section>
+        <section>
+          <p className="footer-eyebrow">Points &amp; prizes</p>
+          <h2>Exchange</h2>
+          <Link href="/kova#prize-pool">Prize Pool</Link>
+          <Link href="/kova#redemptions">Redemptions</Link>
+          <Link href="/kova#points-ledger">Points Ledger</Link>
+          <Link href="/">◆ Shop →</Link>
+          <Link href="/aero">Aero →</Link>
+        </section>
+      </div>
+      <p className="footer-directory">
+        Directory: Kova overview, members, member settings, contributions, services and work,
+        the Service Vitrine, prize pool, redemptions and points ledger sit behind the members
+        gate. The Shop catalogue remains open, Aero remains behind its staged fundraising
+        ladder, and member records are never shown in the public catalogue.
+      </p>
+      <div className="footer-bottom">
+        <span>KovΛ · members only</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+  );
+}
