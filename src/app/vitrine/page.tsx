@@ -4,6 +4,8 @@ import { KovaNav, PagePills } from "@/components/KovaNav";
 import { currentMember } from "@/lib/auth";
 import { VitrineInterestForm } from "./VitrineInterestForm";
 
+import type { Metadata } from "next";
+export const metadata: Metadata = { title: 'KovΛ Service Vitrine', description: 'The KovΛ Service Vitrine: luxurious, mysterious and delightfully corporate, with certified Kova and Aero hosts.', alternates: { canonical: '/vitrine/' }, openGraph: { title: 'KovΛ Service Vitrine', description: 'The KovΛ Service Vitrine: luxurious, mysterious and delightfully corporate, with certified Kova and Aero hosts.', url: '/vitrine/' } };
 export const dynamic = "force-dynamic";
 
 export default async function VitrinePage() {
@@ -21,7 +23,7 @@ export default async function VitrinePage() {
         </div>
         <figure className="vitrine-image">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/catalogue/emblem-hero-1.webp" alt="KovΛ gold ring and sky-blue gem emblem" />
+          <img src={`${process.env.NEXT_PUBLIC_STATIC_BASE_PATH || ""}/catalogue/emblem-hero-1.webp`} alt="KovΛ gold ring and sky-blue gem emblem" />
           <figcaption>Steel-and-quartz emblem treatment · KovΛ</figcaption>
         </figure>
       </section>

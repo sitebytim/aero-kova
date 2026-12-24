@@ -8,6 +8,7 @@ import {
   type PublicCatalogueItem,
 } from "@/lib/catalogue";
 import { Emblem } from "./Emblem";
+import { assetPath } from "@/lib/site";
 
 const SECTION_ORDER = [
   { category: "Apple", id: "apple", title: "Apple" },
@@ -153,7 +154,7 @@ export function Catalogue({ items }: { items: PublicCatalogueItem[] }) {
                   <span className="card-art">
                     {photo ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={photo.src} alt={photo.alt} loading={index < 4 ? "eager" : "lazy"} decoding="async" />
+                      <img src={assetPath(photo.src)} alt={photo.alt} loading={index < 4 ? "eager" : "lazy"} decoding="async" />
                     ) : (
                       <Emblem size={92} />
                     )}
@@ -175,7 +176,7 @@ export function Catalogue({ items }: { items: PublicCatalogueItem[] }) {
             <div className="dialog-art">
               {selectedPhoto ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={selectedPhoto.src} alt={selectedPhoto.alt} decoding="async" />
+                <img src={assetPath(selectedPhoto.src)} alt={selectedPhoto.alt} decoding="async" />
               ) : (
                 <Emblem size={130} />
               )}
@@ -185,7 +186,7 @@ export function Catalogue({ items }: { items: PublicCatalogueItem[] }) {
                 {selected.images.map((photo, index) => (
                   <button key={photo.src} type="button" className={index === photoIndex ? "thumb active" : "thumb"} onClick={() => setPhotoIndex(index)} aria-label={`Show photo ${index + 1} of ${selected.images.length}`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={photo.src} alt="" loading="lazy" decoding="async" />
+                    <img src={assetPath(photo.src)} alt="" loading="lazy" decoding="async" />
                   </button>
                 ))}
               </div>

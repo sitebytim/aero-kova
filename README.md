@@ -152,3 +152,66 @@ Allen's PC and will be documented with that wiring.
 4. Service Vitrine v7 imagery, administrator dispatch list/status workflow.
 5. Aero tour content and enquiry flow behind the correct stage/licence gates.
 6. Domain, HTTPS tunnel or hosted deployment, monitoring, and launch checks.
+
+## Fastest permanent hostname: GitHub Pages static front door
+
+The fastest always-on, off-PC hostname is GitHub Pages. The workflow in
+`.github/workflows/deploy-pages.yml` builds `dist-static/` on every push to
+`main` (and on manual dispatch) and deploys it with the official Pages
+actions. The static bundle contains real prerendered HTML for `/`, `/aero/`,
+`/kova/`, `/vitrine/`, `/login/` and `/register/`, the compiled CSS/JS
+(including the ClubBackground 3JS), catalogue images, `robots.txt`, and
+`sitemap.xml`. It is the public/indexable front door only: member login,
+administrator tools, APIs and the database remain in the full Next.js app,
+and static forms say so honestly instead of faking success.
+
+One-time Allen tap in GitHub: open `sitebytim/aero-kova` → **Settings →
+Pages → Build and deployment → Source: GitHub Actions**. After the workflow
+runs, the permanent project hostname is:
+
+<https://sitebytim.github.io/aero-kova/>
+
+Build the same bundle locally (J:-only portable Node still applies):
+
+```powershell
+$env:STATIC_BASE_PATH = "/aero-kova"
+$env:NEXT_PUBLIC_SITE_URL = "https://sitebytim.github.io/aero-kova"
+npm run build:static
+```
+
+For a root custom domain, rebuild with `STATIC_BASE_PATH=""` and
+`NEXT_PUBLIC_SITE_URL="https://aero-kova.site"`. The checked-in
+`public/robots.txt` and `public/sitemap.xml` already point at the intended
+`https://aero-kova.site/`; the static builder regenerates both for whichever
+site URL is configured, so the GitHub Pages bundle advertises its own sitemap
+until the custom domain is attached.
+
+### Attach aero-kova.site later
+
+`aero-kova.site` is not claimed active here: registration and nameserver
+delegation are Allen's registrar steps. Once the domain resolves, attach it
+in **Settings → Pages → Custom domain**, then at the DNS host add GitHub
+Pages records for the apex domain (`A` records to `185.199.108.153`,
+`185.199.109.153`, `185.199.110.153`, `185.199.111.153`, and the matching
+`AAAA` records `2606:50c0:8000::153`, `2606:50c0:8001::153`,
+`2606:50c0:8002::153`, `2606:50c0:8003::153`) and a `www` `CNAME` to
+`sitebytim.github.io`. Wait for GitHub's DNS check, enable **Enforce HTTPS**,
+then change the workflow's `STATIC_BASE_PATH` to `""` and
+`NEXT_PUBLIC_SITE_URL` to `https://aero-kova.site` and redeploy so canonical,
+robots and sitemap URLs move to the custom domain.
+
+### Search indexing
+
+After Pages is live, confirm `/robots.txt` and `/sitemap.xml` return HTTP 200
+with no `noindex`. Add the property in Google Search Console (URL-prefix for
+the `github.io` hostname first; domain property once `aero-kova.site` DNS is
+under Allen's control) and Bing Webmaster Tools if desired, complete
+verification, submit `sitemap.xml`, then use URL Inspection → Request
+Indexing for the homepage. Check later with `site:sitebytim.github.io/aero-kova`
+or, after cutover, `site:aero-kova.site`.
+
+> Repository privacy note: this repo stays private. GitHub Pages from a
+> private repository depends on the account plan and Pages settings, and a
+> published Pages site is public even when its source repository is private.
+> Do not make the repository public just to enable Pages without Allen's
+> explicit decision.

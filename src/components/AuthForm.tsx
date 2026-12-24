@@ -11,14 +11,15 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
     event.preventDefault();
     setError("");
     const form = new FormData(event.currentTarget);
-    const response = await fetch(`/api/auth/${mode}`, {
+    let response: Response;
+    try { response = await fetch(`${process.env.NEXT_PUBLIC_STATIC_BASE_PATH || ""}/api/auth/${mode}`, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(Object.fromEntries(form.entries())),
-    });
+    }); } catch { setError("Member services are unavailable on this static page. Please use the full Aero & Kova app."); return; }
     const data = await response.json().catch(() => ({}));
     if (!response.ok) {
-      setError(data.error ?? "Something went wrong.");
+      setError(data.error ?? "Member services are unavailable on this static page. Please use the full Aero & Kova app.");
       return;
     }
     router.push("/kova");

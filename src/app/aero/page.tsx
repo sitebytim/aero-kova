@@ -3,6 +3,8 @@ import { ClubBackground } from "@/components/ClubBackground";
 import { fundraisingState } from "@/lib/fundraising";
 import { getPool, query } from "@/lib/db";
 
+import type { Metadata } from "next";
+export const metadata: Metadata = { title: 'Aero — Japan travel preview', description: 'Aero is the travel side of Aero & Kova: Japan, gently, Tokyo first. Preview only behind the staged fundraising ladder; no paid bookings yet.', alternates: { canonical: '/aero/' }, openGraph: { title: 'Aero — Japan travel preview', description: 'Aero is the travel side of Aero & Kova: Japan, gently, Tokyo first. Preview only behind the staged fundraising ladder; no paid bookings yet.', url: '/aero/' } };
 export const dynamic = "force-dynamic";
 
 async function raisedYen(): Promise<number> {

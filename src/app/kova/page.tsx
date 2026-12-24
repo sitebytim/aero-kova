@@ -5,6 +5,8 @@ import { ClubBackground } from "@/components/ClubBackground";
 import { currentMember } from "@/lib/auth";
 import { canAccessMemberArea } from "@/lib/authz";
 
+import type { Metadata } from "next";
+export const metadata: Metadata = { title: 'KovΛ members’ club', description: 'Kova, after dark: the members-only club side of Aero & Kova, with the open catalogue and private member exchange.', alternates: { canonical: '/kova/' }, openGraph: { title: 'KovΛ members’ club', description: 'Kova, after dark: the members-only club side of Aero & Kova, with the open catalogue and private member exchange.', url: '/kova/' } };
 export const dynamic = "force-dynamic";
 
 const memberSections = [

@@ -11,13 +11,14 @@ export function VitrineInterestForm() {
     setMessage("");
     setError("");
     const form = new FormData(event.currentTarget);
-    const response = await fetch("/api/vitrine-interest", {
+    let response: Response;
+    try { response = await fetch(`${process.env.NEXT_PUBLIC_STATIC_BASE_PATH || ""}/api/vitrine-interest`, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(Object.fromEntries(form.entries())),
-    });
+    }); } catch { setError("Interest registration is unavailable on this static page. Please use the full Aero & Kova app."); return; }
     const data = await response.json().catch(() => ({}));
-    if (!response.ok) setError(data.error ?? "Could not save your interest.");
+    if (!response.ok) setError(data.error ?? "Interest registration is unavailable on this static page. Please use the full Aero & Kova app.");
     else setMessage("Interest saved privately for the dispatch desk.");
   }
 

@@ -36,7 +36,8 @@
     "assets:materialize": "node scripts/materialize-assets.mjs",
     "predev": "node scripts/materialize-assets.mjs",
     "prebuild": "node scripts/materialize-assets.mjs",
-    "prestart": "node scripts/materialize-assets.mjs"
+    "prestart": "node scripts/materialize-assets.mjs",
+    "build:static": "node scripts/build-static.mjs"
   },
   "version": "0.1.0"
 }
