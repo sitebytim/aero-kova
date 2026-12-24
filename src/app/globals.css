@@ -112,3 +112,91 @@ input, select, textarea { background: #050506; color: var(--text); border: 1px s
   .dialog { padding: 1.1rem; border-radius: 22px; }
   .category-box { border-radius: 28px; }
 }
+
+/* Original 3JS ring-and-gem heroes */
+html, body { overflow-x: hidden; }
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 0 0 36px 36px;
+}
+.hero--shop, .hero--aero, .hero--kova {
+  min-height: clamp(560px, 76vh, 760px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 2rem 1rem 7.5rem;
+}
+.hero--compact { min-height: 430px; padding-bottom: 5rem; }
+.hero--shop::before, .hero--aero::before, .hero--kova::before {
+  content: "";
+  position: absolute;
+  inset: 8% 12% 18%;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(127,212,247,.16), transparent 34%),
+    radial-gradient(circle at 50% 62%, rgba(217,173,74,.14), transparent 46%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+.ring-gem-hero {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ring-gem-mount, .ring-gem-canvas, .ring-gem-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ring-gem-canvas { display: block; }
+.ring-gem-fallback {
+  display: grid;
+  place-items: center;
+  padding-bottom: 7rem;
+  opacity: .9;
+}
+.ring-gem-hero--compact .ring-gem-fallback { padding-bottom: 4rem; }
+.hero .kova-wordmark {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(2.6rem, 8vw, 5.4rem);
+  line-height: 1;
+  text-shadow: 0 10px 42px rgba(0,0,0,.82);
+}
+.hero h1, .hero p { text-shadow: 0 8px 34px rgba(0,0,0,.9); }
+.catalogue-shell {
+  position: relative;
+  z-index: 2;
+  margin-top: -5.4rem;
+}
+.category-box {
+  background: transparent;
+  backdrop-filter: blur(2px);
+  box-shadow: 0 18px 55px rgba(0,0,0,.28);
+}
+.panel--gate { margin-top: -3.6rem; position: relative; z-index: 2; }
+@media (max-width: 640px) {
+  body { font-size: 17px; }
+  main { padding-inline: .85rem; }
+  .hero--shop, .hero--aero, .hero--kova {
+    min-height: 590px;
+    padding: 1.25rem .65rem 8rem;
+    border-radius: 0 0 28px 28px;
+  }
+  .hero--compact { min-height: 450px; padding-bottom: 5.5rem; }
+  .hero h1 { font-size: clamp(2.15rem, 12vw, 3.4rem); }
+  .catalogue-shell { margin-top: -6.2rem; }
+  .category-box { margin-inline: .15rem; }
+  .panel--gate { margin-top: -4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card { transition: none; }
+  .card:hover { transform: none; }
+}

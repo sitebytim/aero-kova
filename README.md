@@ -17,9 +17,12 @@ Allen's PC.
 
 ## What is in this foundation
 
-- Next.js + TypeScript app with the established dark, soft-club design
-  language: deeper blacks, Quicksand/Comfortaa/Noto Sans TC, gold ring and
-  sky-blue gem emblem, transparent catalogue category box.
+- Next.js + TypeScript app with the original dark, soft-club design language:
+  deeper blacks, Quicksand/Comfortaa/Noto Sans TC, animated Three.js gold
+  ring and sky-blue glass octahedron gem heroes on Shop, Aero and Kova
+  (including the member gate), the retained **KovΛ** wordmark, and a
+  transparent catalogue category box over the Shop hero animation. The SVG
+  emblem is the WebGL fallback; reduced-motion visitors get a still frame.
 - Full public catalogue: 38 cards — Apple 18, Jewelry 4, Stream Gear 1,
   Urban Merch 15 — with Apple sub-filters (All / iPhone / iPad / Mac /
   AirPods / Watch / Pencil / Home), image-first minimal cards
@@ -57,66 +60,55 @@ Allen's PC.
 - Health endpoint at `/api/health` and tests covering public catalogue
   privacy, fundraising stage logic, and auth boundaries.
 
-## Run locally on Allen's PC
+## Run locally on Allen's PC (J:-only, no Docker)
 
-Prerequisites: Docker Desktop (or Docker Engine + Compose), Git, and Node 22+
-if you want to run scripts outside Docker.
+Allen's Windows PC keeps this project and its tooling on the J: drive.
+Docker is not the local route because Docker Desktop auto-installs to C:.
+Use portable Node from J: instead; nothing in this launch needs a C: install.
 
-```sh
-git clone https://github.com/sitebytim/aero-kova.git
-cd aero-kova
-cp .env.example .env
+Current local layout:
+
+```text
+J:\simbytim\aero-kova
+J:\simbytim\node-portable\node-v24.18.0-win-x64
+J:\simbytim\.npm-cache
+J:\simbytim\.tmp
 ```
 
-Edit `.env` locally and set real values for at least:
+To pull the latest `standalone-foundation`, rebuild and restart, stop the old
+server with Ctrl+C, then run in PowerShell:
 
-- `POSTGRES_PASSWORD` — a long random password for the local database.
-- `SESSION_SECRET` — a long random string.
-- `DATABASE_URL` — for Docker Compose, the default in `docker-compose.yml`
-  works if `POSTGRES_PASSWORD` is set; set it explicitly if you change the
-  database name/user. For running scripts from the host against the Docker
-  database, publish the database port first or run the scripts in the app
-  container as below.
+```powershell
+Set-Location J:\simbytim\aero-kova
+$env:Path = "J:\simbytim\node-portable\node-v24.18.0-win-x64;$env:Path"
+$env:npm_config_cache = "J:\simbytim\.npm-cache"
+$env:TEMP = "J:\simbytim\.tmp"
+$env:TMP = "J:\simbytim\.tmp"
+New-Item -ItemType Directory -Force $env:TEMP | Out-Null
 
-Then:
-
-```sh
-docker compose up --build
+git pull origin standalone-foundation
+npm ci
+npm run build
+npm start
 ```
 
-In a second terminal, apply the schema/migrations and public seed inside
-the app container. Seeding is idempotent and deactivates public rows that
-are no longer in the seed:
+Open <http://localhost:3000>. Health check:
+<http://localhost:3000/api/health>. Leave PowerShell open while the site is
+running; Ctrl+C stops it.
 
-```sh
-docker compose exec app npm run db:migrate
-docker compose exec app npm run db:seed
-```
+The public Shop/catalogue and the 3JS heroes run without a database. Member
+login, administrator records and other private data still need the J:-only
+database wiring; do not put secrets or private records in this repository.
+When that database is configured through a local `.env` on J:, the existing
+scripts are:
 
-Create/promote the founder administrator account from local environment
-values only (never commit these):
-
-```sh
-export ADMIN_EMAIL="you@example.com"
-export ADMIN_PASSWORD="replace-with-a-long-unique-password"
-export ADMIN_NAME="Kova Founder Member"
-docker compose exec -e ADMIN_EMAIL -e ADMIN_PASSWORD -e ADMIN_NAME \
-  app npm run db:create-admin
-unset ADMIN_PASSWORD
-```
-
-Open <http://localhost:3000>. Health check: <http://localhost:3000/api/health>.
-
-### Run without Docker (development)
-
-You still need a PostgreSQL database. Point `DATABASE_URL` at it, then:
-
-```sh
-npm install
+```powershell
 npm run db:migrate
 npm run db:seed
-npm run dev
 ```
+
+Create/promote the founder administrator only from local environment values
+in Allen's environment, never from committed values.
 
 ## Verify
 
@@ -130,18 +122,10 @@ npm run build
 ## Backup and restore
 
 Back up before real members rely on the local database, and test a restore.
-
-```sh
-# Backup (run from the repo directory; keep the file off-PC and encrypted)
-docker compose exec db pg_dump -U aero_kova aero_kova > aero-kova-backup.sql
-
-# Restore into a fresh database
-docker compose exec -T db psql -U aero_kova aero_kova < aero-kova-backup.sql
-```
-
-Adjust the user/database names if you changed them in `.env`. Never commit
-backups, `.env`, member exports, session data, or administrator sourcing
-records.
+Keep backups encrypted and off-PC as well as on J:. Never commit backups,
+`.env`, member exports, session data, or administrator sourcing records.
+The exact backup command depends on the J:-only database wiring chosen for
+Allen's PC and will be documented with that wiring.
 
 ## Security checklist before any tunnel or public link
 
@@ -150,7 +134,7 @@ records.
 - [ ] Signed-out, ordinary-member, and administrator paths tested on desktop and phone.
 - [ ] Public catalogue/API checked for yen prices, supplier links, member private fields, and admin status.
 - [ ] Daily database backup plus a weekly off-PC copy; restore tested.
-- [ ] PC sleep/power, Docker restart policy, firewall, and tunnel/reverse-proxy reviewed.
+- [ ] PC sleep/power, J:-only launcher/restart behaviour, firewall, and tunnel/reverse-proxy reviewed.
 - [ ] Legal/operational pages ready before paid bookings or public registration at scale:
       operator identity/contact, privacy, terms, cancellation/refund, and
       特定商取引法 display where applicable.

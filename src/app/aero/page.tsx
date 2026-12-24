@@ -1,4 +1,4 @@
-import { Emblem } from "@/components/Emblem";
+import { RingGemHero } from "@/components/RingGemHero";
 import { fundraisingState } from "@/lib/fundraising";
 import { getPool, query } from "@/lib/db";
 
@@ -14,8 +14,8 @@ export default async function AeroPage() {
   const state = fundraisingState(await raisedYen());
   return (
     <>
-      <section className="hero">
-        <Emblem size={150} />
+      <section className="hero hero--aero">
+        <RingGemHero variant="aero" />
         <h1>Aero</h1>
         <p>Japan, gently. Tokyo first.</p>
         <p>¥{state.raisedYen.toLocaleString("ja-JP")} raised toward the next door.</p>

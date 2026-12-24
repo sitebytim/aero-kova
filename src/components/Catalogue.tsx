@@ -42,7 +42,7 @@ export function Catalogue({ items }: { items: PublicCatalogueItem[] }) {
   const selectedPhoto = selected?.images[photoIndex] ?? selected?.images[0];
 
   return (
-    <section aria-label="Catalogue">
+    <section className="catalogue-shell" aria-label="Catalogue">
       <div className="category-box" aria-label="Catalogue categories">
         {["All", ...CATEGORIES].map((name) => (
           <button
