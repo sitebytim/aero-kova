@@ -1,2 +1,157 @@
-# aero-kova
-aero-kova club app
+# Aero & Kova
+
+Standalone foundation for **Aero & Kova**, Allen's project: Aero is the travel
+side, Kova is the members' club side. The public Shop/catalogue is the open
+front door, Aero stays behind the staged fundraising ladder, and Kova stays
+behind a members gate.
+
+> **Ownership and tooling note.** Aero & Kova is Allen's project. Muse is
+> Meta's development tool/assistant, used here to edit and write code under
+> Allen's oversight. Muse/Meta is not the club operator or owner. This
+> repository is MIT-licensed (see `LICENSE`); keeping the repository private
+> is a separate access decision from the licence on the code.
+
+This is a foundation, not the finished migration. The Muse space remains the
+working prototype/reference until this standalone version is verified on
+Allen's PC.
+
+## What is in this foundation
+
+- Next.js + TypeScript app with the established dark, soft-club design
+  language: deeper blacks, Quicksand/Comfortaa/Noto Sans TC, gold ring and
+  sky-blue gem emblem, transparent catalogue category box.
+- Public catalogue shell: Apple / Jewelry / Stream Gear / Urban Merch,
+  image-first minimal cards (photo area, name, baubles), details only after
+  tapping a card. Brand goods are **baubles-only** in public: no yen prices
+  and no supplier/brand purchase links are rendered or returned by the
+  public API.
+- Representative verified catalogue seed subset. **TODO:** import the full
+  catalogue public fields, and import administrator sourcing records through
+  a separate private script in Allen's environment only.
+- Aero staged fundraising lock: ¥50,000 / ¥500,000 / ¥1,000,000 / ¥5,000,000,
+  starting at ¥0 raised, with no paid bookings.
+- Email/password member registration and login with server-side sessions.
+  Signed-out visitors cannot access member data; ordinary members cannot
+  access administrator routes. There are deliberately **no**
+  Threads/Facebook/Instagram login buttons in this foundation: genuine
+  Meta/Threads OAuth needs a Meta developer app, an approved domain and
+  redirect URI, and credentials configured outside this repo.
+- Service Vitrine member shell with private interest registration
+  (one record per member, visible to that member and administrators).
+- Administrator shell behind founder/appointee role checks. Supplier links,
+  yen costs, stock and trade notes live only in `administrator_*` tables and
+  must never be selected by public queries or committed to this repo.
+- PostgreSQL schema for members, identities, sessions, catalogue
+  items/variants, contributions, bauble transactions, redemptions,
+  fundraising, vitrine interests, and administrator B2B records/hubs.
+- Health endpoint at `/api/health` and tests covering public catalogue
+  privacy, fundraising stage logic, and auth boundaries.
+
+## Run locally on Allen's PC
+
+Prerequisites: Docker Desktop (or Docker Engine + Compose), Git, and Node 22+
+if you want to run scripts outside Docker.
+
+```sh
+git clone https://github.com/sitebytim/aero-kova.git
+cd aero-kova
+cp .env.example .env
+```
+
+Edit `.env` locally and set real values for at least:
+
+- `POSTGRES_PASSWORD` — a long random password for the local database.
+- `SESSION_SECRET` — a long random string.
+- `DATABASE_URL` — for Docker Compose, the default in `docker-compose.yml`
+  works if `POSTGRES_PASSWORD` is set; set it explicitly if you change the
+  database name/user. For running scripts from the host against the Docker
+  database, publish the database port first or run the scripts in the app
+  container as below.
+
+Then:
+
+```sh
+docker compose up --build
+```
+
+In a second terminal, apply the schema and public seed inside the app
+container:
+
+```sh
+docker compose exec app npm run db:migrate
+docker compose exec app npm run db:seed
+```
+
+Create/promote the founder administrator account from local environment
+values only (never commit these):
+
+```sh
+export ADMIN_EMAIL="you@example.com"
+export ADMIN_PASSWORD="replace-with-a-long-unique-password"
+export ADMIN_NAME="Kova Founder Member"
+docker compose exec -e ADMIN_EMAIL -e ADMIN_PASSWORD -e ADMIN_NAME \
+  app npm run db:create-admin
+unset ADMIN_PASSWORD
+```
+
+Open <http://localhost:3000>. Health check: <http://localhost:3000/api/health>.
+
+### Run without Docker (development)
+
+You still need a PostgreSQL database. Point `DATABASE_URL` at it, then:
+
+```sh
+npm install
+npm run db:migrate
+npm run db:seed
+npm run dev
+```
+
+## Verify
+
+```sh
+npm test
+npm run typecheck
+npm run lint
+npm run build
+```
+
+## Backup and restore
+
+Back up before real members rely on the local database, and test a restore.
+
+```sh
+# Backup (run from the repo directory; keep the file off-PC and encrypted)
+docker compose exec db pg_dump -U aero_kova aero_kova > aero-kova-backup.sql
+
+# Restore into a fresh database
+docker compose exec -T db psql -U aero_kova aero_kova < aero-kova-backup.sql
+```
+
+Adjust the user/database names if you changed them in `.env`. Never commit
+backups, `.env`, member exports, session data, or administrator sourcing
+records.
+
+## Security checklist before any tunnel or public link
+
+- [ ] Repository stays private; no secrets, exports, or B2B sourcing data in Git history.
+- [ ] `.env` uses long random `POSTGRES_PASSWORD` and `SESSION_SECRET`; `APP_ORIGIN` is the real HTTPS origin.
+- [ ] Signed-out, ordinary-member, and administrator paths tested on desktop and phone.
+- [ ] Public catalogue/API checked for yen prices, supplier links, member private fields, and admin status.
+- [ ] Daily database backup plus a weekly off-PC copy; restore tested.
+- [ ] PC sleep/power, Docker restart policy, firewall, and tunnel/reverse-proxy reviewed.
+- [ ] Legal/operational pages ready before paid bookings or public registration at scale:
+      operator identity/contact, privacy, terms, cancellation/refund, and
+      特定商取引法 display where applicable.
+- [ ] No paid Aero bookings before licensing/stage gates allow them.
+- [ ] Meta/Threads login only after a Meta developer app, approved domain/redirect URI,
+      and credentials are configured; no fake social-login buttons.
+
+## Remaining migration work
+
+1. Full catalogue import (public fields) and real product photography.
+2. Private administrator B2B/hub import, appointees, and master-sync tooling.
+3. Members directory, settings, dues/contributions/bauble ledger/redemptions UI.
+4. Service Vitrine v7 imagery, administrator dispatch list/status workflow.
+5. Aero tour content and enquiry flow behind the correct stage/licence gates.
+6. Domain, HTTPS tunnel or hosted deployment, monitoring, and launch checks.

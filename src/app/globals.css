@@ -1,0 +1,82 @@
+@import url("https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Jost:wght@300;400;500&family=Noto+Sans+TC:wght@400;500;700&family=Quicksand:wght@400;500;600;700&display=swap");
+
+:root {
+  --bg: #030304;
+  --panel: #0b0b0e;
+  --panel-2: #121218;
+  --text: #f4efe4;
+  --muted: #b8b0a0;
+  --gold: #d9ad4a;
+  --gold-soft: rgba(217, 173, 74, 0.45);
+  --gem: #7fd4f7;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  background: radial-gradient(circle at 50% -10%, #1a160d 0, var(--bg) 42rem);
+  color: var(--text);
+  font-family: Quicksand, "Noto Sans TC", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.55;
+}
+a { color: inherit; }
+h1, h2, h3 { font-family: Comfortaa, "Noto Sans TC", sans-serif; line-height: 1.15; }
+button, input, select, textarea { font: inherit; }
+
+.site-header, .site-footer {
+  display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+}
+.site-header { border-bottom: 1px solid rgba(217,173,74,.18); }
+.site-footer { border-top: 1px solid rgba(217,173,74,.18); color: var(--muted); font-size: .95rem; }
+.brand { font-family: Comfortaa, sans-serif; font-weight: 700; text-decoration: none; color: var(--gold); }
+nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+nav a { text-decoration: none; color: var(--muted); }
+nav a:hover { color: var(--text); }
+
+main { width: min(1180px, 100%); margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3rem) 4rem; }
+.hero { text-align: center; padding: 3.5rem 0 2rem; }
+.hero h1 { font-size: clamp(2.4rem, 7vw, 4.8rem); margin: .5rem 0; }
+.hero p { color: var(--muted); max-width: 42rem; margin: .5rem auto; }
+.kova-wordmark { font-family: Jost, Quicksand, sans-serif; font-weight: 300; letter-spacing: .42em; text-transform: uppercase; }
+
+.category-box {
+  display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center;
+  background: transparent; border: 1px solid var(--gold-soft); border-radius: 999px;
+  padding: .7rem; margin: 1.5rem auto 2rem; max-width: 760px;
+}
+.chip {
+  border: 1px solid transparent; background: transparent; color: var(--muted);
+  border-radius: 999px; padding: .45rem 1rem; cursor: pointer;
+}
+.chip.active { color: #171204; background: var(--gold); font-weight: 700; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.1rem; }
+.card {
+  text-align: left; color: var(--text); background: linear-gradient(160deg, var(--panel-2), var(--panel));
+  border: 1px solid rgba(217,173,74,.22); border-radius: 28px; padding: 1.2rem; cursor: pointer;
+  display: flex; flex-direction: column; gap: .55rem; min-height: 300px;
+}
+.card:hover { border-color: var(--gold-soft); transform: translateY(-2px); }
+.card-art { display: grid; place-items: center; min-height: 150px; border-radius: 20px; background: radial-gradient(circle, #211a0d, #050506 72%); }
+.card-name { font-family: Comfortaa, sans-serif; font-weight: 700; }
+.card-baubles, .gold { color: var(--gold); font-weight: 700; }
+.muted { color: var(--muted); }
+
+.dialog-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.78); display: grid; place-items: center; padding: 1rem; z-index: 20; }
+.dialog { position: relative; width: min(560px, 100%); background: var(--panel); border: 1px solid var(--gold-soft); border-radius: 28px; padding: 2rem; }
+.dialog-art { display: grid; place-items: center; }
+.close { position: absolute; top: .8rem; right: 1rem; background: none; border: 0; color: var(--text); font-size: 2rem; cursor: pointer; }
+
+.panel { background: rgba(11,11,14,.88); border: 1px solid rgba(217,173,74,.25); border-radius: 28px; padding: clamp(1.25rem, 4vw, 2.5rem); margin: 2rem 0; }
+.stage-list { display: grid; gap: 1rem; }
+.stage { display: flex; justify-content: space-between; gap: 1rem; border: 1px solid rgba(217,173,74,.18); border-radius: 20px; padding: 1rem 1.2rem; }
+.stage.reached { border-color: var(--gold); }
+form.stack { display: grid; gap: 1rem; max-width: 520px; }
+label { display: grid; gap: .35rem; color: var(--muted); }
+input, select, textarea { background: #050506; color: var(--text); border: 1px solid rgba(217,173,74,.35); border-radius: 14px; padding: .75rem 1rem; }
+.primary { background: var(--gold); color: #171204; border: 0; border-radius: 999px; padding: .8rem 1.4rem; font-weight: 700; cursor: pointer; }
+.error { color: #ff9d9d; }
+.success { color: #9fe8b1; }
