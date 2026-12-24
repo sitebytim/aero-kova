@@ -19,12 +19,12 @@ test("public catalogue strips administrator and yen fields", () => {
   assert.equal(serialized.includes("supplier.example"), false);
   assert.equal(serialized.includes("Secret Supplier"), false);
   assert.equal(serialized.includes("SECRET-1"), false);
-  assert.deepEqual(Object.keys(clean).sort(), ["baubles", "category", "detail", "imageAlt", "name", "slug", "subcategory"]);
+  assert.deepEqual(Object.keys(clean).sort(), ["baubles", "category", "detail", "imageAlt", "images", "name", "slug", "sortOrder", "specs", "status", "subcategory", "variants"]);
 });
 
 test("seed catalogue is baubles-only in public form", () => {
   for (const item of publicCatalogue()) {
-    assert.equal(typeof item.baubles, "number");
+    assert.equal(item.baubles === null || typeof item.baubles === "number", true);
     assert.equal("costYen" in item, false);
     assert.equal("purchaseUrl" in item, false);
   }

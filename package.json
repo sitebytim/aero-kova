@@ -1,1 +1,40 @@
-{"dependencies":{"next":"^15.5.0","pg":"^8.16.0","react":"^19.1.0","react-dom":"^19.1.0"},"description":"Aero & Kova standalone foundation for local hosting","devDependencies":{"@types/node":"^24.0.0","@types/pg":"^8.15.0","@types/react":"^19.1.0","@types/react-dom":"^19.1.0","eslint":"^9.0.0","eslint-config-next":"^15.5.0","tsx":"^4.20.0","typescript":"^5.8.0"},"engines":{"node":">=22"},"name":"aero-kova","private":true,"scripts":{"build":"next build","db:create-admin":"tsx scripts/create-admin.ts","db:migrate":"tsx scripts/migrate.ts","db:seed":"tsx scripts/seed.ts","dev":"next dev","lint":"eslint .","start":"next start","test":"tsx --test tests/*.test.ts","typecheck":"tsc --noEmit"},"version":"0.1.0"}
+{
+  "dependencies": {
+    "next": "^15.5.0",
+    "pg": "^8.16.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "description": "Aero & Kova standalone foundation for local hosting",
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^15.5.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "name": "aero-kova",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "db:create-admin": "tsx scripts/create-admin.ts",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "db:seed": "tsx scripts/seed.ts",
+    "dev": "next dev",
+    "lint": "eslint .",
+    "start": "next start",
+    "test": "tsx --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "assets:materialize": "node scripts/materialize-assets.mjs",
+    "predev": "node scripts/materialize-assets.mjs",
+    "prebuild": "node scripts/materialize-assets.mjs",
+    "prestart": "node scripts/materialize-assets.mjs"
+  },
+  "version": "0.1.0"
+}

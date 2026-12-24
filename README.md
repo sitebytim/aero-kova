@@ -20,14 +20,24 @@ Allen's PC.
 - Next.js + TypeScript app with the established dark, soft-club design
   language: deeper blacks, Quicksand/Comfortaa/Noto Sans TC, gold ring and
   sky-blue gem emblem, transparent catalogue category box.
-- Public catalogue shell: Apple / Jewelry / Stream Gear / Urban Merch,
-  image-first minimal cards (photo area, name, baubles), details only after
-  tapping a card. Brand goods are **baubles-only** in public: no yen prices
-  and no supplier/brand purchase links are rendered or returned by the
-  public API.
-- Representative verified catalogue seed subset. **TODO:** import the full
-  catalogue public fields, and import administrator sourcing records through
-  a separate private script in Allen's environment only.
+- Full public catalogue: 38 cards — Apple 18, Jewelry 4, Stream Gear 1,
+  Urban Merch 15 — with Apple sub-filters (All / iPhone / iPad / Mac /
+  AirPods / Watch / Pencil / Home), image-first minimal cards
+  (photo, name, baubles), and details/galleries only after tapping a card.
+  Brand goods are **baubles-only** in public: no yen prices and no
+  supplier/brand purchase links are rendered or returned by the public API.
+- Product photos: 51 Allen-supplied product photos optimized to WebP, plus
+  emblem design previews reused for Urban Merch and the missing Apple Watch
+  Ultra 4 photo. Because the GitHub snapshot connector accepts UTF-8 files
+  only, photos are stored as base64 text bundles in `assets/catalogue/` and
+  materialized into `public/catalogue/` by `npm run assets:materialize`
+  (also run automatically before `dev`, `build`, and `start`). Generated
+  WebP files are gitignored; the bundles are the repository source.
+- Catalogue exclusions are deliberate: catalog-v2 cake/coffret are not
+  site-listed yet, so they are not in the public seed; tapered K18 hoops are
+  shown held/unpriced pending exact model confirmation. Administrator
+  sourcing records still import through a separate private script in
+  Allen's environment only.
 - Aero staged fundraising lock: ¥50,000 / ¥500,000 / ¥1,000,000 / ¥5,000,000,
   starting at ¥0 raised, with no paid bookings.
 - Email/password member registration and login with server-side sessions.
@@ -74,8 +84,9 @@ Then:
 docker compose up --build
 ```
 
-In a second terminal, apply the schema and public seed inside the app
-container:
+In a second terminal, apply the schema/migrations and public seed inside
+the app container. Seeding is idempotent and deactivates public rows that
+are no longer in the seed:
 
 ```sh
 docker compose exec app npm run db:migrate
@@ -149,7 +160,8 @@ records.
 
 ## Remaining migration work
 
-1. Full catalogue import (public fields) and real product photography.
+1. Apple Watch Ultra 4 and Urban Merch product photography (emblem previews
+   are used until Allen supplies or approves product images).
 2. Private administrator B2B/hub import, appointees, and master-sync tooling.
 3. Members directory, settings, dues/contributions/bauble ledger/redemptions UI.
 4. Service Vitrine v7 imagery, administrator dispatch list/status workflow.
