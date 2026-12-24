@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Catalogue } from "@/components/Catalogue";
-import { RingGemHero } from "@/components/RingGemHero";
+import { ClubBackground } from "@/components/ClubBackground";
 import { publicCatalogue } from "@/lib/catalogue";
 
 export default function HomePage() {
@@ -8,7 +8,7 @@ export default function HomePage() {
     <>
       <section className="shop-hero" aria-labelledby="catalogue-title">
         <div className="shop-hero-scene" aria-hidden="true">
-          <RingGemHero variant="shop" />
+          <ClubBackground variant="shop" />
         </div>
         <div className="shop-hero-copy">
           <p className="eyebrow eyebrow--gold">SHOP · 商店</p>

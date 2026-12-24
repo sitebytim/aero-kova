@@ -145,13 +145,22 @@ main { width: min(1240px, 100%); margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3re
 .progress--sky { border-color: var(--sky-soft); }
 .progress--sky span { background: linear-gradient(90deg, var(--sky), #e4f6ff); }
 
-/* Ring/gem scene */
-.ring-gem-hero { position: relative; width: 100%; height: 100%; min-height: 320px; }
-.ring-gem-hero--compact { min-height: 240px; }
-.ring-gem-fallback, .ring-gem-mount { position: absolute; inset: 0; display: grid; place-items: center; }
-.ring-gem-fallback { opacity: .34; filter: blur(.2px); }
-.ring-gem-mount { z-index: 1; }
-.ring-gem-canvas { width: 100% !important; height: 100% !important; display: block; }
+/* Original ClubBackground scene */
+.club-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+.club-background-canvas { width: 100% !important; height: 100% !important; display: block; }
+.club-background--fallback {
+  background:
+    radial-gradient(circle at 78% 42%, rgba(142,202,230,.18), transparent 26rem),
+    radial-gradient(circle at 72% 72%, rgba(233,196,106,.14), transparent 24rem),
+    linear-gradient(180deg, var(--surface), var(--bg));
+}
 
 /* Shop hero */
 .shop-hero, .aero-hero, .kova-hero {
@@ -170,10 +179,10 @@ main { width: min(1240px, 100%); margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3re
 }
 .shop-hero-scene, .aero-hero-scene, .kova-hero-scene {
   position: absolute;
-  inset: 0 0 0 auto;
-  width: min(68vw, 900px);
-  min-width: 520px;
-  z-index: -1;
+  inset: 0;
+  width: 100%;
+  min-width: 0;
+  z-index: 0;
   opacity: .98;
 }
 .shop-hero-copy, .aero-hero-copy, .kova-hero-copy {
@@ -397,7 +406,7 @@ main { width: min(1240px, 100%); margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3re
     radial-gradient(circle at 72% 20%, rgba(142,202,230,.14), transparent 22rem),
     var(--surface);
 }
-.gate-backdrop .ring-gem-hero { width: min(620px, 92vw); height: min(520px, 62vh); }
+.gate-backdrop .club-background { inset: 0; }
 .gate-backdrop .kova-wordmark, .gate-backdrop p:last-child { position: absolute; }
 .gate-backdrop .kova-wordmark { top: 12%; }
 .gate-backdrop p:last-child { bottom: 10%; color: var(--dim); font-family: Comfortaa, sans-serif; font-size: clamp(1.8rem, 5vw, 3.4rem); margin: 0; }
@@ -455,12 +464,16 @@ form.stack { display: grid; gap: 1rem; }
 
 /* Vitrine */
 .vitrine-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
   grid-template-columns: 1.05fr .95fr;
   gap: clamp(1.5rem, 5vw, 4rem);
   align-items: center;
   padding: clamp(3rem, 8vw, 6rem) 0 7rem;
 }
+.vitrine-hero-copy, .vitrine-image { position: relative; z-index: 1; }
 .vitrine-hero h1 { font-size: clamp(2.7rem, 7vw, 5.6rem); margin: 0 0 1rem; }
 .vitrine-hero p { color: var(--dim); max-width: 38rem; }
 .vitrine-image { margin: 0; border: 1px solid rgba(233,196,106,.28); border-radius: 32px; overflow: hidden; background: var(--surface-2); }

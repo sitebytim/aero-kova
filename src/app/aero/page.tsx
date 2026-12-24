@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { RingGemHero } from "@/components/RingGemHero";
+import { ClubBackground } from "@/components/ClubBackground";
 import { fundraisingState } from "@/lib/fundraising";
 import { getPool, query } from "@/lib/db";
 
@@ -19,7 +19,7 @@ export default async function AeroPage() {
   return (
     <>
       <section className="aero-hero" aria-labelledby="aero-title">
-        <div className="aero-hero-scene" aria-hidden="true"><RingGemHero variant="aero" /></div>
+        <div className="aero-hero-scene" aria-hidden="true"><ClubBackground variant="aero" /></div>
         <div className="aero-hero-copy">
           <p className="eyebrow eyebrow--sky">AERO · OPENING SOON · STAGE 1 {percent}%</p>
           <h1 id="aero-title">Aero</h1>

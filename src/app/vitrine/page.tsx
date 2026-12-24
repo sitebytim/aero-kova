@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ClubBackground } from "@/components/ClubBackground";
 import { KovaNav, PagePills } from "@/components/KovaNav";
 import { currentMember } from "@/lib/auth";
 import { VitrineInterestForm } from "./VitrineInterestForm";
@@ -10,6 +11,7 @@ export default async function VitrinePage() {
   return (
     <>
       <section className="vitrine-hero" aria-labelledby="vitrine-title">
+        <ClubBackground variant="kova" />
         <div className="vitrine-hero-copy">
           <p className="eyebrow eyebrow--gold">KOVΛ · SERVICE VITRINE</p>
           <p className="kova-wordmark kova-wordmark--large">KovΛ</p>

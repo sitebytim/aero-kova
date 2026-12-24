@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { AuthForm } from "./AuthForm";
-import { RingGemHero } from "./RingGemHero";
+import { ClubBackground } from "./ClubBackground";
 
 export function MemberGate({ mode }: { mode: "login" | "register" }) {
   return (
     <section className="gate-stage" aria-labelledby="member-gate-title">
       <div className="gate-backdrop" aria-hidden="true">
-        <RingGemHero variant="kova" compact />
+        <ClubBackground variant="kova" />
         <p className="kova-wordmark">KovΛ</p>
         <p>Kova, after dark.</p>
       </div>

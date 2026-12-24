@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { KovaNav, PagePills } from "@/components/KovaNav";
 import { MemberGate } from "@/components/MemberGate";
-import { RingGemHero } from "@/components/RingGemHero";
+import { ClubBackground } from "@/components/ClubBackground";
 import { currentMember } from "@/lib/auth";
 import { canAccessMemberArea } from "@/lib/authz";
 
@@ -25,7 +25,7 @@ export default async function KovaPage() {
   return (
     <>
       <section className="kova-hero" aria-labelledby="kova-title">
-        <div className="kova-hero-scene" aria-hidden="true"><RingGemHero variant="kova" /></div>
+        <div className="kova-hero-scene" aria-hidden="true"><ClubBackground variant="kova" /></div>
         <div className="kova-hero-copy">
           <p className="eyebrow eyebrow--gold">AERO &amp; KOVA · KOVA — MEMBERS ONLY</p>
           <p className="kova-wordmark kova-wordmark--large">KovΛ</p>
