@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { RingGemHero } from "@/components/RingGemHero";
 import { fundraisingState } from "@/lib/fundraising";
 import { getPool, query } from "@/lib/db";
@@ -12,16 +13,32 @@ async function raisedYen(): Promise<number> {
 
 export default async function AeroPage() {
   const state = fundraisingState(await raisedYen());
+  const stageOne = state.stages[0];
+  const percent = Math.min(100, Math.round((state.raisedYen / stageOne.targetYen) * 100));
+
   return (
     <>
-      <section className="hero hero--aero">
-        <RingGemHero variant="aero" />
-        <h1>Aero</h1>
-        <p>Japan, gently. Tokyo first.</p>
-        <p>¥{state.raisedYen.toLocaleString("ja-JP")} raised toward the next door.</p>
+      <section className="aero-hero" aria-labelledby="aero-title">
+        <div className="aero-hero-scene" aria-hidden="true"><RingGemHero variant="aero" /></div>
+        <div className="aero-hero-copy">
+          <p className="eyebrow eyebrow--sky">AERO · OPENING SOON · STAGE 1 {percent}%</p>
+          <h1 id="aero-title">Aero</h1>
+          <p className="hero-lede">Japan, gently. Tokyo first.</p>
+          <p>Aero is locked behind the staged fundraising ladder until Stage 1 is reached. Preview only for now; no paid bookings.</p>
+          <p className="stage-total">¥{state.raisedYen.toLocaleString("ja-JP")} of ¥{stageOne.targetYen.toLocaleString("ja-JP")} raised</p>
+          <div className="progress progress--sky" aria-label={`Aero Stage 1 progress ${percent} percent`}><span style={{ width: `${percent}%` }} /></div>
+          <div className="hero-actions">
+            <Link href="/" className="pill pill--white">◆ Shop</Link>
+            <Link href="/kova" className="pill pill--gold">✦ Kova page →</Link>
+          </div>
+        </div>
       </section>
-      <section className="panel">
-        <h2>The way in</h2>
+
+      <section className="panel ladder-panel" aria-labelledby="ladder-title">
+        <div className="section-heading">
+          <h2 id="ladder-title">The way in</h2>
+          <span>Staged ladder · no paid bookings yet</span>
+        </div>
         <div className="stage-list">
           {state.stages.map((stage) => (
             <article key={stage.stage} className={stage.reached ? "stage reached" : "stage"}>
@@ -33,7 +50,6 @@ export default async function AeroPage() {
             </article>
           ))}
         </div>
-        <p className="muted">No paid bookings are taken in this foundation build.</p>
       </section>
     </>
   );

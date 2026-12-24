@@ -54,7 +54,7 @@ export function RingGemHero({ variant = "shop", compact = false }: RingGemHeroPr
 
     const gold = track(
       new THREE.MeshPhysicalMaterial({
-        color: 0xd9ad4a,
+        color: variant === "aero" ? 0x8ecae6 : 0xe9c46a,
         metalness: 0.92,
         roughness: 0.2,
         clearcoat: 0.55,
@@ -63,7 +63,7 @@ export function RingGemHero({ variant = "shop", compact = false }: RingGemHeroPr
     );
     const goldBright = track(
       new THREE.MeshPhysicalMaterial({
-        color: 0xf3d27a,
+        color: variant === "aero" ? 0xd8f3ff : 0xf6dc9a,
         metalness: 0.95,
         roughness: 0.14,
         clearcoat: 0.7,
@@ -71,7 +71,7 @@ export function RingGemHero({ variant = "shop", compact = false }: RingGemHeroPr
     );
     const glass = track(
       new THREE.MeshPhysicalMaterial({
-        color: 0x7fd4f7,
+        color: 0x8ecae6,
         metalness: 0.05,
         roughness: 0.06,
         transparent: true,
@@ -85,7 +85,7 @@ export function RingGemHero({ variant = "shop", compact = false }: RingGemHeroPr
     );
     const glassSmall = track(
       new THREE.MeshPhysicalMaterial({
-        color: 0x9fe3ff,
+        color: 0xbde8ff,
         metalness: 0.04,
         roughness: 0.08,
         transparent: true,
@@ -111,10 +111,10 @@ export function RingGemHero({ variant = "shop", compact = false }: RingGemHeroPr
     const key = new THREE.DirectionalLight(0xffffff, 3.2);
     key.position.set(3.5, 4.5, 5);
     scene.add(key);
-    const blueGlow = new THREE.PointLight(0x7fd4f7, 18, 9);
+    const blueGlow = new THREE.PointLight(0x8ecae6, 18, 9);
     blueGlow.position.set(0, 1.25, 2.2);
     scene.add(blueGlow);
-    const goldGlow = new THREE.PointLight(0xd9ad4a, 10, 8);
+    const goldGlow = new THREE.PointLight(variant === "aero" ? 0x8ecae6 : 0xe9c46a, 10, 8);
     goldGlow.position.set(-2.8, -1.4, 2.4);
     scene.add(goldGlow);
 
@@ -141,6 +141,47 @@ export function RingGemHero({ variant = "shop", compact = false }: RingGemHeroPr
     const centreSphere = new THREE.Mesh(track(new THREE.SphereGeometry(0.23, 40, 28)), pearl);
     centreSphere.position.copy(centreGem.position);
     emblem.add(centreSphere);
+
+    const pillarMaterial = track(
+      new THREE.MeshPhysicalMaterial({
+        color: variant === "aero" ? 0x8ecae6 : 0xe9c46a,
+        metalness: 0.25,
+        roughness: 0.35,
+        transparent: true,
+        opacity: 0.1,
+        emissive: variant === "aero" ? 0x123d55 : 0x3a2a08,
+        emissiveIntensity: 0.35,
+      }),
+    );
+    const pillar = new THREE.Mesh(track(new THREE.CylinderGeometry(0.72, 1.05, 3.4, 48, 1, true)), pillarMaterial);
+    pillar.position.set(0, -0.55, -0.85);
+    emblem.add(pillar);
+
+    const floor = new THREE.Mesh(track(new THREE.CircleGeometry(2.25, 72)), pillarMaterial);
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.set(0, -2.05, -0.35);
+    emblem.add(floor);
+
+    const floorRing = new THREE.Mesh(track(new THREE.TorusGeometry(2.05, 0.018, 8, 160)), goldBright);
+    floorRing.rotation.x = Math.PI / 2;
+    floorRing.position.copy(floor.position);
+    emblem.add(floorRing);
+
+    const dustGeometry = track(new THREE.BufferGeometry());
+    const dustPositions = new Float32Array(180 * 3);
+    for (let i = 0; i < 180; i += 1) {
+      const radius = 1.7 + ((i * 37) % 100) / 55;
+      const angle = i * 2.399963;
+      dustPositions[i * 3] = Math.cos(angle) * radius;
+      dustPositions[i * 3 + 1] = -1.8 + ((i * 53) % 100) / 24;
+      dustPositions[i * 3 + 2] = -1.1 + ((i * 29) % 100) / 70;
+    }
+    dustGeometry.setAttribute("position", new THREE.BufferAttribute(dustPositions, 3));
+    const dust = new THREE.Points(
+      dustGeometry,
+      track(new THREE.PointsMaterial({ color: 0xe9c46a, size: 0.025, transparent: true, opacity: 0.55 })),
+    );
+    emblem.add(dust);
 
     const orbitGroup = new THREE.Group();
     orbitGroup.rotation.z = -0.32;
@@ -198,6 +239,8 @@ export function RingGemHero({ variant = "shop", compact = false }: RingGemHeroPr
       emblem.position.y = Math.sin(elapsed * 0.72) * 0.055;
       centreGem.rotation.y = elapsed * 0.55;
       centreSphere.rotation.y = -elapsed * 0.35;
+      dust.rotation.y = elapsed * 0.035;
+      floorRing.rotation.z = elapsed * 0.08;
       placeOrbiters(elapsed);
       renderer.render(scene, camera);
     };

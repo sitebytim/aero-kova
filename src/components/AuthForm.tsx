@@ -26,7 +26,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
   }
 
   return (
-    <form className="stack" onSubmit={submit}>
+    <form className="stack auth-form" onSubmit={submit}>
       {mode === "register" && (
         <>
           <label>Name<input name="name" required autoComplete="name" /></label>
@@ -43,8 +43,8 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
       <label>Email<input name="email" type="email" required autoComplete="email" /></label>
       <label>Password<input name="password" type="password" required minLength={12} autoComplete={mode === "register" ? "new-password" : "current-password"} /></label>
       {error && <p className="error">{error}</p>}
-      <button className="primary" type="submit">{mode === "register" ? "Register" : "Sign in"}</button>
-      <p className="muted">Email and password only in this foundation. Meta/Threads login arrives later with a developer app and approved domain.</p>
+      <button className="primary" type="submit">{mode === "register" ? "Register member" : "Log in"}</button>
+      <p className="muted auth-note">Email and password are the working route in this standalone build. If the local database is not configured yet, this form will say so honestly.</p>
     </form>
   );
 }

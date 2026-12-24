@@ -18,14 +18,15 @@ Allen's PC.
 ## What is in this foundation
 
 - Next.js + TypeScript app with the original dark, soft-club design language:
-  deeper blacks, Quicksand/Comfortaa/Noto Sans TC, animated Three.js gold
-  ring and sky-blue glass octahedron gem heroes on Shop, Aero and Kova
-  (including the member gate), the retained **KovΛ** wordmark, and a
-  transparent catalogue category box over the Shop hero animation. The SVG
+  deeper blacks, Quicksand/Comfortaa/Noto Sans TC, the developed three-segment Shop/Aero/Kova switcher shell, animated
+  Three.js gold ring and sky-blue glass octahedron gem heroes, retained
+  **KovΛ** wordmark, transparent catalogue category box over the Shop hero,
+  sectioned catalogue, grouped Kova navigation/site map, member-gate sheet
+  with honest Threads-unavailable state, and Service Vitrine host layout. The SVG
   emblem is the WebGL fallback; reduced-motion visitors get a still frame.
 - Full public catalogue: 38 cards — Apple 18, Jewelry 4, Stream Gear 1,
   Urban Merch 15 — with Apple sub-filters (All / iPhone / iPad / Mac /
-  AirPods / Watch / Pencil / Home), image-first minimal cards
+  AirPods / Watch / Pencil / Home) plus MacBook/Desktop, Jewelry filters, image-first minimal cards
   (photo, name, baubles), and details/galleries only after tapping a card.
   Brand goods are **baubles-only** in public: no yen prices and no
   supplier/brand purchase links are rendered or returned by the public API.
@@ -45,8 +46,8 @@ Allen's PC.
   starting at ¥0 raised, with no paid bookings.
 - Email/password member registration and login with server-side sessions.
   Signed-out visitors cannot access member data; ordinary members cannot
-  access administrator routes. There are deliberately **no**
-  Threads/Facebook/Instagram login buttons in this foundation: genuine
+  access administrator routes. Threads quick login is shown only as an honest unavailable panel in the
+  standalone gate; there is no fake OAuth. Genuine
   Meta/Threads OAuth needs a Meta developer app, an approved domain and
   redirect URI, and credentials configured outside this repo.
 - Service Vitrine member shell with private interest registration
