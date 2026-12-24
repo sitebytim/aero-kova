@@ -36,6 +36,8 @@ function seoHtml(html, route) {
   return html;
 }
 
+const materialize = spawnSync(process.execPath, [path.join(root, "scripts", "materialize-assets.mjs")], { cwd: root, env, stdio: "inherit" });
+if (materialize.status !== 0) throw new Error(`materialize-assets failed (${materialize.status})`);
 run(["build"]);
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
