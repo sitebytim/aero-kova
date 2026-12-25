@@ -86,7 +86,7 @@ export default async function KovaPage() {
           <figure className="concept-card concept-card--wide">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={assetPath("/concepts/kova-lodge-service-desk.webp")} alt="Kova Lodge lobby service desk concept with illuminated quilted front, wood wall and brushed metal symbol" loading="lazy" />
-            <figcaption><strong>Lodge Service Desk</strong><span>Quilted light, warm wood, black slats — tidy and delightfully corporate.</span></figcaption>
+            <figcaption><strong>Lodge Service Desk</strong><span>Marble desk, warm wood, lounge beyond — the same lobby you see from the street.</span></figcaption>
           </figure>
           <figure className="concept-card">
             {/* eslint-disable-next-line @next/next/no-img-element */}
