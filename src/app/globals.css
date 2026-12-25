@@ -373,6 +373,19 @@ main { width: min(1240px, 100%); margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3re
 .member-section { scroll-margin-top: 7rem; }
 .member-section h2 { font-size: 1.55rem; }
 
+.concept-gallery { margin-top: 1.2rem; scroll-margin-top: 7rem; }
+.concept-gallery-heading { max-width: 46rem; margin-bottom: 1rem; }
+.concept-gallery-heading h2 { margin: .2rem 0 .6rem; font-size: clamp(2rem, 5vw, 3.4rem); }
+.concept-gallery-heading p:last-child { color: var(--dim); }
+.concept-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.concept-card { margin: 0; overflow: hidden; border: 1px solid rgba(233,196,106,.28); border-radius: 32px; background: var(--surface-2); }
+.concept-card--wide { grid-column: span 2; }
+.concept-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.concept-card:not(.concept-card--wide) img { aspect-ratio: 4 / 3; }
+.concept-card figcaption { display: grid; gap: .25rem; padding: 1rem 1.15rem 1.15rem; }
+.concept-card figcaption strong { font-family: Jost, Quicksand, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.concept-card figcaption span { color: var(--dim); }
+
 /* Member gate */
 .gate-stage {
   position: relative;
@@ -513,7 +526,8 @@ form.stack { display: grid; gap: 1rem; }
   .shop-hero-scene, .aero-hero-scene, .kova-hero-scene { width: 100vw; min-width: 0; inset: 0; opacity: .72; }
   .shop-hero-copy, .aero-hero-copy, .kova-hero-copy { padding-top: 15rem; }
   .shop-hero, .aero-hero, .kova-hero { min-height: auto; }
-  .shop-footer-blocks, .host-grid, .vitrine-hero { grid-template-columns: 1fr; }
+  .shop-footer-blocks, .host-grid, .vitrine-hero, .concept-grid { grid-template-columns: 1fr; }
+  .concept-card--wide { grid-column: auto; }
   .vitrine-hero { padding-bottom: 6rem; }
   .footer-grid { grid-template-columns: 1fr; }
   .members-banner { grid-template-columns: 1fr; }

@@ -17,5 +17,6 @@ uploads/
 *.sql.gz
 *.tsbuildinfo
 
-# Generated from assets/catalogue/*.webp.b64 by scripts/materialize-assets.mjs
+# Generated from assets/*/*.webp.b64 by scripts/materialize-assets.mjs
 public/catalogue/*.webp
+public/concepts/*.webp

@@ -34,7 +34,10 @@ Allen's PC.
   emblem design previews reused for Urban Merch and the missing Apple Watch
   Ultra 4 photo. Because the GitHub snapshot connector accepts UTF-8 files
   only, photos are stored as base64 text bundles in `assets/catalogue/` and
-  materialized into `public/catalogue/` by `npm run assets:materialize`
+  materialized into `public/catalogue/` by `npm run assets:materialize`.
+  Member-page concept interiors (Hall & Chapel, Lodge & Shard Spaces,
+  Service Vitrine) live the same way in `assets/concepts/` and
+  materialize into `public/concepts/`; the static bundle copies both
   (also run automatically before `dev`, `build`, and `start`). Generated
   WebP files are gitignored; the bundles are the repository source.
 - Catalogue exclusions are deliberate: catalog-v2 cake/coffret are not

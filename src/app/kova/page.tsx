@@ -4,6 +4,7 @@ import { MemberGate } from "@/components/MemberGate";
 import { ClubBackground } from "@/components/ClubBackground";
 import { currentMember } from "@/lib/auth";
 import { canAccessMemberArea } from "@/lib/authz";
+import { assetPath } from "@/lib/site";
 
 import type { Metadata } from "next";
 export const metadata: Metadata = { title: 'KovΛ members’ club', description: 'Kova, after dark: the members-only club side of Aero & Kova, with the open catalogue and private member exchange.', alternates: { canonical: '/kova/' }, openGraph: { title: 'KovΛ members’ club', description: 'Kova, after dark: the members-only club side of Aero & Kova, with the open catalogue and private member exchange.', url: '/kova/' } };
@@ -50,7 +51,7 @@ export default async function KovaPage() {
 
       <KovaNav active="Overview" />
       <PagePills label="ALSO IN" links={[["◆ Shop", "/"], ["Aero", "/aero"], ["◇ Service Vitrine", "/vitrine"]]} />
-      <PagePills label="ON THIS PAGE" links={[["Overview", "#overview"], ["Members", "#members"], ["Prize Pool", "#prize-pool"], ["Points Ledger", "#points-ledger"]]} />
+      <PagePills label="ON THIS PAGE" links={[["Overview", "#overview"], ["Concepts", "#concepts"], ["Members", "#members"], ["Prize Pool", "#prize-pool"], ["Points Ledger", "#points-ledger"]]} />
 
       <section className="members-banner" id="overview" aria-label="Members banner">
         <span>✦ Members</span>
@@ -59,6 +60,31 @@ export default async function KovaPage() {
       </section>
 
       {!signedIn && <MemberGate mode="register" />}
+
+      <section className="concept-gallery" id="concepts" aria-labelledby="concepts-title">
+        <div className="concept-gallery-heading">
+          <p className="eyebrow eyebrow--gold">KOVΛ · CONCEPTS FOR MEMBERS</p>
+          <h2 id="concepts-title">Places we are learning to build.</h2>
+          <p>Conceptual interiors for the Hall and Chapel, the Lodge retreat and Shard Spaces, and the Service Vitrine. Blueprints are entrusted in seasons, as responsibility is demonstrated.</p>
+        </div>
+        <div className="concept-grid">
+          <figure className="concept-card concept-card--wide">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={assetPath("/concepts/kova-hall-chapel.webp")} alt="Kova Hall and Chapel concept with vitrine, hall tables and circular sky-blue chapel" loading="lazy" />
+            <figcaption><strong>Hall &amp; Chapel</strong><span>Working heart, quiet heart, jewel box at the door. No pulpit, no throne.</span></figcaption>
+          </figure>
+          <figure className="concept-card concept-card--wide">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={assetPath("/concepts/kova-lodge-retreat.webp")} alt="Kova Lodge retreat concept with shared hall table, garden, private shard suites and chapel nook" loading="lazy" />
+            <figcaption><strong>Lodge &amp; Shard Spaces</strong><span>Free time earned by substantial service, kept by a light duty of upkeep.</span></figcaption>
+          </figure>
+          <figure className="concept-card">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={assetPath("/concepts/kova-vitrine.webp")} alt="Kova Service Vitrine concept with rounded glass cases and steel-and-quartz emblem" loading="lazy" />
+            <figcaption><strong>Service Vitrine</strong><span>Luxurious, mysterious, delightfully corporate.</span></figcaption>
+          </figure>
+        </div>
+      </section>
 
       <section className="member-sections" aria-label="Kova member sections">
         {memberSections.map(([id, title, copy]) => (
