@@ -75,8 +75,8 @@ export default async function KovaPage() {
           </figure>
           <figure className="concept-card concept-card--wide">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={assetPath("/concepts/kova-lodge-retreat.webp")} alt="Kova Lodge ground-floor lounge with sofas, wooden tables, plants and service desk beyond" loading="lazy" />
-            <figcaption><strong>Lodge &amp; Shard Spaces</strong><span>Ground-floor lounge — free time earned by substantial service, kept by a light duty of upkeep.</span></figcaption>
+            <img src={assetPath("/concepts/kova-lodge-retreat.webp")} alt="Kova Resort relaxation spa with indoor pool, daybeds, waterfall, sauna and fireplace" loading="lazy" />
+            <figcaption><strong>Resort</strong><span>Relaxation spa — partner resorts carry overflow, Kova issues the package.</span></figcaption>
           </figure>
           <figure className="concept-card concept-card--wide">
             {/* eslint-disable-next-line @next/next/no-img-element */}
