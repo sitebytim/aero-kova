@@ -88,6 +88,11 @@ export default async function KovaPage() {
             <img src={assetPath("/concepts/kova-lodge-service-desk.webp")} alt="Kova Lodge lobby service desk concept with illuminated quilted front, wood wall and brushed metal symbol" loading="lazy" />
             <figcaption><strong>Lodge Service Desk</strong><span>Marble desk, warm wood, lounge beyond — the same lobby you see from the street.</span></figcaption>
           </figure>
+          <figure className="concept-card concept-card--wide">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={assetPath("/concepts/kova-lodge-lounge.webp")} alt="Kova Lodge lounge deeper inside with fireplace, cafe counter and service desk beyond" loading="lazy" />
+            <figcaption><strong>Lodge Lounge</strong><span>Deeper in: fireplace, cafe counter, room to linger.</span></figcaption>
+          </figure>
           <figure className="concept-card">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={assetPath("/concepts/kova-vitrine.webp")} alt="Kova Service Vitrine concept with rounded glass cases and steel-and-quartz emblem" loading="lazy" />
