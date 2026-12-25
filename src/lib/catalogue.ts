@@ -503,8 +503,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     "baubles": 14,
     "detail": "Built for longer days and farther places.",
     "specs": [
-      "Standard band or titanium Milanese loop",
-      "Product photo to be added"
+      "Standard band or titanium Milanese loop"
     ],
     "variants": [
       {
@@ -519,11 +518,11 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     "status": "available",
     "images": [
       {
-        "src": "/catalogue/emblem-hero-1.webp",
-        "alt": "Apple Watch Ultra 4 photo coming soon"
+        "src": "/catalogue/apple-watch-ultra-4-1.webp",
+        "alt": "Apple Watch Ultra 4 in black and natural titanium"
       }
     ],
-    "imageAlt": "Apple Watch Ultra 4 photo coming soon",
+    "imageAlt": "Apple Watch Ultra 4 in black and natural titanium",
     "sortOrder": 14
   },
   {

@@ -64,7 +64,7 @@ test("public seed contains no yen, supplier, product-code or admin fields", () =
 
 test("every catalogue image reference has a materializable asset bundle", () => {
   const refs = new Set(CATALOGUE_SEED.flatMap((item) => item.images.map((image) => image.src)));
-  assert.equal(refs.size, 54);
+  assert.equal(refs.size, 55);
   for (const ref of refs) {
     assert.match(ref, /^\/catalogue\/[a-z0-9-]+\.webp$/);
     const bundle = path.join(process.cwd(), "assets", "catalogue", `${path.basename(ref)}.b64`);
