@@ -4,7 +4,7 @@ import test from "node:test";
 
 test("member page carries Hall, Lodge and Vitrine concept images", () => {
   const page = readFileSync("src/app/kova/page.tsx", "utf8");
-  for (const name of ["kova-hall-chapel", "kova-lodge-retreat", "kova-vitrine"]) {
+  for (const name of ["kova-hall-chapel", "kova-lodge-retreat", "kova-vitrine", "kova-lodge-exterior"]) {
     assert.ok(page.includes(`/concepts/${name}.webp`), name);
     assert.ok(existsSync(`assets/concepts/${name}.webp.b64`), name);
   }

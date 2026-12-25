@@ -78,6 +78,11 @@ export default async function KovaPage() {
             <img src={assetPath("/concepts/kova-lodge-retreat.webp")} alt="Kova Lodge retreat concept with shared hall table, garden, private shard suites and chapel nook" loading="lazy" />
             <figcaption><strong>Lodge &amp; Shard Spaces</strong><span>Free time earned by substantial service, kept by a light duty of upkeep.</span></figcaption>
           </figure>
+          <figure className="concept-card concept-card--wide">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={assetPath("/concepts/kova-lodge-exterior.webp")} alt="Kova Lodge business hotel exterior concept with panel facade, champagne light lines and corner glass entrance" loading="lazy" />
+            <figcaption><strong>Lodge Exterior</strong><span>Delightfully corporate from the street: panel grid, light lines, glass spine.</span></figcaption>
+          </figure>
           <figure className="concept-card">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={assetPath("/concepts/kova-vitrine.webp")} alt="Kova Service Vitrine concept with rounded glass cases and steel-and-quartz emblem" loading="lazy" />
