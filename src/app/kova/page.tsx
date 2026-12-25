@@ -80,8 +80,13 @@ export default async function KovaPage() {
           </figure>
           <figure className="concept-card concept-card--wide">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={assetPath("/concepts/kova-lodge-exterior.webp")} alt="Kova Lodge business hotel exterior concept with panel facade, champagne light lines and corner glass entrance" loading="lazy" />
-            <figcaption><strong>Lodge Exterior</strong><span>First Lodge scale: slim infill business hotel, deeper behind the frontage. Partner resorts carry overflow.</span></figcaption>
+            <img src={assetPath("/concepts/kova-lodge-exterior.webp")} alt="Kova Lodge exterior concept with aligned bedroom picture windows, black slat ground floor and brushed metal symbol" loading="lazy" />
+            <figcaption><strong>Lodge Exterior</strong><span>Room windows that make sense: one wide picture window per bedroom. Partner resorts carry overflow.</span></figcaption>
+          </figure>
+          <figure className="concept-card concept-card--wide">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={assetPath("/concepts/kova-lodge-service-desk.webp")} alt="Kova Lodge lobby service desk concept with illuminated quilted front, wood wall and brushed metal symbol" loading="lazy" />
+            <figcaption><strong>Lodge Service Desk</strong><span>Quilted light, warm wood, black slats — tidy and delightfully corporate.</span></figcaption>
           </figure>
           <figure className="concept-card">
             {/* eslint-disable-next-line @next/next/no-img-element */}
