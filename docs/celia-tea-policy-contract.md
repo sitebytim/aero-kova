@@ -59,3 +59,27 @@ fee waived with no sales guarantee; term/termination;
 confidentiality; force majeure; governing law Japan;
 Chinese text controls in the supplier draft, English gloss
 for reference; counsel review before signing.
+
+## Complete service quote — examples
+
+Assumptions: OpenLogi inbound amortized 20 items/carton +
+30 days storage + domestic delivery, tax included SS approx.
+¥330/order, 60-size approx. ¥686/order; Kova 3.0%; STORES
+Free card 5.5% + ¥40 until plan upgrade. Complete service
+quote = OpenLogi actual + Kova 3.0% + STORES fee. Supplier
+receives tea + China shipping in full; quote is customer-price
+build, not a deduction. Actual rates confirmed at account/
+order; examples do not guarantee sales or final price.
+
+| Customer price | SS service | SS remaining | 60 service | 60 remaining |
+|---:|---:|---:|---:|---:|
+| ¥5,000 | ¥795 | ¥4,205 | ¥1,151 | ¥3,849 |
+| ¥8,000 | ¥1,050 | ¥6,950 | ¥1,406 | ¥6,594 |
+| ¥10,000 | ¥1,220 | ¥8,780 | ¥1,576 | ¥8,424 |
+| ¥15,000 | ¥1,645 | ¥13,355 | ¥2,001 | ¥12,999 |
+
+Remaining = tea inventory + China-to-Kova shipping +
+import/tax/buffer. Formula (card, before rounding):
+P = (tea + China shipping + OpenLogi actual + ¥40 +
+import/tax/buffer) / (1 - 3.0% - 5.5%).
+Other STORES payment methods may cost more.
