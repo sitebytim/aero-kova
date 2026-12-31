@@ -218,3 +218,25 @@ or, after cutover, `site:aero-kova.site`.
 > published Pages site is public even when its source repository is private.
 > Do not make the repository public just to enable Pages without Allen's
 > explicit decision.
+
+## Cloudflare free stack (chosen 2026-12-31)
+
+Allen chose Cloudflare Pages + Workers + D1 + R2 as the free hosting
+path toward live login, database, comments/reactions, newsletter
+signup and admin/member rooms by March 2027. GitHub Pages remains the
+recruiting/showcase mirror until the Cloudflare URL is verified; STORES
+remains the temporary sales site and payments stay there.
+
+Already prepared in this repo: `wrangler.toml` (Pages project
+`aero-kova`, output `dist-static`, D1 binding `DB`, R2 binding `MEDIA`
+for bucket `aero-kova-assets`), lean Pages Functions in `functions/api/`
+(health, newsletter, comments, reactions, admin queue), and the D1
+migration `migrations/0001_live_slice.sql`. No secrets are committed;
+`ADMIN_TOKEN` is an encrypted Pages secret, and the D1 `database_id`
+placeholder must be replaced with the real ID after the database is
+created in Allen's Cloudflare account.
+
+Exact dashboard steps, build command, verification checks, free limits
+and the upgrade trigger: [docs/cloudflare-free-stack.md](docs/cloudflare-free-stack.md).
+Attach `aero-kova.com` only when development is finished and Allen
+approves the registrar purchase.

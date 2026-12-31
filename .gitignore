@@ -20,3 +20,8 @@ uploads/
 # Generated from assets/*/*.webp.b64 by scripts/materialize-assets.mjs
 public/catalogue/*.webp
 public/concepts/*.webp
+
+# Cloudflare local state/secrets
+.wrangler/
+.dev.vars
+.dev.vars.*

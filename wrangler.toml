@@ -1,0 +1,35 @@
+# Aero & Kova — Cloudflare Pages free-stack configuration.
+# Allen chose the Cloudflare free stack on 2026-12-31. No secrets live in
+# this file. ADMIN_TOKEN is set as an encrypted Pages secret in the
+# Cloudflare dashboard (Settings -> Environment variables -> Encrypt),
+# never committed here.
+#
+# BEFORE FIRST DEPLOY: replace the D1 database_id placeholder below with
+# the real id printed by `wrangler d1 create aero-kova` (or shown in the
+# dashboard under Workers & Pages -> D1 -> aero-kova). Deploying with the
+# placeholder will fail on purpose rather than silently bind nothing.
+# Full step-by-step: docs/cloudflare-free-stack.md
+
+name = "aero-kova"
+compatibility_date = "2026-12-31"
+pages_build_output_dir = "dist-static"
+
+[vars]
+PUBLIC_SITE_URL = "https://aero-kova.pages.dev"
+STORES_URL = "https://aero-kova.stores.jp"
+GITHUB_PAGES_URL = "https://sitebytim.github.io/aero-kova"
+
+# D1 database for the live slice: newsletter, gallery comments/reactions,
+# admin queue. Binding name used by functions/api/* is DB.
+[[d1_databases]]
+binding = "DB"
+database_name = "aero-kova"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# R2 bucket for member/catalogue media later. Binding is MEDIA, not
+# ASSETS: Cloudflare Pages reserves env.ASSETS for serving the static
+# site itself, so an R2 binding named ASSETS would collide with it.
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "aero-kova-assets"
