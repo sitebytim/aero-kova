@@ -49,7 +49,7 @@ function ShopFooter() {
           <Link href="/#apple">Apple</Link>
           <Link href="/#stream-gear">Stream Gear</Link>
           <Link href="/#jewelry">Jewelry</Link>
-          <Link href="/#urban-merch">Urban merch</Link>
+          <Link href="/#teahouse-tea">Teahouse Tea</Link><Link href="/#louis-vuitton">Louis Vuitton</Link><Link href="/#mens-formal">Men’s Formal</Link><Link href="/#yachts">Yachts</Link><Link href="/#wish-gallery">Wish Gallery</Link><Link href="/#urban-merch">Urban merch keepers</Link>
         </section>
         <section>
           <p className="footer-brand footer-brand--sky">Aero</p>
@@ -66,8 +66,8 @@ function ShopFooter() {
           <Link href="/zine">The Zine</Link>
           <Link href="/register">Become a member</Link>
           <Link href="/login">Log in</Link>
-          <Link href="/kova">Kova page</Link>
-          <a href="https://aero-kova.stores.jp/" target="_blank" rel="noreferrer">Kova Lux Array ↗</a>
+          <Link href="/kova">Kova page</Link><Link href="/tea">Teahouse Tea</Link><Link href="/vitrine">Service Vitrine</Link><span>Work in progress · fully operational March 2027</span>
+          <a href="https://aero-kova.stores.jp/" target="_blank" rel="noreferrer">Temporary sales site ↗</a>
           <span>Community fund · pledge threshold set by the desk</span>
         </section>
       </div>

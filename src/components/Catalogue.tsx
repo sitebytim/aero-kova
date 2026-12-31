@@ -11,10 +11,28 @@ import { Emblem } from "./Emblem";
 import { assetPath } from "@/lib/site";
 
 const SECTION_ORDER = [
-  { category: "Apple", id: "apple", title: "Apple" },
-  { category: "Stream Gear", id: "stream-gear", title: "Stream Gear" },
-  { category: "Jewelry", id: "jewelry", title: "Jewelry" },
-  { category: "Urban Merch", id: "urban-merch", title: "Urban merch" },
+  { category: "Teahouse Tea", id: "teahouse-tea", title: "Teahouse Tea", note: "Luxurious bespoke gift · shipping + Kova 3.0% fee included · not yet for sale" },
+  { category: "Apple", id: "apple", title: "Apple", note: "Baubles · members' exchange" },
+  { category: "Louis Vuitton", id: "louis-vuitton", title: "Louis Vuitton", note: "Eleven-piece ladder · baubles-only" },
+  { category: "Jewelry", id: "jewelry", title: "Jewelry", note: "Baubles · members' exchange" },
+  { category: "Accessories", id: "accessories", title: "Accessories", note: "Baubles · members' exchange" },
+  { category: "Men's Formal", id: "mens-formal", title: "Men's Formal", note: "26 pieces + six rent-to-own lanes in the full Space" },
+  { category: "Women's Most Requested", id: "womens-most-requested", title: "Women's Most Requested", note: "Baubles · members' exchange" },
+  { category: "Men's Most Requested", id: "mens-most-requested", title: "Men's Most Requested", note: "Baubles · members' exchange" },
+  { category: "Tokyo Brands", id: "tokyo-brands", title: "Tokyo Brands", note: "Baubles · members' exchange" },
+  { category: "Okayama Brands", id: "okayama-brands", title: "Okayama Brands", note: "Baubles · members' exchange" },
+  { category: "Tech", id: "tech", title: "Tech", note: "Baubles · members' exchange" },
+  { category: "Stream Gear", id: "stream-gear", title: "Stream Gear", note: "Baubles · members' exchange" },
+  { category: "Media Equipment", id: "media-equipment", title: "Media Equipment", note: "Baubles · members' exchange" },
+  { category: "Supermarket", id: "supermarket", title: "Supermarket · shelf-stable", note: "Shelf-stable only · no perishables" },
+  { category: "Yachts", id: "yachts", title: "Yachts", note: "Sanlorenzo + Japanese + sailing · provisional baubles" },
+  { category: "Vehicles", id: "vehicles", title: "Vehicles", note: "Members shelf in the full Space" },
+  { category: "Coins", id: "coins", title: "Coins", note: "Members shelf in the full Space" },
+  { category: "Rare Plush", id: "rare-plush", title: "Rare Plush", note: "Members shelf in the full Space" },
+  { category: "Intimates", id: "intimates", title: "Intimates", note: "Members shelf in the full Space" },
+  { category: "Wish Gallery", id: "wish-gallery", title: "Wish Gallery", note: "Wishes, lux pledges, desk approval" },
+  { category: "Popularity", id: "popularity", title: "Popularity", note: "Aggregate only" },
+  { category: "Urban Merch", id: "urban-merch", title: "Urban merch", note: "Keepers only · mug, long glass cup, keychain coming soon" },
 ] as const;
 
 const JEWELRY_FILTERS = ["All", "Earrings", "Necklaces & pendants", "Rings"] as const;
@@ -77,10 +95,10 @@ export function Catalogue({ items }: { items: PublicCatalogueItem[] }) {
       </div>
 
       {sections.map((section) => (
-        <section className="catalogue-section" id={section.id} key={section.id} aria-labelledby={`${section.id}-title`}>
+        <section className="catalogue-section" data-category={section.id} id={section.id} key={section.id} aria-labelledby={`${section.id}-title`}>
           <div className="section-heading">
             <h2 id={`${section.id}-title`}>{section.title}</h2>
-            <span>Baubles · members&apos; exchange</span>
+            <span>{section.note}</span>
           </div>
 
           {section.category === "Apple" && (
@@ -134,7 +152,7 @@ export function Catalogue({ items }: { items: PublicCatalogueItem[] }) {
           )}
 
           {section.category === "Urban Merch" && (
-            <p className="section-note">Ring &amp; Gem mug and long glass cup stay online. Keychain coming soon.</p>
+            <p className="section-note">Keepers only: Ring &amp; Gem mug, long glass cup, and keychain coming soon. Apparel merch is down.</p>
           )}
 
           <div className="grid">

@@ -19,12 +19,12 @@ export default async function VitrinePage() {
           <p className="kova-wordmark kova-wordmark--large">KovΛ</p>
           <h1 id="vitrine-title" className="brand-heading">Service Vitrine</h1>
           <p className="hero-lede">Luxurious, mysterious, delightfully corporate.</p>
-          <p>Corporate minimalist display for cocoa butter cream, fragrance, light jewelry accessories, samples and new-member trinkets.</p>
+          <p>Corporate minimalist display for cocoa butter cream, fragrance, light jewelry accessories, samples and new-member trinkets. Teahouse tea joins as a luxurious bespoke gift — shipping and Kova 3.0% fee included in the buyer price, Kova buys inventory, seller ships only to Kova.</p><p>First enterprise member — a tea house — recruited by administrative action, free of charge. Temporary sales site until web design is finished: aero-kova.stores.jp. Work in progress, expected fully operational March 2027.</p>
         </div>
         <figure className="vitrine-image">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`${process.env.NEXT_PUBLIC_STATIC_BASE_PATH || ""}/catalogue/emblem-hero-1.webp`} alt="KovΛ gold ring and sky-blue gem emblem" />
-          <figcaption>Steel-and-quartz emblem treatment · KovΛ</figcaption>
+          <img src={`${process.env.NEXT_PUBLIC_STATIC_BASE_PATH || ""}/concepts/kova-vitrine-storefront.webp`} alt="KovΛ Service Vitrine concept storefront with ring-and-gem totem and glass cases" />
+          <figcaption>Service Vitrine concept · hero pieces in glass, quiet service</figcaption>
         </figure>
       </section>
 

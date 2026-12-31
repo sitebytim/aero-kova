@@ -1,4 +1,4 @@
-export const CATEGORIES = ["Apple", "Jewelry", "Stream Gear", "Urban Merch"] as const;
+export const CATEGORIES = ["Apple", "Louis Vuitton", "Jewelry", "Accessories", "Men's Formal", "Women's Most Requested", "Men's Most Requested", "Tokyo Brands", "Okayama Brands", "Tech", "Stream Gear", "Media Equipment", "Supermarket", "Teahouse Tea", "Yachts", "Vehicles", "Coins", "Rare Plush", "Intimates", "Wish Gallery", "Popularity", "Urban Merch"] as const;
 export type Category = (typeof CATEGORIES)[number];
 export const APPLE_SUBFILTERS = ["All", "iPhone", "iPad", "Mac", "AirPods", "Watch", "Pencil", "Home"] as const;
 
@@ -827,334 +827,1261 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     "sortOrder": 23
   },
   {
-    "slug": "urban-flagship-tee-black",
-    "name": "Aero Ring & Gem Tee — Black",
-    "category": "Urban Merch",
-    "subcategory": "Emblem collection",
-    "baubles": null,
-    "detail": "The gold ring and sky-blue gem, kept simple.",
-    "specs": [
-      "Urban Merch online collection",
-      "Design preview shown; product photography to be added"
-    ],
-    "variants": [],
-    "status": "urban",
-    "images": [
-      {
-        "src": "/catalogue/emblem-hero-1.webp",
-        "alt": "Aero Ring & Gem Tee — Black design preview"
-      }
-    ],
-    "imageAlt": "Aero Ring & Gem Tee — Black design preview",
-    "sortOrder": 24
-  },
-  {
-    "slug": "urban-emblem-tee-white",
-    "name": "Aero & Kova Emblem Tee — White",
-    "category": "Urban Merch",
-    "subcategory": "Emblem collection",
-    "baubles": null,
-    "detail": "The gold ring and sky-blue gem, kept simple.",
-    "specs": [
-      "Urban Merch online collection",
-      "Design preview shown; product photography to be added"
-    ],
-    "variants": [],
-    "status": "urban",
-    "images": [
-      {
-        "src": "/catalogue/emblem-flat-1.webp",
-        "alt": "Aero & Kova Emblem Tee — White design preview"
-      }
-    ],
-    "imageAlt": "Aero & Kova Emblem Tee — White design preview",
-    "sortOrder": 25
-  },
-  {
-    "slug": "urban-one-point-tee",
-    "name": "Aero & Kova One-Point Tee",
-    "category": "Urban Merch",
-    "subcategory": "Emblem collection",
-    "baubles": null,
-    "detail": "The gold ring and sky-blue gem, kept simple.",
-    "specs": [
-      "Urban Merch online collection",
-      "Design preview shown; product photography to be added"
-    ],
-    "variants": [],
-    "status": "urban",
-    "images": [
-      {
-        "src": "/catalogue/emblem-flat-1.webp",
-        "alt": "Aero & Kova One-Point Tee design preview"
-      }
-    ],
-    "imageAlt": "Aero & Kova One-Point Tee design preview",
-    "sortOrder": 26
-  },
-  {
-    "slug": "urban-oversized-tee",
-    "name": "Aero & Kova Oversized Tee",
-    "category": "Urban Merch",
-    "subcategory": "Emblem collection",
-    "baubles": null,
-    "detail": "The gold ring and sky-blue gem, kept simple.",
-    "specs": [
-      "Urban Merch online collection",
-      "Design preview shown; product photography to be added"
-    ],
-    "variants": [],
-    "status": "urban",
-    "images": [
-      {
-        "src": "/catalogue/emblem-hero-1.webp",
-        "alt": "Aero & Kova Oversized Tee design preview"
-      }
-    ],
-    "imageAlt": "Aero & Kova Oversized Tee design preview",
-    "sortOrder": 27
-  },
-  {
-    "slug": "urban-heavyweight-tee",
-    "name": "Aero & Kova Heavyweight Tee",
-    "category": "Urban Merch",
-    "subcategory": "Emblem collection",
-    "baubles": null,
-    "detail": "The gold ring and sky-blue gem, kept simple.",
-    "specs": [
-      "Urban Merch online collection",
-      "Design preview shown; product photography to be added"
-    ],
-    "variants": [],
-    "status": "urban",
-    "images": [
-      {
-        "src": "/catalogue/emblem-hero-1.webp",
-        "alt": "Aero & Kova Heavyweight Tee design preview"
-      }
-    ],
-    "imageAlt": "Aero & Kova Heavyweight Tee design preview",
-    "sortOrder": 28
-  },
-  {
-    "slug": "urban-lightweight-tee",
-    "name": "Aero & Kova Lightweight Tee",
-    "category": "Urban Merch",
-    "subcategory": "Emblem collection",
-    "baubles": null,
-    "detail": "The gold ring and sky-blue gem, kept simple.",
-    "specs": [
-      "Urban Merch online collection",
-      "Design preview shown; product photography to be added"
-    ],
-    "variants": [],
-    "status": "urban",
-    "images": [
-      {
-        "src": "/catalogue/emblem-flat-1.webp",
-        "alt": "Aero & Kova Lightweight Tee design preview"
-      }
-    ],
-    "imageAlt": "Aero & Kova Lightweight Tee design preview",
-    "sortOrder": 29
-  },
-  {
-    "slug": "urban-dry-tee",
-    "name": "Aero & Kova Dry Tee",
-    "category": "Urban Merch",
-    "subcategory": "Emblem collection",
-    "baubles": null,
-    "detail": "The gold ring and sky-blue gem, kept simple.",
-    "specs": [
-      "Urban Merch online collection",
-      "Design preview shown; product photography to be added"
-    ],
-    "variants": [],
-    "status": "urban",
-    "images": [
-      {
-        "src": "/catalogue/emblem-flat-1.webp",
-        "alt": "Aero & Kova Dry Tee design preview"
-      }
-    ],
-    "imageAlt": "Aero & Kova Dry Tee design preview",
-    "sortOrder": 30
-  },
-  {
-    "slug": "urban-standard-hoodie",
-    "name": "Aero & Kova Standard Hoodie",
-    "category": "Urban Merch",
-    "subcategory": "Emblem collection",
-    "baubles": null,
-    "detail": "The gold ring and sky-blue gem, kept simple.",
-    "specs": [
-      "Urban Merch online collection",
-      "Design preview shown; product photography to be added"
-    ],
-    "variants": [],
-    "status": "urban",
-    "images": [
-      {
-        "src": "/catalogue/emblem-hero-1.webp",
-        "alt": "Aero & Kova Standard Hoodie design preview"
-      }
-    ],
-    "imageAlt": "Aero & Kova Standard Hoodie design preview",
-    "sortOrder": 31
-  },
-  {
-    "slug": "urban-big-hoodie",
-    "name": "Aero & Kova Big Hoodie",
-    "category": "Urban Merch",
-    "subcategory": "Emblem collection",
-    "baubles": null,
-    "detail": "The gold ring and sky-blue gem, kept simple.",
-    "specs": [
-      "Urban Merch online collection",
-      "Design preview shown; product photography to be added"
-    ],
-    "variants": [],
-    "status": "urban",
-    "images": [
-      {
-        "src": "/catalogue/emblem-hero-1.webp",
-        "alt": "Aero & Kova Big Hoodie design preview"
-      }
-    ],
-    "imageAlt": "Aero & Kova Big Hoodie design preview",
-    "sortOrder": 32
-  },
-  {
-    "slug": "urban-heavyweight-hoodie",
-    "name": "Aero & Kova Heavyweight Hoodie",
-    "category": "Urban Merch",
-    "subcategory": "Emblem collection",
-    "baubles": null,
-    "detail": "The gold ring and sky-blue gem, kept simple.",
-    "specs": [
-      "Urban Merch online collection",
-      "Design preview shown; product photography to be added"
-    ],
-    "variants": [],
-    "status": "urban",
-    "images": [
-      {
-        "src": "/catalogue/emblem-hero-1.webp",
-        "alt": "Aero & Kova Heavyweight Hoodie design preview"
-      }
-    ],
-    "imageAlt": "Aero & Kova Heavyweight Hoodie design preview",
-    "sortOrder": 33
-  },
-  {
-    "slug": "urban-heavyweight-zip-hoodie",
-    "name": "Aero & Kova Heavyweight Zip Hoodie",
-    "category": "Urban Merch",
-    "subcategory": "Emblem collection",
-    "baubles": null,
-    "detail": "The gold ring and sky-blue gem, kept simple.",
-    "specs": [
-      "Urban Merch online collection",
-      "Design preview shown; product photography to be added"
-    ],
-    "variants": [],
-    "status": "urban",
-    "images": [
-      {
-        "src": "/catalogue/emblem-hero-1.webp",
-        "alt": "Aero & Kova Heavyweight Zip Hoodie design preview"
-      }
-    ],
-    "imageAlt": "Aero & Kova Heavyweight Zip Hoodie design preview",
-    "sortOrder": 34
-  },
-  {
-    "slug": "urban-cap",
-    "name": "Aero & Kova Cap",
-    "category": "Urban Merch",
-    "subcategory": "Emblem collection",
-    "baubles": null,
-    "detail": "The gold ring and sky-blue gem, kept simple.",
-    "specs": [
-      "Urban Merch online collection",
-      "Design preview shown; product photography to be added"
-    ],
-    "variants": [],
-    "status": "urban",
-    "images": [
-      {
-        "src": "/catalogue/emblem-flat-1.webp",
-        "alt": "Aero & Kova Cap design preview"
-      }
-    ],
-    "imageAlt": "Aero & Kova Cap design preview",
-    "sortOrder": 35
-  },
-  {
     "slug": "urban-mug",
-    "name": "Aero & Kova Mug",
+    "name": "Ring & Gem Mug",
     "category": "Urban Merch",
     "subcategory": "Emblem collection",
     "baubles": null,
-    "detail": "The gold ring and sky-blue gem, kept simple.",
+    "detail": "Ring & Gem mug — keeper piece, stays online.",
     "specs": [
-      "Urban Merch online collection",
-      "Design preview shown; product photography to be added"
+      "Urban Merch keeper",
+      "Mug"
     ],
     "variants": [],
     "status": "urban",
     "images": [
       {
         "src": "/catalogue/emblem-disc-1.webp",
-        "alt": "Aero & Kova Mug design preview"
+        "alt": "Ring & Gem Mug design preview"
       }
     ],
-    "imageAlt": "Aero & Kova Mug design preview",
+    "imageAlt": "Ring & Gem Mug design preview",
     "sortOrder": 36
   },
   {
     "slug": "urban-long-glass",
-    "name": "Aero & Kova Long Glass",
+    "name": "Ring & Gem Long Glass Cup",
     "category": "Urban Merch",
     "subcategory": "Emblem collection",
     "baubles": null,
-    "detail": "The gold ring and sky-blue gem, kept simple.",
+    "detail": "Ring & Gem long glass cup — keeper piece, stays online.",
     "specs": [
-      "Urban Merch online collection",
-      "Design preview shown; product photography to be added"
+      "Urban Merch keeper",
+      "Long glass cup"
     ],
     "variants": [],
     "status": "urban",
     "images": [
       {
         "src": "/catalogue/emblem-disc-1.webp",
-        "alt": "Aero & Kova Long Glass design preview"
+        "alt": "Ring & Gem Long Glass Cup design preview"
       }
     ],
-    "imageAlt": "Aero & Kova Long Glass design preview",
+    "imageAlt": "Ring & Gem Long Glass Cup design preview",
     "sortOrder": 37
   },
   {
-    "slug": "urban-sticker",
-    "name": "Aero & Kova Emblem Sticker",
+    "slug": "ring-gem-keychain",
+    "name": "Ring & Gem Keychain",
     "category": "Urban Merch",
-    "subcategory": "Emblem collection",
     "baubles": null,
-    "detail": "The gold ring and sky-blue gem, kept simple.",
+    "detail": "Ring & Gem keychain — coming soon.",
     "specs": [
-      "Urban Merch online collection",
-      "Design preview shown; product photography to be added"
+      "Urban Merch keeper",
+      "Coming soon"
     ],
     "variants": [],
     "status": "urban",
+    "images": [],
+    "imageAlt": "Ring & Gem Keychain",
+    "sortOrder": 38
+  },
+  {
+    "slug": "louis-vuitton-shelf-01",
+    "name": "Louis Vuitton shelf piece 01",
+    "category": "Louis Vuitton",
+    "baubles": 5,
+    "detail": "Eleven-piece Louis Vuitton ladder in the full Space; baubles-only here, no brand link or yen price.",
+    "specs": [
+      "Baubles-only",
+      "Authorised sourcing only once funded",
+      "Nano value provisional where marked in Space"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [],
+    "imageAlt": "Louis Vuitton shelf piece 01",
+    "sortOrder": 39
+  },
+  {
+    "slug": "louis-vuitton-shelf-02",
+    "name": "Louis Vuitton shelf piece 02",
+    "category": "Louis Vuitton",
+    "baubles": 5,
+    "detail": "Eleven-piece Louis Vuitton ladder in the full Space; baubles-only here, no brand link or yen price.",
+    "specs": [
+      "Baubles-only",
+      "Authorised sourcing only once funded",
+      "Nano value provisional where marked in Space"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [],
+    "imageAlt": "Louis Vuitton shelf piece 02",
+    "sortOrder": 40
+  },
+  {
+    "slug": "louis-vuitton-shelf-03",
+    "name": "Louis Vuitton shelf piece 03",
+    "category": "Louis Vuitton",
+    "baubles": 16,
+    "detail": "Eleven-piece Louis Vuitton ladder in the full Space; baubles-only here, no brand link or yen price.",
+    "specs": [
+      "Baubles-only",
+      "Authorised sourcing only once funded",
+      "Nano value provisional where marked in Space"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [],
+    "imageAlt": "Louis Vuitton shelf piece 03",
+    "sortOrder": 41
+  },
+  {
+    "slug": "louis-vuitton-shelf-04",
+    "name": "Louis Vuitton shelf piece 04",
+    "category": "Louis Vuitton",
+    "baubles": 17,
+    "detail": "Eleven-piece Louis Vuitton ladder in the full Space; baubles-only here, no brand link or yen price.",
+    "specs": [
+      "Baubles-only",
+      "Authorised sourcing only once funded",
+      "Nano value provisional where marked in Space"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [],
+    "imageAlt": "Louis Vuitton shelf piece 04",
+    "sortOrder": 42
+  },
+  {
+    "slug": "louis-vuitton-shelf-05",
+    "name": "Louis Vuitton shelf piece 05",
+    "category": "Louis Vuitton",
+    "baubles": 18,
+    "detail": "Eleven-piece Louis Vuitton ladder in the full Space; baubles-only here, no brand link or yen price.",
+    "specs": [
+      "Baubles-only",
+      "Authorised sourcing only once funded",
+      "Nano value provisional where marked in Space"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [],
+    "imageAlt": "Louis Vuitton shelf piece 05",
+    "sortOrder": 43
+  },
+  {
+    "slug": "louis-vuitton-shelf-06",
+    "name": "Louis Vuitton shelf piece 06",
+    "category": "Louis Vuitton",
+    "baubles": 18,
+    "detail": "Eleven-piece Louis Vuitton ladder in the full Space; baubles-only here, no brand link or yen price.",
+    "specs": [
+      "Baubles-only",
+      "Authorised sourcing only once funded",
+      "Nano value provisional where marked in Space"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [],
+    "imageAlt": "Louis Vuitton shelf piece 06",
+    "sortOrder": 44
+  },
+  {
+    "slug": "louis-vuitton-shelf-07",
+    "name": "Louis Vuitton shelf piece 07",
+    "category": "Louis Vuitton",
+    "baubles": 22,
+    "detail": "Eleven-piece Louis Vuitton ladder in the full Space; baubles-only here, no brand link or yen price.",
+    "specs": [
+      "Baubles-only",
+      "Authorised sourcing only once funded",
+      "Nano value provisional where marked in Space"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [],
+    "imageAlt": "Louis Vuitton shelf piece 07",
+    "sortOrder": 45
+  },
+  {
+    "slug": "louis-vuitton-shelf-08",
+    "name": "Louis Vuitton shelf piece 08",
+    "category": "Louis Vuitton",
+    "baubles": 29,
+    "detail": "Eleven-piece Louis Vuitton ladder in the full Space; baubles-only here, no brand link or yen price.",
+    "specs": [
+      "Baubles-only",
+      "Authorised sourcing only once funded",
+      "Nano value provisional where marked in Space"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [],
+    "imageAlt": "Louis Vuitton shelf piece 08",
+    "sortOrder": 46
+  },
+  {
+    "slug": "louis-vuitton-shelf-09",
+    "name": "Louis Vuitton shelf piece 09",
+    "category": "Louis Vuitton",
+    "baubles": 34,
+    "detail": "Eleven-piece Louis Vuitton ladder in the full Space; baubles-only here, no brand link or yen price.",
+    "specs": [
+      "Baubles-only",
+      "Authorised sourcing only once funded",
+      "Nano value provisional where marked in Space"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [],
+    "imageAlt": "Louis Vuitton shelf piece 09",
+    "sortOrder": 47
+  },
+  {
+    "slug": "louis-vuitton-shelf-10",
+    "name": "Louis Vuitton shelf piece 10",
+    "category": "Louis Vuitton",
+    "baubles": 41,
+    "detail": "Eleven-piece Louis Vuitton ladder in the full Space; baubles-only here, no brand link or yen price.",
+    "specs": [
+      "Baubles-only",
+      "Authorised sourcing only once funded",
+      "Nano value provisional where marked in Space"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [],
+    "imageAlt": "Louis Vuitton shelf piece 10",
+    "sortOrder": 48
+  },
+  {
+    "slug": "louis-vuitton-shelf-11",
+    "name": "Louis Vuitton shelf piece 11",
+    "category": "Louis Vuitton",
+    "baubles": 43,
+    "detail": "Eleven-piece Louis Vuitton ladder in the full Space; baubles-only here, no brand link or yen price.",
+    "specs": [
+      "Baubles-only",
+      "Authorised sourcing only once funded",
+      "Nano value provisional where marked in Space"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [],
+    "imageAlt": "Louis Vuitton shelf piece 11",
+    "sortOrder": 49
+  },
+  {
+    "slug": "classic-three-piece-suit",
+    "name": "Classic three-piece suit",
+    "category": "Men's Formal",
+    "baubles": null,
+    "detail": "Men’s Formal shelf: 26 pieces plus six rent-to-own lanes in the full Space; provisional baubles where shown.",
+    "specs": [
+      "26-piece shelf in full Space",
+      "Rent-to-own lanes desk-confirmed",
+      "Hygiene pieces purchase-only"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Classic three-piece suit",
+    "sortOrder": 50
+  },
+  {
+    "slug": "trench-coat",
+    "name": "Trench coat",
+    "category": "Men's Formal",
+    "baubles": null,
+    "detail": "Men’s Formal shelf: 26 pieces plus six rent-to-own lanes in the full Space; provisional baubles where shown.",
+    "specs": [
+      "26-piece shelf in full Space",
+      "Rent-to-own lanes desk-confirmed",
+      "Hygiene pieces purchase-only"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Trench coat",
+    "sortOrder": 51
+  },
+  {
+    "slug": "formal-loafers",
+    "name": "Formal loafers",
+    "category": "Men's Formal",
+    "baubles": null,
+    "detail": "Men’s Formal shelf: 26 pieces plus six rent-to-own lanes in the full Space; provisional baubles where shown.",
+    "specs": [
+      "26-piece shelf in full Space",
+      "Rent-to-own lanes desk-confirmed",
+      "Hygiene pieces purchase-only"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Formal loafers",
+    "sortOrder": 52
+  },
+  {
+    "slug": "luxury-sunglasses",
+    "name": "Luxury sunglasses",
+    "category": "Men's Formal",
+    "baubles": null,
+    "detail": "Men’s Formal shelf: 26 pieces plus six rent-to-own lanes in the full Space; provisional baubles where shown.",
+    "specs": [
+      "26-piece shelf in full Space",
+      "Rent-to-own lanes desk-confirmed",
+      "Hygiene pieces purchase-only"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Luxury sunglasses",
+    "sortOrder": 53
+  },
+  {
+    "slug": "tabio-business-socks-set",
+    "name": "Tabio MEN business socks · set of five",
+    "category": "Men's Formal",
+    "baubles": 1,
+    "detail": "Men’s Formal shelf: 26 pieces plus six rent-to-own lanes in the full Space; provisional baubles where shown.",
+    "specs": [
+      "26-piece shelf in full Space",
+      "Rent-to-own lanes desk-confirmed",
+      "Hygiene pieces purchase-only"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [],
+    "imageAlt": "Tabio MEN business socks · set of five",
+    "sortOrder": 54
+  },
+  {
+    "slug": "halison-merino-socks-set",
+    "name": "HALISON fine merino business socks · set of five",
+    "category": "Men's Formal",
+    "baubles": 1,
+    "detail": "Men’s Formal shelf: 26 pieces plus six rent-to-own lanes in the full Space; provisional baubles where shown.",
+    "specs": [
+      "26-piece shelf in full Space",
+      "Rent-to-own lanes desk-confirmed",
+      "Hygiene pieces purchase-only"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [],
+    "imageAlt": "HALISON fine merino business socks · set of five",
+    "sortOrder": 55
+  },
+  {
+    "slug": "gunze-body-wild-set",
+    "name": "GUNZE BODY WILD boxers · set of five",
+    "category": "Men's Formal",
+    "baubles": 1,
+    "detail": "Men’s Formal shelf: 26 pieces plus six rent-to-own lanes in the full Space; provisional baubles where shown.",
+    "specs": [
+      "26-piece shelf in full Space",
+      "Rent-to-own lanes desk-confirmed",
+      "Hygiene pieces purchase-only"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [],
+    "imageAlt": "GUNZE BODY WILD boxers · set of five",
+    "sortOrder": 56
+  },
+  {
+    "slug": "uniqlo-london-striped-set",
+    "name": "UNIQLO Woven Trunks · London Striped · set of five",
+    "category": "Men's Formal",
+    "baubles": 1,
+    "detail": "Men’s Formal shelf: 26 pieces plus six rent-to-own lanes in the full Space; provisional baubles where shown.",
+    "specs": [
+      "26-piece shelf in full Space",
+      "Rent-to-own lanes desk-confirmed",
+      "Hygiene pieces purchase-only"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [],
+    "imageAlt": "UNIQLO Woven Trunks · London Striped · set of five",
+    "sortOrder": 57
+  },
+  {
+    "slug": "burberry-check-cashmere-socks",
+    "name": "Burberry check cotton-cashmere socks",
+    "category": "Men's Formal",
+    "baubles": 2,
+    "detail": "Men’s Formal shelf: 26 pieces plus six rent-to-own lanes in the full Space; provisional baubles where shown.",
+    "specs": [
+      "26-piece shelf in full Space",
+      "Rent-to-own lanes desk-confirmed",
+      "Hygiene pieces purchase-only"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [],
+    "imageAlt": "Burberry check cotton-cashmere socks",
+    "sortOrder": 58
+  },
+  {
+    "slug": "burberry-check-cotton-socks",
+    "name": "Burberry check cotton socks",
+    "category": "Men's Formal",
+    "baubles": 2,
+    "detail": "Men’s Formal shelf: 26 pieces plus six rent-to-own lanes in the full Space; provisional baubles where shown.",
+    "specs": [
+      "26-piece shelf in full Space",
+      "Rent-to-own lanes desk-confirmed",
+      "Hygiene pieces purchase-only"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [],
+    "imageAlt": "Burberry check cotton socks",
+    "sortOrder": 59
+  },
+  {
+    "slug": "burberry-check-boxers",
+    "name": "Burberry check cotton boxer shorts",
+    "category": "Men's Formal",
+    "baubles": 2,
+    "detail": "Men’s Formal shelf: 26 pieces plus six rent-to-own lanes in the full Space; provisional baubles where shown.",
+    "specs": [
+      "26-piece shelf in full Space",
+      "Rent-to-own lanes desk-confirmed",
+      "Hygiene pieces purchase-only"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [],
+    "imageAlt": "Burberry check cotton boxer shorts",
+    "sortOrder": 60
+  },
+  {
+    "slug": "wardrobe-rent-to-own",
+    "name": "Uniform + wardrobe rent-to-own lanes",
+    "category": "Men's Formal",
+    "baubles": null,
+    "detail": "Men’s Formal shelf: 26 pieces plus six rent-to-own lanes in the full Space; provisional baubles where shown.",
+    "specs": [
+      "26-piece shelf in full Space",
+      "Rent-to-own lanes desk-confirmed",
+      "Hygiene pieces purchase-only"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Uniform + wardrobe rent-to-own lanes",
+    "sortOrder": 61
+  },
+  {
+    "slug": "tasaki-balance-ring",
+    "name": "TASAKI balance ring",
+    "category": "Jewelry",
+    "baubles": 58,
+    "detail": "Baubles-only in the public catalogue; details after tapping in the full Space.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [],
+    "imageAlt": "TASAKI balance ring",
+    "sortOrder": 62
+  },
+  {
+    "slug": "mikimoto-piece",
+    "name": "Mikimoto piece",
+    "category": "Jewelry",
+    "baubles": null,
+    "detail": "Baubles-only in the public catalogue; details after tapping in the full Space.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Mikimoto piece",
+    "sortOrder": 63
+  },
+  {
+    "slug": "four-c-piece",
+    "name": "4°C piece",
+    "category": "Jewelry",
+    "baubles": null,
+    "detail": "Baubles-only in the public catalogue; details after tapping in the full Space.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "4°C piece",
+    "sortOrder": 64
+  },
+  {
+    "slug": "kaneko-optical-john",
+    "name": "Kaneko Optical John",
+    "category": "Accessories",
+    "baubles": 2,
+    "detail": "Baubles-only in the public catalogue; details after tapping in the full Space.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [],
+    "imageAlt": "Kaneko Optical John",
+    "sortOrder": 65
+  },
+  {
+    "slug": "hender-scheme-piece",
+    "name": "Hender Scheme piece",
+    "category": "Accessories",
+    "baubles": null,
+    "detail": "Baubles-only in the public catalogue; details after tapping in the full Space.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Hender Scheme piece",
+    "sortOrder": 66
+  },
+  {
+    "slug": "kinu-piece",
+    "name": "KINU piece",
+    "category": "Accessories",
+    "baubles": null,
+    "detail": "Baubles-only in the public catalogue; details after tapping in the full Space.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "KINU piece",
+    "sortOrder": 67
+  },
+  {
+    "slug": "muse-charm",
+    "name": "Muse Charm",
+    "category": "Accessories",
+    "baubles": 5,
+    "detail": "Baubles-only in the public catalogue; details after tapping in the full Space.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [],
+    "imageAlt": "Muse Charm",
+    "sortOrder": 68
+  },
+  {
+    "slug": "porter-piece",
+    "name": "PORTER piece",
+    "category": "Tokyo Brands",
+    "baubles": null,
+    "detail": "Baubles-only in the public catalogue; details after tapping in the full Space.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "PORTER piece",
+    "sortOrder": 69
+  },
+  {
+    "slug": "seiko-presage",
+    "name": "Seiko Presage",
+    "category": "Tokyo Brands",
+    "baubles": null,
+    "detail": "Baubles-only in the public catalogue; details after tapping in the full Space.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Seiko Presage",
+    "sortOrder": 70
+  },
+  {
+    "slug": "bao-bao-piece",
+    "name": "BAO BAO ISSEY MIYAKE piece",
+    "category": "Tokyo Brands",
+    "baubles": null,
+    "detail": "Baubles-only in the public catalogue; details after tapping in the full Space.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "BAO BAO ISSEY MIYAKE piece",
+    "sortOrder": 71
+  },
+  {
+    "slug": "momotaro-piece",
+    "name": "MOMOTARO piece",
+    "category": "Okayama Brands",
+    "baubles": null,
+    "detail": "Baubles-only in the public catalogue; details after tapping in the full Space.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "MOMOTARO piece",
+    "sortOrder": 72
+  },
+  {
+    "slug": "kapital-piece",
+    "name": "KAPITAL piece",
+    "category": "Okayama Brands",
+    "baubles": null,
+    "detail": "Baubles-only in the public catalogue; details after tapping in the full Space.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "KAPITAL piece",
+    "sortOrder": 73
+  },
+  {
+    "slug": "pure-blue-japan-piece",
+    "name": "Pure Blue Japan piece",
+    "category": "Okayama Brands",
+    "baubles": null,
+    "detail": "Baubles-only in the public catalogue; details after tapping in the full Space.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Pure Blue Japan piece",
+    "sortOrder": 74
+  },
+  {
+    "slug": "sony-xm6",
+    "name": "Sony WH-1000XM6",
+    "category": "Tech",
+    "baubles": null,
+    "detail": "Baubles-only in the public catalogue; details after tapping in the full Space.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Sony WH-1000XM6",
+    "sortOrder": 75
+  },
+  {
+    "slug": "nintendo-switch-2",
+    "name": "Nintendo Switch 2",
+    "category": "Tech",
+    "baubles": null,
+    "detail": "Baubles-only in the public catalogue; details after tapping in the full Space.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Nintendo Switch 2",
+    "sortOrder": 76
+  },
+  {
+    "slug": "g-shock-piece",
+    "name": "G-SHOCK piece",
+    "category": "Tech",
+    "baubles": null,
+    "detail": "Baubles-only in the public catalogue; details after tapping in the full Space.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "G-SHOCK piece",
+    "sortOrder": 77
+  },
+  {
+    "slug": "sony-zv-e10-ii",
+    "name": "Sony ZV-E10 II",
+    "category": "Media Equipment",
+    "baubles": null,
+    "detail": "Baubles-only in the public catalogue; details after tapping in the full Space.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Sony ZV-E10 II",
+    "sortOrder": 78
+  },
+  {
+    "slug": "canon-r50-v",
+    "name": "Canon R50 V",
+    "category": "Media Equipment",
+    "baubles": null,
+    "detail": "Baubles-only in the public catalogue; details after tapping in the full Space.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Canon R50 V",
+    "sortOrder": 79
+  },
+  {
+    "slug": "zoom-h6essential",
+    "name": "Zoom H6essential",
+    "category": "Media Equipment",
+    "baubles": null,
+    "detail": "Baubles-only in the public catalogue; details after tapping in the full Space.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Zoom H6essential",
+    "sortOrder": 80
+  },
+  {
+    "slug": "yamazaki-12",
+    "name": "Yamazaki 12",
+    "category": "Supermarket",
+    "baubles": 2,
+    "detail": "Shelf-stable only — no fresh fruit, meat or cold-chain pieces.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [],
+    "imageAlt": "Yamazaki 12",
+    "sortOrder": 81
+  },
+  {
+    "slug": "yoku-moku-cigare-48",
+    "name": "Yoku Moku Cigare · 48",
+    "category": "Supermarket",
+    "baubles": 1,
+    "detail": "Shelf-stable only — no fresh fruit, meat or cold-chain pieces.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [],
+    "imageAlt": "Yoku Moku Cigare · 48",
+    "sortOrder": 82
+  },
+  {
+    "slug": "toraya-yokan-24",
+    "name": "Toraya Small Yokan · 24",
+    "category": "Supermarket",
+    "baubles": 1,
+    "detail": "Shelf-stable only — no fresh fruit, meat or cold-chain pieces.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [],
+    "imageAlt": "Toraya Small Yokan · 24",
+    "sortOrder": 83
+  },
+  {
+    "slug": "refa-piece",
+    "name": "ReFa piece",
+    "category": "Women's Most Requested",
+    "baubles": null,
+    "detail": "Baubles-only in the public catalogue; details after tapping in the full Space.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "ReFa piece",
+    "sortOrder": 84
+  },
+  {
+    "slug": "ya-man-piece",
+    "name": "YA-MAN piece",
+    "category": "Women's Most Requested",
+    "baubles": null,
+    "detail": "Baubles-only in the public catalogue; details after tapping in the full Space.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "YA-MAN piece",
+    "sortOrder": 85
+  },
+  {
+    "slug": "shiseido-piece",
+    "name": "Shiseido piece",
+    "category": "Women's Most Requested",
+    "baubles": null,
+    "detail": "Baubles-only in the public catalogue; details after tapping in the full Space.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Shiseido piece",
+    "sortOrder": 86
+  },
+  {
+    "slug": "lamdash-palm-in-pro",
+    "name": "LAMDASH Palm-in PRO 9",
+    "category": "Men's Most Requested",
+    "baubles": 9,
+    "detail": "Baubles-only in the public catalogue; details after tapping in the full Space.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [],
+    "imageAlt": "LAMDASH Palm-in PRO 9",
+    "sortOrder": 87
+  },
+  {
+    "slug": "onitsuka-mexico-66",
+    "name": "Onitsuka Tiger MEXICO 66",
+    "category": "Men's Most Requested",
+    "baubles": 2,
+    "detail": "Baubles-only in the public catalogue; details after tapping in the full Space.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [],
+    "imageAlt": "Onitsuka Tiger MEXICO 66",
+    "sortOrder": 88
+  },
+  {
+    "slug": "shiseido-men-ultimune",
+    "name": "SHISEIDO MEN Ultimune",
+    "category": "Men's Most Requested",
+    "baubles": 2,
+    "detail": "Baubles-only in the public catalogue; details after tapping in the full Space.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [],
+    "imageAlt": "SHISEIDO MEN Ultimune",
+    "sortOrder": 89
+  },
+  {
+    "slug": "sanlorenzo-sx120",
+    "name": "Sanlorenzo SX120",
+    "category": "Yachts",
+    "baubles": null,
+    "detail": "Yachts shelf: Sanlorenzo coasting fleet, Japanese luxury yachts and sailing yachts in the full Space; interiors + exterior on water, provisional baubles, licensed partners only.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Sanlorenzo SX120",
+    "sortOrder": 90
+  },
+  {
+    "slug": "sanlorenzo-sd132",
+    "name": "Sanlorenzo SD132",
+    "category": "Yachts",
+    "baubles": null,
+    "detail": "Yachts shelf: Sanlorenzo coasting fleet, Japanese luxury yachts and sailing yachts in the full Space; interiors + exterior on water, provisional baubles, licensed partners only.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Sanlorenzo SD132",
+    "sortOrder": 91
+  },
+  {
+    "slug": "sanlorenzo-sl120a",
+    "name": "Sanlorenzo SL120A",
+    "category": "Yachts",
+    "baubles": null,
+    "detail": "Yachts shelf: Sanlorenzo coasting fleet, Japanese luxury yachts and sailing yachts in the full Space; interiors + exterior on water, provisional baubles, licensed partners only.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Sanlorenzo SL120A",
+    "sortOrder": 92
+  },
+  {
+    "slug": "sanlorenzo-sp110",
+    "name": "Sanlorenzo SP110",
+    "category": "Yachts",
+    "baubles": null,
+    "detail": "Yachts shelf: Sanlorenzo coasting fleet, Japanese luxury yachts and sailing yachts in the full Space; interiors + exterior on water, provisional baubles, licensed partners only.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Sanlorenzo SP110",
+    "sortOrder": 93
+  },
+  {
+    "slug": "ponam-35sv",
+    "name": "Toyota PONAM-35SV",
+    "category": "Yachts",
+    "baubles": 12000,
+    "detail": "Yachts shelf: Sanlorenzo coasting fleet, Japanese luxury yachts and sailing yachts in the full Space; interiors + exterior on water, provisional baubles, licensed partners only.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [],
+    "imageAlt": "Toyota PONAM-35SV",
+    "sortOrder": 94
+  },
+  {
+    "slug": "exult-43",
+    "name": "Yamaha EXULT 43",
+    "category": "Yachts",
+    "baubles": 16431,
+    "detail": "Yachts shelf: Sanlorenzo coasting fleet, Japanese luxury yachts and sailing yachts in the full Space; interiors + exterior on water, provisional baubles, licensed partners only.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [],
+    "imageAlt": "Yamaha EXULT 43",
+    "sortOrder": 95
+  },
+  {
+    "slug": "ponam-31ii",
+    "name": "PONAM-31Ⅱ",
+    "category": "Yachts",
+    "baubles": null,
+    "detail": "Yachts shelf: Sanlorenzo coasting fleet, Japanese luxury yachts and sailing yachts in the full Space; interiors + exterior on water, provisional baubles, licensed partners only.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "PONAM-31Ⅱ",
+    "sortOrder": 96
+  },
+  {
+    "slug": "yamaha-sr330",
+    "name": "Yamaha SR330",
+    "category": "Yachts",
+    "baubles": null,
+    "detail": "Yachts shelf: Sanlorenzo coasting fleet, Japanese luxury yachts and sailing yachts in the full Space; interiors + exterior on water, provisional baubles, licensed partners only.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Yamaha SR330",
+    "sortOrder": 97
+  },
+  {
+    "slug": "yamaha-dfr36fb",
+    "name": "Yamaha DFR-36FB",
+    "category": "Yachts",
+    "baubles": null,
+    "detail": "Yachts shelf: Sanlorenzo coasting fleet, Japanese luxury yachts and sailing yachts in the full Space; interiors + exterior on water, provisional baubles, licensed partners only.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Yamaha DFR-36FB",
+    "sortOrder": 98
+  },
+  {
+    "slug": "yanmar-ex38fb",
+    "name": "Yanmar EX38.FB",
+    "category": "Yachts",
+    "baubles": null,
+    "detail": "Yachts shelf: Sanlorenzo coasting fleet, Japanese luxury yachts and sailing yachts in the full Space; interiors + exterior on water, provisional baubles, licensed partners only.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Yanmar EX38.FB",
+    "sortOrder": 99
+  },
+  {
+    "slug": "okazaki-40",
+    "name": "Okazaki 40 Deck Saloon",
+    "category": "Yachts",
+    "baubles": null,
+    "detail": "Yachts shelf: Sanlorenzo coasting fleet, Japanese luxury yachts and sailing yachts in the full Space; interiors + exterior on water, provisional baubles, licensed partners only.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Okazaki 40 Deck Saloon",
+    "sortOrder": 100
+  },
+  {
+    "slug": "libeccio-26",
+    "name": "Libeccio 26",
+    "category": "Yachts",
+    "baubles": null,
+    "detail": "Yachts shelf: Sanlorenzo coasting fleet, Japanese luxury yachts and sailing yachts in the full Space; interiors + exterior on water, provisional baubles, licensed partners only.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Libeccio 26",
+    "sortOrder": 101
+  },
+  {
+    "slug": "jeanneau-sun-odyssey-380",
+    "name": "Jeanneau Sun Odyssey 380",
+    "category": "Yachts",
+    "baubles": null,
+    "detail": "Yachts shelf: Sanlorenzo coasting fleet, Japanese luxury yachts and sailing yachts in the full Space; interiors + exterior on water, provisional baubles, licensed partners only.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Jeanneau Sun Odyssey 380",
+    "sortOrder": 102
+  },
+  {
+    "slug": "beneteau-oceanis-42",
+    "name": "Beneteau Oceanis 42",
+    "category": "Yachts",
+    "baubles": null,
+    "detail": "Yachts shelf: Sanlorenzo coasting fleet, Japanese luxury yachts and sailing yachts in the full Space; interiors + exterior on water, provisional baubles, licensed partners only.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Beneteau Oceanis 42",
+    "sortOrder": 103
+  },
+  {
+    "slug": "lagoon-42",
+    "name": "Lagoon 42 Millenium",
+    "category": "Yachts",
+    "baubles": null,
+    "detail": "Yachts shelf: Sanlorenzo coasting fleet, Japanese luxury yachts and sailing yachts in the full Space; interiors + exterior on water, provisional baubles, licensed partners only.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Lagoon 42 Millenium",
+    "sortOrder": 104
+  },
+  {
+    "slug": "vehicles-shelf",
+    "name": "Vehicles shelf",
+    "category": "Vehicles",
+    "baubles": null,
+    "detail": "Members-only shelf in the full Space; public card names the shelf only.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Vehicles shelf",
+    "sortOrder": 105
+  },
+  {
+    "slug": "coins-shelf",
+    "name": "Coins shelf",
+    "category": "Coins",
+    "baubles": null,
+    "detail": "Members-only shelf in the full Space; public card names the shelf only.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Coins shelf",
+    "sortOrder": 106
+  },
+  {
+    "slug": "rare-plush-shelf",
+    "name": "Rare Plush shelf",
+    "category": "Rare Plush",
+    "baubles": null,
+    "detail": "Members-only shelf in the full Space; public card names the shelf only.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Rare Plush shelf",
+    "sortOrder": 107
+  },
+  {
+    "slug": "intimates-shelf",
+    "name": "Intimates shelf",
+    "category": "Intimates",
+    "baubles": null,
+    "detail": "Members-only shelf in the full Space; public card names the shelf only.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Intimates shelf",
+    "sortOrder": 108
+  },
+  {
+    "slug": "wish-gallery",
+    "name": "Wish Gallery",
+    "category": "Wish Gallery",
+    "baubles": null,
+    "detail": "Members post wishes, pledge lux, desk approves; funded wishes graduate to the catalogue.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Wish Gallery",
+    "sortOrder": 109
+  },
+  {
+    "slug": "popularity",
+    "name": "Popularity",
+    "category": "Popularity",
+    "baubles": null,
+    "detail": "Aggregate popularity only — never who wished, private walls or supplier costs.",
+    "specs": [
+      "Baubles-only public card",
+      "Desk confirms exact piece before exchange"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [],
+    "imageAlt": "Popularity",
+    "sortOrder": 110
+  },
+  {
+    "slug": "teahouse-tea",
+    "name": "Teahouse Tea",
+    "category": "Teahouse Tea",
+    "baubles": null,
+    "detail": "A luxurious bespoke gift, sourced in the centuries-old tradition of fine Chinese tea. Buyer price includes shipping and the Kova 3.0% fee; Kova buys inventory, seller ships only to Kova and is paid directly before shipping. Not yet for sale pending product, labelling and import details.",
+    "specs": [
+      "Shipping + Kova 3.0% fee included in buyer price",
+      "Seller may accept or decline each inventory order",
+      "Temporary sales site: aero-kova.stores.jp"
+    ],
+    "variants": [],
+    "status": "held",
     "images": [
       {
-        "src": "/catalogue/emblem-disc-1.webp",
-        "alt": "Aero & Kova Emblem Sticker design preview"
+        "src": "/catalogue/teahouse-tea-leaves.webp",
+        "alt": "Loose white tea leaves in hand"
       }
     ],
-    "imageAlt": "Aero & Kova Emblem Sticker design preview",
-    "sortOrder": 38
+    "imageAlt": "Teahouse Tea",
+    "sortOrder": 111
   }
 ];
 

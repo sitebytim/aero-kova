@@ -14,7 +14,7 @@ const memberSections = [
   ["members", "Members", "The members-only directory shell. Member records stay private until the J:-only database is wired."],
   ["member-settings", "Member settings", "Bio, Threads contact and account settings belong here for signed-in members."],
   ["contributions", "Contributions", "Pledges and contributions are recorded by the desk; no public totals are invented here."],
-  ["services-work", "Services & Work", "Member services and work routes are arranged through the club desk and committee rules."],
+  ["services-work", "Services & Work", "Employment covers dues and reasonable catalogue purchasing power; nobody is judged for working for Aero or volunteering at Kova. First enterprise member — a tea house — recruited free of charge."],
   ["prize-pool", "Prize Pool", "Browse the open catalogue in baubles; exchange remains members-only."],
   ["redemptions", "Redemptions", "Redemption records appear only for the signed-in member once the database is connected."],
   ["points-ledger", "Points Ledger", "Bauble rewards are threshold-based and ledgered privately for each member."],
@@ -42,7 +42,7 @@ export default async function KovaPage() {
             <Link href="/register" className="pill pill--gold">+ Register member</Link>
             <Link href="#contributions" className="pill pill--white">+ Log contribution</Link>
             <Link href="#services-work" className="pill">Services &amp; work</Link>
-            <Link href="/vitrine" className="pill">◇ Service Vitrine</Link>
+            <Link href="/vitrine" className="pill">◇ Service Vitrine</Link><Link href="/tea" className="pill">Teahouse Tea</Link><Link href="/join" className="pill">Join / recruiting</Link>
             <Link href="/#apple" className="pill">Browse prize pool</Link>
             <Link href="#directory" className="pill">Kova directory</Link>
           </div>
@@ -108,7 +108,7 @@ export default async function KovaPage() {
             <h2>{title}</h2>
             <p>{copy}</p>
             {id === "prize-pool" && <Link href="/" className="pill pill--gold">Browse catalogue</Link>}
-            {id === "services-work" && <Link href="/vitrine" className="pill">◇ Service Vitrine</Link>}
+            {id === "services-work" && <><Link href="/vitrine" className="pill">◇ Service Vitrine</Link> <Link href="/tea" className="pill">Teahouse Tea</Link> <Link href="/join" className="pill">Join / recruiting</Link></>}
           </article>
         ))}
       </section>

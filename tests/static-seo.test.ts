@@ -7,7 +7,7 @@ test("SEO minimums point at intended custom domain", () => {
   const sitemap = readFileSync("public/sitemap.xml", "utf8");
   assert.match(robots, /Allow: \//);
   assert.match(robots, /Sitemap: https:\/\/aero-kova\.site\/sitemap\.xml/);
-  for (const route of ["/", "/aero/", "/kova/", "/vitrine/", "/login/", "/register/"]) {
+  for (const route of ["/", "/aero/", "/kova/", "/vitrine/", "/login/", "/register/", "/join/", "/blog/", "/zine/", "/tea/"]) {
     assert.ok(sitemap.includes(`https://aero-kova.site${route}`), route);
   }
   assert.equal(/noindex/i.test(robots + sitemap), false);
