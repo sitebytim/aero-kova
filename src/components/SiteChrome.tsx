@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const SUZURI_URL = "https://suzuri.jp/aero-kova";
 
 function activeArea(pathname: string) {
   if (pathname === "/") return "shop";
@@ -21,16 +20,16 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <div className="switcher-wrap">
         <nav className="segment-switcher" aria-label="Aero and Kova areas">
           <Link href="/" className={active === "shop" ? "segment segment--shop active" : "segment segment--shop"} aria-current={active === "shop" ? "page" : undefined}>
-            <span className="segment-title">◆ Shop</span>
-            <span className="segment-note">Open now · baubles + merch</span>
+            <span className="segment-title">◆ Gallery Index</span>
+            <span className="segment-note">Public · browse + react</span>
           </Link>
           <Link href="/aero" className={active === "aero" ? "segment segment--aero active" : "segment segment--aero"} aria-current={active === "aero" ? "page" : undefined}>
             <span className="segment-title">Aero</span>
-            <span className="segment-note">Opening soon · Stage 1 0%</span>
+            <span className="segment-note">Free login · Stage 1 0%</span>
           </Link>
           <Link href="/kova" className={active === "kova" ? "segment segment--kova active" : "segment segment--kova"} aria-current={active === "kova" ? "page" : undefined}>
             <span className="segment-title">✦ Kova</span>
-            <span className="segment-note">Members only</span>
+            <span className="segment-note">Paid membership</span>
           </Link>
         </nav>
       </div>
@@ -45,7 +44,7 @@ function ShopFooter() {
     <footer className="site-map-footer">
       <div className="footer-grid">
         <section>
-          <p className="footer-brand">◆ Shop</p>
+          <p className="footer-brand">◆ Gallery Index</p>
           <h2>Catalogue</h2>
           <Link href="/#apple">Apple</Link>
           <Link href="/#stream-gear">Stream Gear</Link>
@@ -62,15 +61,18 @@ function ShopFooter() {
         <section>
           <p className="footer-brand footer-brand--gold">✦ KovΛ</p>
           <h2>Members</h2>
+          <Link href="/join">Join / recruiting</Link>
+          <Link href="/blog">Blog + vlogs</Link>
+          <Link href="/zine">The Zine</Link>
           <Link href="/register">Become a member</Link>
           <Link href="/login">Log in</Link>
           <Link href="/kova">Kova page</Link>
-          <a href={SUZURI_URL} target="_blank" rel="noreferrer">SUZURI shop ↗</a>
+          <a href="https://aero-kova.stores.jp/" target="_blank" rel="noreferrer">Kova Lux Array ↗</a>
           <span>Community fund · pledge threshold set by the desk</span>
         </section>
       </div>
       <div className="footer-bottom">
-        <span>Aero &amp; Kova · Shop open · Aero opening soon · Kova members only</span>
+        <span>Aero &amp; Kova · Gallery Index public · Aero free login · Kova paid membership</span>
         <a href="#top">Back to top ↑</a>
       </div>
     </footer>
@@ -104,14 +106,14 @@ function KovaFooter() {
           <Link href="/kova#prize-pool">Prize Pool</Link>
           <Link href="/kova#redemptions">Redemptions</Link>
           <Link href="/kova#points-ledger">Points Ledger</Link>
-          <Link href="/">◆ Shop →</Link>
+          <Link href="/">◆ Gallery Index →</Link>
           <Link href="/aero">Aero →</Link>
         </section>
       </div>
       <p className="footer-directory">
         Directory: Kova overview, members, member settings, contributions, services and work,
         the Service Vitrine, prize pool, redemptions and points ledger sit behind the members
-        gate. The Shop catalogue remains open, Aero remains behind its staged fundraising
+        gate. The Gallery Index remains public, Aero remains behind its staged fundraising
         ladder, and member records are never shown in the public catalogue.
       </p>
       <div className="footer-bottom">

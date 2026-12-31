@@ -19,7 +19,6 @@ const SECTION_ORDER = [
 
 const JEWELRY_FILTERS = ["All", "Earrings", "Necklaces & pendants", "Rings"] as const;
 const MAC_FILTERS = ["All", "MacBook", "Desktop"] as const;
-const SUZURI_URL = "https://suzuri.jp/aero-kova";
 
 function isDesktopMac(item: PublicCatalogueItem) {
   return ["imac", "mac-mini", "mac-studio"].includes(item.slug);
@@ -135,9 +134,7 @@ export function Catalogue({ items }: { items: PublicCatalogueItem[] }) {
           )}
 
           {section.category === "Urban Merch" && (
-            <p className="section-note">
-              Urban Merch stays online. <a href={SUZURI_URL} target="_blank" rel="noreferrer">SUZURI shop ↗</a>
-            </p>
+            <p className="section-note">Ring &amp; Gem mug and long glass cup stay online. Keychain coming soon.</p>
           )}
 
           <div className="grid">
@@ -208,7 +205,7 @@ export function Catalogue({ items }: { items: PublicCatalogueItem[] }) {
               <p className="muted">Members pledge what they can and are rewarded with baubles at a threshold. The catalogue and exchange are fundraising for Kova.</p>
             )}
             {selected.status === "held" && <p className="muted">This piece is held until its exact model and bauble value are confirmed.</p>}
-            {selected.status === "urban" && <p className="muted">Urban Merch stays online; this preview shows the emblem design.</p>}
+            {selected.status === "urban" && <p className="muted">This preview shows the emblem design.</p>}
           </article>
         </div>
       )}

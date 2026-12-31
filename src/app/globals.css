@@ -563,3 +563,27 @@ form.stack { display: grid; gap: 1rem; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* Recruiting update 2026-12-31: bigger immersive cards */
+.grid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.35rem}
+.card{min-height:430px;border-radius:34px;padding:1rem 1rem 1.35rem}
+.card-art{aspect-ratio:1/1;border-radius:26px}
+.card-name{font-size:1.18rem}
+.recruit-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.2rem 0}
+.recruit-strip article{border:1px solid rgba(233,196,106,.25);border-radius:26px;padding:1.2rem;background:linear-gradient(150deg,rgba(233,196,106,.12),rgba(142,202,230,.06),#07090d);display:grid;gap:.4rem}
+.recruit-strip span{color:var(--dim)}
+.shelf-index{display:flex;flex-wrap:wrap;gap:.55rem;margin:0 0 1rem}
+.shelf-index span{border:1px solid rgba(188,199,216,.22);border-radius:999px;padding:.55rem .95rem;color:var(--dim);font-weight:700;background:rgba(11,14,19,.75)}
+.simple-page{padding:clamp(2.5rem,7vw,5rem) 0}
+.simple-page h1{font-size:clamp(3rem,8vw,6rem);margin:.2rem 0 1rem}
+.tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1rem;margin:1.4rem 0}
+.steps{color:var(--dim);line-height:1.9}
+.zine-page{--slate:#6d7f8c;--terra:#c96f4a;--sage:#8fa58a;--umber:#4a3428;margin:1.2rem calc(50% - 50vw);padding:clamp(1.2rem,4vw,3rem) clamp(1rem,6vw,5rem) 4rem;background:linear-gradient(135deg,#d8ddd2,#e8d8c8 45%,#cfd8cf);color:#1a221d;font-family:"Share Tech Mono",monospace}
+.zine-bar{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;border:1px solid #39483f;padding:.7rem 1rem;border-radius:999px;background:rgba(255,255,255,.35)}
+.zine-kicker{letter-spacing:.18em;margin-top:2.5rem}
+.zine-page h1{font-size:clamp(2.6rem,8vw,6rem);margin:.4rem 0}
+.zine-lede{font-size:1.15rem;max-width:52rem}
+.zine-ticker{overflow:hidden;white-space:nowrap;border-block:1px solid #39483f;padding:.7rem 0;background:linear-gradient(90deg,var(--terra),var(--sage),var(--slate));color:#fff;font-weight:700}
+.zine-card{border:1px solid rgba(26,34,29,.35);border-radius:24px;padding:1.4rem;background:rgba(255,255,255,.42)}
+.zine-card p{color:#39483f}.zine-foot{letter-spacing:.14em}
+@media(max-width:760px){.recruit-strip{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.card{min-height:0}}
