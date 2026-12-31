@@ -227,16 +227,21 @@ signup and admin/member rooms by March 2027. GitHub Pages remains the
 recruiting/showcase mirror until the Cloudflare URL is verified; STORES
 remains the temporary sales site and payments stay there.
 
-Already prepared in this repo: `wrangler.toml` (Pages project
-`aero-kova`, output `dist-static`, D1 binding `DB`, R2 binding `MEDIA`
-for bucket `aero-kova-assets`), lean Pages Functions in `functions/api/`
-(health, newsletter, comments, reactions, admin queue), and the D1
-migration `migrations/0001_live_slice.sql`. No secrets are committed;
-`ADMIN_TOKEN` is an encrypted Pages secret, and the D1 `database_id`
-placeholder must be replaced with the real ID after the database is
-created in Allen's Cloudflare account.
+Git auto-deploy project: **`aero-kova-live`**
+(`https://aero-kova-live.pages.dev`). The earlier `aero-kova` Pages
+project was created by direct upload and cannot be switched to Git
+integration, so it is left unused. Prepared in this repo:
+`wrangler.toml` (Pages project `aero-kova-live`, output `dist-static`,
+D1 binding `DB` to database `aero-kova` with its real ID, R2 binding
+commented out until R2 is enabled), lean Pages Functions in
+`functions/api/` (health, newsletter, comments, reactions, admin
+queue — picked up automatically by the Git deployment), and the D1
+migration `migrations/0001_live_slice.sql` (already applied). No
+secrets are committed; `ADMIN_TOKEN` stays unset or is added only as
+an encrypted Pages secret.
 
-Exact dashboard steps, build command, verification checks, free limits
-and the upgrade trigger: [docs/cloudflare-free-stack.md](docs/cloudflare-free-stack.md).
+Exact dashboard Git setup, build command, verification checks, free
+limits and the upgrade trigger:
+[docs/cloudflare-free-stack.md](docs/cloudflare-free-stack.md).
 Attach `aero-kova.com` only when development is finished and Allen
 approves the registrar purchase.

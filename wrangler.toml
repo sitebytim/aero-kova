@@ -4,15 +4,16 @@
 # Cloudflare dashboard (Settings -> Environment variables -> Encrypt),
 # never committed here.
 #
-# D1 database aero-kova created 2026-12-31, migration 0001 applied.
+# Git auto-deploy project aero-kova-live (existing aero-kova project is
+# direct-upload and cannot switch to Git). D1 database aero-kova created 2026-12-31, migration 0001 applied.
 # Full step-by-step: docs/cloudflare-free-stack.md
 
-name = "aero-kova"
+name = "aero-kova-live"
 compatibility_date = "2026-12-31"
 pages_build_output_dir = "dist-static"
 
 [vars]
-PUBLIC_SITE_URL = "https://aero-kova.pages.dev"
+PUBLIC_SITE_URL = "https://aero-kova-live.pages.dev"
 STORES_URL = "https://aero-kova.stores.jp"
 GITHUB_PAGES_URL = "https://sitebytim.github.io/aero-kova"
 

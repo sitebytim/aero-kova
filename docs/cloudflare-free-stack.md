@@ -7,19 +7,41 @@ by March 2027, staying ¥0-down until earnings justify premiums. STORES
 payments stay on STORES and card details are never collected here.
 
 GitHub Pages stays the recruiting/showcase mirror until the Cloudflare
-URL is verified live. This repo prepares everything that can be prepared
-without a Cloudflare account; the remaining steps need Allen's connected
-Cloudflare account (no passwords or tokens are ever pasted into chat or
-committed to this repo).
+URL is verified live. No passwords or tokens are ever pasted into chat
+or committed to this repo.
 
-## What is already in the repo
+## Git auto-deploy project: aero-kova-live
 
-- `wrangler.toml` — Pages project `aero-kova`, build output
-  `dist-static`, public vars, D1 binding `DB` (database `aero-kova`),
-  R2 binding `MEDIA` (bucket `aero-kova-assets`). The R2 binding is
-  deliberately not named `ASSETS`: Pages reserves `env.ASSETS` for
-  serving the static site itself.
-- `functions/api/` — lean Pages Functions proof slice:
+The first Pages project, `aero-kova`, was created by direct upload.
+Cloudflare direct-upload projects cannot be switched to Git
+integration later, and Cloudflare write-API calls require an approval
+prompt every time, so Allen chose a new Git-connected project,
+**`aero-kova-live`** (`https://aero-kova-live.pages.dev`): authorize
+the Cloudflare GitHub app once in the dashboard, and every push to
+`main` auto-deploys with no further approval prompts. The old
+direct-upload `aero-kova` project is left unused (delete it later if
+desired; it holds no deployment).
+
+## What is already done / in the repo
+
+- D1 database `aero-kova` created 2026-12-31 and migration
+  `migrations/0001_live_slice.sql` applied; tables
+  `newsletter_subscribers`, `gallery_comments`, `gallery_reactions`,
+  `admin_queue` verified. No supplier links, yen costs or
+  administrator sourcing records ever enter this database; public
+  brand data stays baubles-only.
+- `wrangler.toml` — Pages project `aero-kova-live`, build output
+  `dist-static`, canonical `PUBLIC_SITE_URL`
+  `https://aero-kova-live.pages.dev`, D1 binding `DB` (database
+  `aero-kova`, real database ID committed — IDs are not secrets).
+  R2 binding is commented out: R2 is not enabled on the account
+  (enabling may ask for a payment method even on the free tier), so
+  no bucket exists yet. When Allen enables R2, uncomment binding
+  `MEDIA` (not `ASSETS`, which Pages reserves for static serving)
+  for bucket `aero-kova-assets`.
+- `functions/api/` — lean Pages Functions proof slice, picked up
+  automatically by the Git deployment because `functions/` sits at
+  the repo root:
   - `GET /api/health` — binding status, no private data.
   - `POST /api/newsletter` — consented signup into D1; honest `503`
     until the DB binding exists.
@@ -28,55 +50,55 @@ committed to this repo).
   - `GET|POST /api/reactions` — public counts only, deduped per
     hashed IP.
   - `GET /api/admin/queue` — founder/desk only via `x-admin-token`
-    header matching the encrypted `ADMIN_TOKEN` secret.
-- `migrations/0001_live_slice.sql` — `newsletter_subscribers`,
-  `gallery_comments`, `gallery_reactions`, `admin_queue` with consent
-  timestamps, moderation status and indexes. No supplier links, yen
-  costs or administrator sourcing records ever enter this database;
-  public brand data stays baubles-only.
+    header matching the encrypted `ADMIN_TOKEN` secret. Until that
+    secret is set the endpoint stays protected/unconfigured (`503`).
 
-## Exact steps after Cloudflare is connected
+## Exact dashboard steps (Allen, one time)
 
-1. **Create the D1 database.** Dashboard: Workers & Pages → D1 →
-   Create database → name `aero-kova`. Copy the database ID it shows.
-   (CLI equivalent: `npx wrangler d1 create aero-kova`.)
-2. **Put the ID in `wrangler.toml`.** Replace
-   `REPLACE_WITH_D1_DATABASE_ID` with that ID and commit. Deploying
-   with the placeholder fails on purpose.
-3. **Apply the migration.**
-   `npx wrangler d1 migrations apply aero-kova --remote`
-   (or paste `migrations/0001_live_slice.sql` into the D1 console).
-4. **Create the R2 bucket.** Dashboard: R2 → Create bucket →
-   `aero-kova-assets`. (CLI: `npx wrangler r2 bucket create
-   aero-kova-assets`.)
-5. **Create the Pages project from GitHub.** Workers & Pages → Create →
-   Pages → Connect to Git → `sitebytim/aero-kova`, branch `main`.
-   Build settings:
+1. Open the Cloudflare dashboard → **Workers & Pages** →
+   **Create application** → **Pages** → **Connect to Git**
+   (Import an existing Git repository).
+2. Authorize the Cloudflare GitHub app for account `sitebytim` and
+   select repository **`sitebytim/aero-kova`**. Grant access to this
+   repository only.
+3. Set up builds and deployments:
+   - Project name: `aero-kova-live`
+   - Production branch: `main`
+   - Framework preset: None
    - Build command:
-     `STATIC_BASE_PATH=/ NEXT_PUBLIC_SITE_URL=https://aero-kova.pages.dev npm run build:static`
+     `STATIC_BASE_PATH=/ NEXT_PUBLIC_SITE_URL=https://aero-kova-live.pages.dev npm run build:static`
    - Build output directory: `dist-static`
-   - Root directory: `/`
-   The `functions/` directory at the repo root is picked up
-   automatically; `wrangler.toml` supplies the D1/R2 bindings and vars.
-   If the dashboard asks instead, add bindings manually under
-   Settings → Functions: D1 binding `DB` → `aero-kova`; R2 binding
-   `MEDIA` → `aero-kova-assets`.
-6. **Set the admin secret.** Pages project → Settings → Environment
-   variables → add `ADMIN_TOKEN` with **Encrypt** ticked, for both
-   Production and Preview. Allen generates/keeps the value; it is never
-   committed or pasted into chat.
-7. **Deploy and verify.**
-   - Open `https://aero-kova.pages.dev/` — Gallery Index at root path.
-   - `GET https://aero-kova.pages.dev/api/health` → `database: "ok"`.
-   - Newsletter test: `POST /api/newsletter` with a test email and
-     `"consent": true` → `{"ok":true,"subscribed":true}`; confirm the
-     row in D1 and the entry via `GET /api/admin/queue` with the
-     `x-admin-token` header.
-   - Comment/reaction smoke test on one catalogue slug; comment must
-     appear only after desk approval flips its status to `approved`.
-8. **Keep GitHub Pages as mirror** until the checks above pass on the
-   real `pages.dev` URL; then point recruiting links at Cloudflare.
-9. **Custom domain later.** Attach `aero-kova.com` only when
+   - Root directory: leave blank (repository root)
+4. Click **Save and Deploy** and wait for the first build.
+5. After creation, confirm bindings/vars (wrangler.toml should supply
+   them; add manually if the dashboard shows them missing):
+   Pages project `aero-kova-live` → Settings → Functions / Bindings:
+   D1 binding `DB` → database `aero-kova`. Settings → Environment
+   variables (Production and Preview): `PUBLIC_SITE_URL` =
+   `https://aero-kova-live.pages.dev`, `STORES_URL` =
+   `https://aero-kova.stores.jp`, `GITHUB_PAGES_URL` =
+   `https://sitebytim.github.io/aero-kova`. No R2 binding yet.
+   If bindings/vars were added manually, trigger one redeploy
+   (Deployments → Retry deployment) so they take effect.
+6. `ADMIN_TOKEN`: leave unset for now (admin queue stays
+   protected/unconfigured), or add it later under Settings →
+   Environment variables with **Encrypt** ticked, Production and
+   Preview. Allen generates/keeps the value; never committed or
+   pasted into chat.
+7. Verify:
+   - Open `https://aero-kova-live.pages.dev/` — Gallery Index.
+   - `GET https://aero-kova-live.pages.dev/api/health` →
+     `database: "ok"`.
+   - `/tea/` and `/join/` load with March 2027 / STORES temporary
+     sales-site wording.
+   - Newsletter validation rejects bad input; a real consented
+     signup lands in D1. Comment/reaction smoke test on one
+     catalogue slug; comments appear only after desk approval.
+8. Keep GitHub Pages as mirror until the checks above pass; then
+   point recruiting links at `aero-kova-live.pages.dev`. Future
+   pushes to `main` auto-deploy — no Cloudflare write-API approval
+   prompts.
+9. Custom domain later. Attach `aero-kova.com` only when
    development is finished and Allen approves the registrar purchase:
    Pages project → Custom domains → add domain, then rebuild with
    `NEXT_PUBLIC_SITE_URL=https://aero-kova.com`.
@@ -88,8 +110,8 @@ committed to this repo).
   pages mostly static, catalogue/Zine cached.
 - D1 Free: 5M rows read/day, 100k rows written/day, 5 GB total,
   500 MB per database.
-- R2 Free: 10 GB-month storage, 1M Class A + 10M Class B
-  operations/month, egress free.
+- R2 Free (once enabled): 10 GB-month storage, 1M Class A + 10M
+  Class B operations/month, egress free.
 - Upgrade trigger: sustained CPU/request pressure, D1 limits, or
   revenue covering Workers Paid ($5/month) without breaking ¥0-down
   discipline. Oracle Always Free VM remains the fallback if the CPU
