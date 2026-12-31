@@ -48,6 +48,9 @@ export function Catalogue({ items }: { items: PublicCatalogueItem[] }) {
   const [jewelryFilter, setJewelryFilter] = useState<string>("All");
   const [selected, setSelected] = useState<PublicCatalogueItem | null>(null);
   const [photoIndex, setPhotoIndex] = useState(0);
+  const [wishlist, setWishlist] = useState<string[]>([]);
+  useEffect(()=>{try{setWishlist(JSON.parse(localStorage.getItem("kova-wishlist")||"[]"))}catch{}},[]);
+  const toggleWish=(slug:string)=>{setWishlist(prev=>{const next=prev.includes(slug)?prev.filter(x=>x!==slug):[...prev,slug];try{localStorage.setItem("kova-wishlist",JSON.stringify(next));window.dispatchEvent(new Event("kova-wishlist"))}catch{} return next})};
 
   const sections = useMemo(
     () =>
@@ -175,7 +178,8 @@ export function Catalogue({ items }: { items: PublicCatalogueItem[] }) {
                     )}
                   </span>
                   <span className="card-name">{item.name}</span>
-                  <span className="card-baubles">{baubleLabel(item)}</span>
+                  <span className="card-meta"><span>{item.category}</span>{item.images.length>1&&<span>{item.images.length} photos</span>}{item.status==="held"&&<span>Held</span>}</span>
+                  <span className="card-foot"><span className="card-baubles">{baubleLabel(item)}</span><span role="button" tabIndex={0} aria-label={wishlist.includes(item.slug)?`Remove ${item.name} from wishlist`:`Add ${item.name} to wishlist`} className={wishlist.includes(item.slug)?"heart active":"heart"} onClick={(e)=>{e.stopPropagation();toggleWish(item.slug)}} onKeyDown={(e)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();toggleWish(item.slug)}}}>{wishlist.includes(item.slug)?"♥":"♡"}</span></span>
                 </button>
               );
             })}
@@ -208,6 +212,8 @@ export function Catalogue({ items }: { items: PublicCatalogueItem[] }) {
             )}
             <h2>{selected.name}</h2>
             <p className="gold">{baubleLabel(selected)}</p>
+            <button type="button" className="pill pill--gold" onClick={()=>toggleWish(selected.slug)}>{wishlist.includes(selected.slug)?"♥ On your wishlist":"♡ Add to wishlist"}</button>
+            <p className="muted">Reactions and comments open with the live member rooms — saved for March release or domain launch. Wishlist hearts stay on this device in the static preview.</p>
             <p>{selected.detail}</p>
             {selected.specs.length > 0 && (
               <ul className="specs">{selected.specs.map((spec) => <li key={spec}>{spec}</li>)}</ul>

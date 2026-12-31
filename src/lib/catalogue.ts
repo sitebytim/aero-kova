@@ -882,7 +882,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "urban",
-    "images": [],
+    "images": [{"src": "/catalogue/iphone-duo-1.webp", "alt": "Ring & Gem Keychain"}],
     "imageAlt": "Ring & Gem Keychain",
     "sortOrder": 38
   },
@@ -899,7 +899,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "available",
-    "images": [],
+    "images": [{"src": "/catalogue/louis-vuitton-shelf-01-1.webp", "alt": "Louis Vuitton shelf piece 01"}],
     "imageAlt": "Louis Vuitton shelf piece 01",
     "sortOrder": 39
   },
@@ -916,7 +916,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "available",
-    "images": [],
+    "images": [{"src": "/catalogue/louis-vuitton-shelf-02-1.webp", "alt": "Louis Vuitton shelf piece 02"}],
     "imageAlt": "Louis Vuitton shelf piece 02",
     "sortOrder": 40
   },
@@ -933,7 +933,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "available",
-    "images": [],
+    "images": [{"src": "/catalogue/louis-vuitton-shelf-03-1.webp", "alt": "Louis Vuitton shelf piece 03"}],
     "imageAlt": "Louis Vuitton shelf piece 03",
     "sortOrder": 41
   },
@@ -950,7 +950,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "available",
-    "images": [],
+    "images": [{"src": "/catalogue/louis-vuitton-shelf-04-1.webp", "alt": "Louis Vuitton shelf piece 04"}],
     "imageAlt": "Louis Vuitton shelf piece 04",
     "sortOrder": 42
   },
@@ -967,7 +967,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "available",
-    "images": [],
+    "images": [{"src": "/catalogue/louis-vuitton-shelf-05-1.webp", "alt": "Louis Vuitton shelf piece 05"}],
     "imageAlt": "Louis Vuitton shelf piece 05",
     "sortOrder": 43
   },
@@ -984,7 +984,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "available",
-    "images": [],
+    "images": [{"src": "/catalogue/louis-vuitton-shelf-06-1.webp", "alt": "Louis Vuitton shelf piece 06"}],
     "imageAlt": "Louis Vuitton shelf piece 06",
     "sortOrder": 44
   },
@@ -1001,7 +1001,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "available",
-    "images": [],
+    "images": [{"src": "/catalogue/louis-vuitton-shelf-07-1.webp", "alt": "Louis Vuitton shelf piece 07"}],
     "imageAlt": "Louis Vuitton shelf piece 07",
     "sortOrder": 45
   },
@@ -1018,7 +1018,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "available",
-    "images": [],
+    "images": [{"src": "/catalogue/louis-vuitton-shelf-08-1.webp", "alt": "Louis Vuitton shelf piece 08"}],
     "imageAlt": "Louis Vuitton shelf piece 08",
     "sortOrder": 46
   },
@@ -1035,7 +1035,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "available",
-    "images": [],
+    "images": [{"src": "/catalogue/louis-vuitton-shelf-09-1.webp", "alt": "Louis Vuitton shelf piece 09"}],
     "imageAlt": "Louis Vuitton shelf piece 09",
     "sortOrder": 47
   },
@@ -1052,7 +1052,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "available",
-    "images": [],
+    "images": [{"src": "/catalogue/louis-vuitton-shelf-10-1.webp", "alt": "Louis Vuitton shelf piece 10"}],
     "imageAlt": "Louis Vuitton shelf piece 10",
     "sortOrder": 48
   },
@@ -1069,7 +1069,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "available",
-    "images": [],
+    "images": [{"src": "/catalogue/louis-vuitton-shelf-11-1.webp", "alt": "Louis Vuitton shelf piece 11"}],
     "imageAlt": "Louis Vuitton shelf piece 11",
     "sortOrder": 49
   },
@@ -1086,7 +1086,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/classic-three-piece-suit-1.webp", "alt": "Classic three-piece suit"}],
     "imageAlt": "Classic three-piece suit",
     "sortOrder": 50
   },
@@ -1103,7 +1103,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/trench-coat-1.webp", "alt": "Trench coat"}],
     "imageAlt": "Trench coat",
     "sortOrder": 51
   },
@@ -1120,7 +1120,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/formal-loafers-1.webp", "alt": "Formal loafers"}],
     "imageAlt": "Formal loafers",
     "sortOrder": 52
   },
@@ -1137,7 +1137,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/luxury-sunglasses-1.webp", "alt": "Luxury sunglasses"}],
     "imageAlt": "Luxury sunglasses",
     "sortOrder": 53
   },
@@ -1154,7 +1154,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "available",
-    "images": [],
+    "images": [{"src": "/catalogue/tabio-business-socks-set-1.webp", "alt": "Tabio MEN business socks · set of five"}],
     "imageAlt": "Tabio MEN business socks · set of five",
     "sortOrder": 54
   },
@@ -1171,7 +1171,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "available",
-    "images": [],
+    "images": [{"src": "/catalogue/halison-merino-socks-set-1.webp", "alt": "HALISON fine merino business socks · set of five"}],
     "imageAlt": "HALISON fine merino business socks · set of five",
     "sortOrder": 55
   },
@@ -1188,7 +1188,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "available",
-    "images": [],
+    "images": [{"src": "/catalogue/gunze-body-wild-set-1.webp", "alt": "GUNZE BODY WILD boxers · set of five"}],
     "imageAlt": "GUNZE BODY WILD boxers · set of five",
     "sortOrder": 56
   },
@@ -1205,7 +1205,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "available",
-    "images": [],
+    "images": [{"src": "/catalogue/uniqlo-london-striped-set-1.webp", "alt": "UNIQLO Woven Trunks · London Striped · set of five"}],
     "imageAlt": "UNIQLO Woven Trunks · London Striped · set of five",
     "sortOrder": 57
   },
@@ -1222,7 +1222,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "available",
-    "images": [],
+    "images": [{"src": "/catalogue/burberry-check-cashmere-socks-1.webp", "alt": "Burberry check cotton-cashmere socks"}],
     "imageAlt": "Burberry check cotton-cashmere socks",
     "sortOrder": 58
   },
@@ -1239,7 +1239,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "available",
-    "images": [],
+    "images": [{"src": "/catalogue/burberry-check-cotton-socks-1.webp", "alt": "Burberry check cotton socks"}],
     "imageAlt": "Burberry check cotton socks",
     "sortOrder": 59
   },
@@ -1256,9 +1256,233 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "available",
-    "images": [],
+    "images": [{"src": "/catalogue/burberry-check-boxers-1.webp", "alt": "Burberry check cotton boxer shorts"}],
     "imageAlt": "Burberry check cotton boxer shorts",
     "sortOrder": 60
+  },
+  {
+      "slug": "formal-dress-shirt",
+      "name": "Formal dress shirt",
+      "category": "Men's Formal",
+      "baubles": null,
+      "detail": "Men’s Formal shelf: 26 pieces plus six rent-to-own lanes; provisional baubles desk-confirmed.",
+      "specs": [
+          "26-piece shelf",
+          "Rent-to-own lanes desk-confirmed"
+      ],
+      "variants": [],
+      "status": "held",
+      "images": [{"src": "/catalogue/formal-dress-shirt-1.webp", "alt": "Formal dress shirt"}],
+      "imageAlt": "Formal dress shirt",
+      "sortOrder": 60.1
+  },
+  {
+      "slug": "formal-blazer",
+      "name": "Formal blazer",
+      "category": "Men's Formal",
+      "baubles": null,
+      "detail": "Men’s Formal shelf: 26 pieces plus six rent-to-own lanes; provisional baubles desk-confirmed.",
+      "specs": [
+          "26-piece shelf",
+          "Rent-to-own lanes desk-confirmed"
+      ],
+      "variants": [],
+      "status": "held",
+      "images": [{"src": "/catalogue/formal-blazer-1.webp", "alt": "Formal blazer"}],
+      "imageAlt": "Formal blazer",
+      "sortOrder": 60.11
+  },
+  {
+      "slug": "formal-waistcoat",
+      "name": "Waistcoat",
+      "category": "Men's Formal",
+      "baubles": null,
+      "detail": "Men’s Formal shelf: 26 pieces plus six rent-to-own lanes; provisional baubles desk-confirmed.",
+      "specs": [
+          "26-piece shelf",
+          "Rent-to-own lanes desk-confirmed"
+      ],
+      "variants": [],
+      "status": "held",
+      "images": [{"src": "/catalogue/formal-waistcoat-1.webp", "alt": "Waistcoat"}],
+      "imageAlt": "Waistcoat",
+      "sortOrder": 60.120000000000005
+  },
+  {
+      "slug": "formal-dress-trousers",
+      "name": "Dress trousers",
+      "category": "Men's Formal",
+      "baubles": null,
+      "detail": "Men’s Formal shelf: 26 pieces plus six rent-to-own lanes; provisional baubles desk-confirmed.",
+      "specs": [
+          "26-piece shelf",
+          "Rent-to-own lanes desk-confirmed"
+      ],
+      "variants": [],
+      "status": "held",
+      "images": [{"src": "/catalogue/formal-dress-trousers-1.webp", "alt": "Dress trousers"}],
+      "imageAlt": "Dress trousers",
+      "sortOrder": 60.13
+  },
+  {
+      "slug": "formal-silk-tie",
+      "name": "Silk tie",
+      "category": "Men's Formal",
+      "baubles": null,
+      "detail": "Men’s Formal shelf: 26 pieces plus six rent-to-own lanes; provisional baubles desk-confirmed.",
+      "specs": [
+          "26-piece shelf",
+          "Rent-to-own lanes desk-confirmed"
+      ],
+      "variants": [],
+      "status": "held",
+      "images": [{"src": "/catalogue/formal-silk-tie-1.webp", "alt": "Silk tie"}],
+      "imageAlt": "Silk tie",
+      "sortOrder": 60.14
+  },
+  {
+      "slug": "formal-pocket-square",
+      "name": "Pocket square",
+      "category": "Men's Formal",
+      "baubles": null,
+      "detail": "Men’s Formal shelf: 26 pieces plus six rent-to-own lanes; provisional baubles desk-confirmed.",
+      "specs": [
+          "26-piece shelf",
+          "Rent-to-own lanes desk-confirmed"
+      ],
+      "variants": [],
+      "status": "held",
+      "images": [{"src": "/catalogue/formal-pocket-square-1.webp", "alt": "Pocket square"}],
+      "imageAlt": "Pocket square",
+      "sortOrder": 60.15
+  },
+  {
+      "slug": "formal-cufflinks",
+      "name": "Cufflinks",
+      "category": "Men's Formal",
+      "baubles": null,
+      "detail": "Men’s Formal shelf: 26 pieces plus six rent-to-own lanes; provisional baubles desk-confirmed.",
+      "specs": [
+          "26-piece shelf",
+          "Rent-to-own lanes desk-confirmed"
+      ],
+      "variants": [],
+      "status": "held",
+      "images": [{"src": "/catalogue/formal-cufflinks-1.webp", "alt": "Cufflinks"}],
+      "imageAlt": "Cufflinks",
+      "sortOrder": 60.160000000000004
+  },
+  {
+      "slug": "formal-dress-shoes",
+      "name": "Dress shoes",
+      "category": "Men's Formal",
+      "baubles": null,
+      "detail": "Men’s Formal shelf: 26 pieces plus six rent-to-own lanes; provisional baubles desk-confirmed.",
+      "specs": [
+          "26-piece shelf",
+          "Rent-to-own lanes desk-confirmed"
+      ],
+      "variants": [],
+      "status": "held",
+      "images": [{"src": "/catalogue/formal-dress-shoes-1.webp", "alt": "Dress shoes"}],
+      "imageAlt": "Dress shoes",
+      "sortOrder": 60.17
+  },
+  {
+      "slug": "formal-overcoat",
+      "name": "Formal overcoat",
+      "category": "Men's Formal",
+      "baubles": null,
+      "detail": "Men’s Formal shelf: 26 pieces plus six rent-to-own lanes; provisional baubles desk-confirmed.",
+      "specs": [
+          "26-piece shelf",
+          "Rent-to-own lanes desk-confirmed"
+      ],
+      "variants": [],
+      "status": "held",
+      "images": [{"src": "/catalogue/formal-overcoat-1.webp", "alt": "Formal overcoat"}],
+      "imageAlt": "Formal overcoat",
+      "sortOrder": 60.18
+  },
+  {
+      "slug": "formal-turtleneck",
+      "name": "Fine turtleneck",
+      "category": "Men's Formal",
+      "baubles": null,
+      "detail": "Men’s Formal shelf: 26 pieces plus six rent-to-own lanes; provisional baubles desk-confirmed.",
+      "specs": [
+          "26-piece shelf",
+          "Rent-to-own lanes desk-confirmed"
+      ],
+      "variants": [],
+      "status": "held",
+      "images": [{"src": "/catalogue/formal-turtleneck-1.webp", "alt": "Fine turtleneck"}],
+      "imageAlt": "Fine turtleneck",
+      "sortOrder": 60.190000000000005
+  },
+  {
+      "slug": "formal-dress-watch",
+      "name": "Dress watch",
+      "category": "Men's Formal",
+      "baubles": null,
+      "detail": "Men’s Formal shelf: 26 pieces plus six rent-to-own lanes; provisional baubles desk-confirmed.",
+      "specs": [
+          "26-piece shelf",
+          "Rent-to-own lanes desk-confirmed"
+      ],
+      "variants": [],
+      "status": "held",
+      "images": [{"src": "/catalogue/formal-dress-watch-1.webp", "alt": "Dress watch"}],
+      "imageAlt": "Dress watch",
+      "sortOrder": 60.2
+  },
+  {
+      "slug": "formal-leather-belt",
+      "name": "Leather belt",
+      "category": "Men's Formal",
+      "baubles": null,
+      "detail": "Men’s Formal shelf: 26 pieces plus six rent-to-own lanes; provisional baubles desk-confirmed.",
+      "specs": [
+          "26-piece shelf",
+          "Rent-to-own lanes desk-confirmed"
+      ],
+      "variants": [],
+      "status": "held",
+      "images": [{"src": "/catalogue/formal-leather-belt-1.webp", "alt": "Leather belt"}],
+      "imageAlt": "Leather belt",
+      "sortOrder": 60.21
+  },
+  {
+      "slug": "formal-gloves",
+      "name": "Formal gloves",
+      "category": "Men's Formal",
+      "baubles": null,
+      "detail": "Men’s Formal shelf: 26 pieces plus six rent-to-own lanes; provisional baubles desk-confirmed.",
+      "specs": [
+          "26-piece shelf",
+          "Rent-to-own lanes desk-confirmed"
+      ],
+      "variants": [],
+      "status": "held",
+      "images": [{"src": "/catalogue/formal-gloves-1.webp", "alt": "Formal gloves"}],
+      "imageAlt": "Formal gloves",
+      "sortOrder": 60.22
+  },
+  {
+      "slug": "formal-scarf",
+      "name": "Formal scarf",
+      "category": "Men's Formal",
+      "baubles": null,
+      "detail": "Men’s Formal shelf: 26 pieces plus six rent-to-own lanes; provisional baubles desk-confirmed.",
+      "specs": [
+          "26-piece shelf",
+          "Rent-to-own lanes desk-confirmed"
+      ],
+      "variants": [],
+      "status": "held",
+      "images": [{"src": "/catalogue/formal-scarf-1.webp", "alt": "Formal scarf"}],
+      "imageAlt": "Formal scarf",
+      "sortOrder": 60.230000000000004
   },
   {
     "slug": "wardrobe-rent-to-own",
@@ -1273,7 +1497,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/wardrobe-rent-to-own-1.webp", "alt": "Uniform + wardrobe rent-to-own lanes"}],
     "imageAlt": "Uniform + wardrobe rent-to-own lanes",
     "sortOrder": 61
   },
@@ -1289,7 +1513,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "available",
-    "images": [],
+    "images": [{"src": "/catalogue/tasaki-balance-ring-1.webp", "alt": "TASAKI balance ring"}],
     "imageAlt": "TASAKI balance ring",
     "sortOrder": 62
   },
@@ -1305,7 +1529,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/mikimoto-piece-1.webp", "alt": "Mikimoto piece"}],
     "imageAlt": "Mikimoto piece",
     "sortOrder": 63
   },
@@ -1321,7 +1545,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/four-c-piece-1.webp", "alt": "4°C piece"}],
     "imageAlt": "4°C piece",
     "sortOrder": 64
   },
@@ -1337,7 +1561,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "available",
-    "images": [],
+    "images": [{"src": "/catalogue/kaneko-optical-john-1.webp", "alt": "Kaneko Optical John"}],
     "imageAlt": "Kaneko Optical John",
     "sortOrder": 65
   },
@@ -1353,7 +1577,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/hender-scheme-piece-1.webp", "alt": "Hender Scheme piece"}],
     "imageAlt": "Hender Scheme piece",
     "sortOrder": 66
   },
@@ -1369,7 +1593,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/kinu-piece-1.webp", "alt": "KINU piece"}],
     "imageAlt": "KINU piece",
     "sortOrder": 67
   },
@@ -1385,7 +1609,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "available",
-    "images": [],
+    "images": [{"src": "/catalogue/muse-charm-1.webp", "alt": "Muse Charm"}],
     "imageAlt": "Muse Charm",
     "sortOrder": 68
   },
@@ -1401,7 +1625,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/porter-piece-1.webp", "alt": "PORTER piece"}],
     "imageAlt": "PORTER piece",
     "sortOrder": 69
   },
@@ -1417,7 +1641,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/seiko-presage-1.webp", "alt": "Seiko Presage"}],
     "imageAlt": "Seiko Presage",
     "sortOrder": 70
   },
@@ -1433,7 +1657,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/bao-bao-piece-1.webp", "alt": "BAO BAO ISSEY MIYAKE piece"}],
     "imageAlt": "BAO BAO ISSEY MIYAKE piece",
     "sortOrder": 71
   },
@@ -1449,7 +1673,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/momotaro-piece-1.webp", "alt": "MOMOTARO piece"}],
     "imageAlt": "MOMOTARO piece",
     "sortOrder": 72
   },
@@ -1465,7 +1689,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/kapital-piece-1.webp", "alt": "KAPITAL piece"}],
     "imageAlt": "KAPITAL piece",
     "sortOrder": 73
   },
@@ -1481,7 +1705,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/pure-blue-japan-piece-1.webp", "alt": "Pure Blue Japan piece"}],
     "imageAlt": "Pure Blue Japan piece",
     "sortOrder": 74
   },
@@ -1497,7 +1721,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/sony-xm6-1.webp", "alt": "Sony WH-1000XM6"}],
     "imageAlt": "Sony WH-1000XM6",
     "sortOrder": 75
   },
@@ -1513,7 +1737,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/nintendo-switch-2-1.webp", "alt": "Nintendo Switch 2"}],
     "imageAlt": "Nintendo Switch 2",
     "sortOrder": 76
   },
@@ -1529,7 +1753,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/g-shock-piece-1.webp", "alt": "G-SHOCK piece"}],
     "imageAlt": "G-SHOCK piece",
     "sortOrder": 77
   },
@@ -1545,7 +1769,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/sony-zv-e10-ii-1.webp", "alt": "Sony ZV-E10 II"}],
     "imageAlt": "Sony ZV-E10 II",
     "sortOrder": 78
   },
@@ -1561,7 +1785,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/canon-r50-v-1.webp", "alt": "Canon R50 V"}],
     "imageAlt": "Canon R50 V",
     "sortOrder": 79
   },
@@ -1577,7 +1801,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/zoom-h6essential-1.webp", "alt": "Zoom H6essential"}],
     "imageAlt": "Zoom H6essential",
     "sortOrder": 80
   },
@@ -1593,7 +1817,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "available",
-    "images": [],
+    "images": [{"src": "/catalogue/yamazaki-12-1.webp", "alt": "Yamazaki 12"}],
     "imageAlt": "Yamazaki 12",
     "sortOrder": 81
   },
@@ -1609,7 +1833,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "available",
-    "images": [],
+    "images": [{"src": "/catalogue/yoku-moku-cigare-48-1.webp", "alt": "Yoku Moku Cigare · 48"}],
     "imageAlt": "Yoku Moku Cigare · 48",
     "sortOrder": 82
   },
@@ -1625,7 +1849,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "available",
-    "images": [],
+    "images": [{"src": "/catalogue/toraya-yokan-24-1.webp", "alt": "Toraya Small Yokan · 24"}],
     "imageAlt": "Toraya Small Yokan · 24",
     "sortOrder": 83
   },
@@ -1641,7 +1865,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/refa-piece-1.webp", "alt": "ReFa piece"}],
     "imageAlt": "ReFa piece",
     "sortOrder": 84
   },
@@ -1657,7 +1881,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/ya-man-piece-1.webp", "alt": "YA-MAN piece"}],
     "imageAlt": "YA-MAN piece",
     "sortOrder": 85
   },
@@ -1673,7 +1897,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/shiseido-piece-1.webp", "alt": "Shiseido piece"}],
     "imageAlt": "Shiseido piece",
     "sortOrder": 86
   },
@@ -1689,7 +1913,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "available",
-    "images": [],
+    "images": [{"src": "/catalogue/lamdash-palm-in-pro-1.webp", "alt": "LAMDASH Palm-in PRO 9"}],
     "imageAlt": "LAMDASH Palm-in PRO 9",
     "sortOrder": 87
   },
@@ -1705,7 +1929,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "available",
-    "images": [],
+    "images": [{"src": "/catalogue/onitsuka-mexico-66-1.webp", "alt": "Onitsuka Tiger MEXICO 66"}],
     "imageAlt": "Onitsuka Tiger MEXICO 66",
     "sortOrder": 88
   },
@@ -1721,7 +1945,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "available",
-    "images": [],
+    "images": [{"src": "/catalogue/shiseido-men-ultimune-1.webp", "alt": "SHISEIDO MEN Ultimune"}],
     "imageAlt": "SHISEIDO MEN Ultimune",
     "sortOrder": 89
   },
@@ -1737,7 +1961,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/sanlorenzo-sx120-1.webp", "alt": "Sanlorenzo SX120"}, {"src": "/catalogue/sanlorenzo-sx120-2.webp", "alt": "Sanlorenzo SX120 — interior"}],
     "imageAlt": "Sanlorenzo SX120",
     "sortOrder": 90
   },
@@ -1753,7 +1977,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/sanlorenzo-sd132-1.webp", "alt": "Sanlorenzo SD132"}, {"src": "/catalogue/sanlorenzo-sd132-2.webp", "alt": "Sanlorenzo SD132 — interior"}],
     "imageAlt": "Sanlorenzo SD132",
     "sortOrder": 91
   },
@@ -1769,7 +1993,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/sanlorenzo-sl120a-1.webp", "alt": "Sanlorenzo SL120A"}, {"src": "/catalogue/sanlorenzo-sl120a-2.webp", "alt": "Sanlorenzo SL120A — interior"}],
     "imageAlt": "Sanlorenzo SL120A",
     "sortOrder": 92
   },
@@ -1785,7 +2009,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/sanlorenzo-sp110-1.webp", "alt": "Sanlorenzo SP110"}, {"src": "/catalogue/sanlorenzo-sp110-2.webp", "alt": "Sanlorenzo SP110 — interior"}],
     "imageAlt": "Sanlorenzo SP110",
     "sortOrder": 93
   },
@@ -1801,7 +2025,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "available",
-    "images": [],
+    "images": [{"src": "/catalogue/ponam-35sv-1.webp", "alt": "Toyota PONAM-35SV"}, {"src": "/catalogue/ponam-35sv-2.webp", "alt": "Toyota PONAM-35SV — interior"}],
     "imageAlt": "Toyota PONAM-35SV",
     "sortOrder": 94
   },
@@ -1817,7 +2041,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "available",
-    "images": [],
+    "images": [{"src": "/catalogue/exult-43-1.webp", "alt": "Yamaha EXULT 43"}, {"src": "/catalogue/exult-43-2.webp", "alt": "Yamaha EXULT 43 — interior"}],
     "imageAlt": "Yamaha EXULT 43",
     "sortOrder": 95
   },
@@ -1833,7 +2057,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/ponam-31ii-1.webp", "alt": "PONAM-31Ⅱ"}, {"src": "/catalogue/ponam-31ii-2.webp", "alt": "PONAM-31Ⅱ — interior"}],
     "imageAlt": "PONAM-31Ⅱ",
     "sortOrder": 96
   },
@@ -1849,7 +2073,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/yamaha-sr330-1.webp", "alt": "Yamaha SR330"}, {"src": "/catalogue/yamaha-sr330-2.webp", "alt": "Yamaha SR330 — interior"}],
     "imageAlt": "Yamaha SR330",
     "sortOrder": 97
   },
@@ -1865,7 +2089,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/yamaha-dfr36fb-1.webp", "alt": "Yamaha DFR-36FB"}, {"src": "/catalogue/yamaha-dfr36fb-2.webp", "alt": "Yamaha DFR-36FB — interior"}],
     "imageAlt": "Yamaha DFR-36FB",
     "sortOrder": 98
   },
@@ -1881,7 +2105,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/yanmar-ex38fb-1.webp", "alt": "Yanmar EX38.FB"}, {"src": "/catalogue/yanmar-ex38fb-2.webp", "alt": "Yanmar EX38.FB — interior"}],
     "imageAlt": "Yanmar EX38.FB",
     "sortOrder": 99
   },
@@ -1897,7 +2121,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/okazaki-40-1.webp", "alt": "Okazaki 40 Deck Saloon"}, {"src": "/catalogue/okazaki-40-2.webp", "alt": "Okazaki 40 Deck Saloon — interior"}],
     "imageAlt": "Okazaki 40 Deck Saloon",
     "sortOrder": 100
   },
@@ -1913,7 +2137,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/libeccio-26-1.webp", "alt": "Libeccio 26"}, {"src": "/catalogue/libeccio-26-2.webp", "alt": "Libeccio 26 — interior"}],
     "imageAlt": "Libeccio 26",
     "sortOrder": 101
   },
@@ -1929,7 +2153,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/jeanneau-sun-odyssey-380-1.webp", "alt": "Jeanneau Sun Odyssey 380"}, {"src": "/catalogue/jeanneau-sun-odyssey-380-2.webp", "alt": "Jeanneau Sun Odyssey 380 — interior"}],
     "imageAlt": "Jeanneau Sun Odyssey 380",
     "sortOrder": 102
   },
@@ -1945,7 +2169,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/beneteau-oceanis-42-1.webp", "alt": "Beneteau Oceanis 42"}, {"src": "/catalogue/beneteau-oceanis-42-2.webp", "alt": "Beneteau Oceanis 42 — interior"}],
     "imageAlt": "Beneteau Oceanis 42",
     "sortOrder": 103
   },
@@ -1961,7 +2185,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/lagoon-42-1.webp", "alt": "Lagoon 42 Millenium"}, {"src": "/catalogue/lagoon-42-2.webp", "alt": "Lagoon 42 Millenium — interior"}],
     "imageAlt": "Lagoon 42 Millenium",
     "sortOrder": 104
   },
@@ -1977,7 +2201,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/vehicles-shelf-1.webp", "alt": "Vehicles shelf"}],
     "imageAlt": "Vehicles shelf",
     "sortOrder": 105
   },
@@ -1993,7 +2217,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/coins-shelf-1.webp", "alt": "Coins shelf"}],
     "imageAlt": "Coins shelf",
     "sortOrder": 106
   },
@@ -2009,7 +2233,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/rare-plush-shelf-1.webp", "alt": "Rare Plush shelf"}],
     "imageAlt": "Rare Plush shelf",
     "sortOrder": 107
   },
@@ -2025,7 +2249,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/intimates-shelf-1.webp", "alt": "Intimates shelf"}],
     "imageAlt": "Intimates shelf",
     "sortOrder": 108
   },
@@ -2041,7 +2265,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/wish-gallery-1.webp", "alt": "Wish Gallery"}],
     "imageAlt": "Wish Gallery",
     "sortOrder": 109
   },
@@ -2057,7 +2281,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "variants": [],
     "status": "held",
-    "images": [],
+    "images": [{"src": "/catalogue/popularity-1.webp", "alt": "Popularity"}],
     "imageAlt": "Popularity",
     "sortOrder": 110
   },

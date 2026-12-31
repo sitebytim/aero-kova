@@ -7,14 +7,14 @@ import { APPLE_SUBFILTERS, CATALOGUE_SEED, publicCatalogue } from "../src/lib/ca
 const bySlug = new Map(CATALOGUE_SEED.map((item) => [item.slug, item]));
 
 test("full public catalogue counts and category coverage", () => {
-  assert.equal(CATALOGUE_SEED.length, 99);
+  assert.equal(CATALOGUE_SEED.length, 113);
   const counts = Object.fromEntries(
     ["Apple", "Louis Vuitton", "Jewelry", "Men's Formal", "Yachts", "Teahouse Tea", "Urban Merch"].map((category) => [
       category,
       CATALOGUE_SEED.filter((item) => item.category === category).length,
     ]),
   );
-  assert.deepEqual(counts, { Apple: 18, "Louis Vuitton": 11, Jewelry: 7, "Men's Formal": 12, Yachts: 15, "Teahouse Tea": 1, "Urban Merch": 3 });
+  assert.deepEqual(counts, { Apple: 18, "Louis Vuitton": 11, Jewelry: 7, "Men's Formal": 26, Yachts: 15, "Teahouse Tea": 1, "Urban Merch": 3 });
   assert.deepEqual(CATALOGUE_SEED.filter((i) => i.category === "Urban Merch").map((i) => i.name), ["Ring & Gem Mug", "Ring & Gem Long Glass Cup", "Ring & Gem Keychain"]);
   assert.deepEqual(CATALOGUE_SEED.filter((i) => i.category === "Louis Vuitton").map((i) => i.baubles), [5, 5, 16, 17, 18, 18, 22, 29, 34, 41, 43]);
   assert.equal(bySlug.get("ponam-35sv")?.baubles, 12000);
@@ -72,7 +72,8 @@ test("public seed contains no yen, supplier, product-code or admin fields", () =
 
 test("every catalogue image reference has a materializable asset bundle", () => {
   const refs = new Set(CATALOGUE_SEED.flatMap((item) => item.images.map((image) => image.src)));
-  assert.equal(refs.size, 54);
+  assert.equal(refs.size, 155);
+  assert.equal(CATALOGUE_SEED.every((item) => item.images.length > 0), true, "every card has an image");
   for (const ref of refs) {
     assert.match(ref, /^\/catalogue\/[a-z0-9-]+\.webp$/);
     const bundle = path.join(process.cwd(), "assets", "catalogue", `${path.basename(ref)}.b64`);

@@ -604,3 +604,55 @@ form.stack { display: grid; gap: 1rem; }
 .catalogue-section[data-category="supermarket"] .section-heading h2,.catalogue-section[data-category="okayama-brands"] .section-heading h2{color:#a7c796}
 .catalogue-section[data-category="mens-formal"] .section-heading h2,.catalogue-section[data-category="tokyo-brands"] .section-heading h2{color:#d8b4fe}
 @media(max-width:900px){.feature-grid,.feature-card{grid-template-columns:1fr}.feature-card img{min-height:260px}}
+
+/* Card catalogue parity 2026-12-31: branch colours, hearts, bottom bar */
+body{padding-bottom:5.2rem}
+.feature-grid{grid-template-columns:repeat(3,1fr)}
+.feature-card--fundraising{grid-template-columns:1fr;border-color:rgba(142,202,230,.45);background:linear-gradient(150deg,rgba(142,202,230,.16),rgba(233,196,106,.08),#07090d)}
+.card{position:relative;overflow:hidden}
+.card-art{background:radial-gradient(circle at 50% 35%,rgba(233,196,106,.14),#05070a 68%)}
+.card-art img{transition:transform .35s ease}
+.card:hover .card-art img{transform:scale(1.035)}
+.card-meta{display:flex;flex-wrap:wrap;gap:.4rem;padding-inline:.35rem;color:var(--dim-2);font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.card-meta span{border:1px solid rgba(188,199,216,.18);border-radius:999px;padding:.12rem .55rem}
+.card-foot{display:flex;align-items:center;justify-content:space-between;padding-inline:.35rem}
+.heart{font-size:1.55rem;line-height:1;color:var(--dim);cursor:pointer;padding:.25rem .45rem;border-radius:999px}
+.heart:hover,.heart.active{color:#ff7aa8}
+.catalogue-section{--branch:#e9c46a}
+.catalogue-section[data-category="apple"]{--branch:#dfe8f5}
+.catalogue-section[data-category="louis-vuitton"]{--branch:#e9c46a}
+.catalogue-section[data-category="jewelry"]{--branch:#f2c6de}
+.catalogue-section[data-category="accessories"]{--branch:#c4b5fd}
+.catalogue-section[data-category="mens-formal"]{--branch:#a5b4fc}
+.catalogue-section[data-category="womens-most-requested"]{--branch:#fda4af}
+.catalogue-section[data-category="mens-most-requested"]{--branch:#93c5fd}
+.catalogue-section[data-category="tokyo-brands"]{--branch:#fca5a5}
+.catalogue-section[data-category="okayama-brands"]{--branch:#a7c796}
+.catalogue-section[data-category="tech"]{--branch:#8ecae6}
+.catalogue-section[data-category="stream-gear"]{--branch:#67e8f9}
+.catalogue-section[data-category="media-equipment"]{--branch:#fbbf24}
+.catalogue-section[data-category="supermarket"]{--branch:#86efac}
+.catalogue-section[data-category="yachts"]{--branch:#7dd3fc}
+.catalogue-section[data-category="vehicles"]{--branch:#fca5a5}
+.catalogue-section[data-category="coins"]{--branch:#fde68a}
+.catalogue-section[data-category="rare-plush"]{--branch:#f9a8d4}
+.catalogue-section[data-category="intimates"]{--branch:#e7c3ff}
+.catalogue-section[data-category="wish-gallery"]{--branch:#ff7aa8}
+.catalogue-section[data-category="popularity"]{--branch:#fbbf24}
+.catalogue-section[data-category="urban-merch"]{--branch:#e9c46a}
+.catalogue-section[data-category="teahouse-tea"]{--branch:#a7c796}
+.catalogue-section .section-heading h2{color:var(--branch)}
+.catalogue-section .card{border-color:color-mix(in srgb,var(--branch) 34%,transparent)}
+.catalogue-section .card:hover{border-color:var(--branch);box-shadow:0 18px 55px rgba(0,0,0,.45),0 0 0 1px color-mix(in srgb,var(--branch) 45%,transparent)}
+.catalogue-section .card-baubles{color:var(--branch)}
+.comments-block{margin-top:3rem;scroll-margin-top:7rem}
+.bottom-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:.8rem;z-index:50;display:grid;grid-template-columns:repeat(5,1fr);gap:.25rem;width:min(760px,calc(100vw - 1.2rem));padding:.45rem;border:1px solid rgba(233,196,106,.32);border-radius:999px;background:rgba(7,9,13,.9);backdrop-filter:blur(18px);box-shadow:0 22px 65px rgba(0,0,0,.55)}
+.bottom-bar a{display:grid;place-items:center;gap:.05rem;min-height:3.2rem;padding:.35rem .25rem;border-radius:999px;color:var(--dim);text-decoration:none;font-size:.78rem;font-weight:700;text-align:center}
+.bottom-bar a span{font-size:1.05rem;color:var(--gold)}
+.bottom-bar a:hover,.bottom-bar a.active{background:rgba(233,196,106,.14);color:var(--text)}
+@media(max-width:1100px){.feature-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.bottom-bar a{font-size:.68rem}.grid{grid-template-columns:1fr}.card{min-height:0}}
+.zine-eq{display:flex;gap:.35rem;align-items:flex-end;height:64px;margin:1rem 0}
+.zine-eq span{flex:1;background:linear-gradient(180deg,var(--terra),var(--sage),var(--slate));border-radius:6px 6px 0 0;animation:zine-eq 1.6s ease-in-out infinite alternate}
+.zine-eq span:nth-child(2){animation-delay:.2s}.zine-eq span:nth-child(3){animation-delay:.4s}.zine-eq span:nth-child(4){animation-delay:.1s}.zine-eq span:nth-child(5){animation-delay:.5s}.zine-eq span:nth-child(6){animation-delay:.3s}
+@keyframes zine-eq{from{height:22%}to{height:96%}}

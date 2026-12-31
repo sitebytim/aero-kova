@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 
 
 function activeArea(pathname: string) {
@@ -14,6 +15,8 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const active = activeArea(pathname);
   const isKova = active === "kova";
+  const [wishCount,setWishCount]=useState(0);
+  useEffect(()=>{const read=()=>{try{setWishCount(JSON.parse(localStorage.getItem("kova-wishlist")||"[]").length)}catch{}};read();window.addEventListener("kova-wishlist",read);return()=>window.removeEventListener("kova-wishlist",read)},[]);
 
   return (
     <>
@@ -35,6 +38,13 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       </div>
       <main id="top">{children}</main>
       {isKova ? <KovaFooter /> : <ShopFooter />}
+      <nav className="bottom-bar" aria-label="Gallery quick navigation">
+        <Link href="/" className={pathname==="/"?"active":""}><span>◆</span>Gallery Index</Link>
+        <Link href="/#wish-gallery"><span>♥</span>Wishlist{wishCount?` ${wishCount}`:""}</Link>
+        <Link href="/#comments"><span>◐</span>Comments</Link>
+        <Link href="/join"><span>✦</span>Profile</Link>
+        <Link href="/#shelves"><span>☰</span>Menu</Link>
+      </nav>
     </>
   );
 }
