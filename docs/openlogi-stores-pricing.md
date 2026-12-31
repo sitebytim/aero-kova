@@ -23,10 +23,10 @@ money is protected — none of these fees are taken from it.
 
 ## Example (desk check, not a promised price)
 
-SS-size tea at £5,000, 30 days storage, inbound amortised over 20
-items: OpenLogi ≈ £330 (6.6%) + Kova 3.0% ≈ 9.6%, a safe round
+SS-size tea at ¥5,000, 30 days storage, inbound amortised over 20
+items: OpenLogi ≈ ¥330 (6.6%) + Kova 3.0% ≈ 9.6%, a safe round
 10% — below Amazon Japan grocery/gourmet referral alone (10.4% above
-£1,500, before FBA/storage). STORES Free fee stacks on top and is
+¥1,500, before FBA/storage). STORES Free fee stacks on top and is
 factored into the customer price until the plan upgrade.
 
 ## Status
@@ -40,3 +40,6 @@ factored into the customer price until the plan upgrade.
 - Seller ships inventory only to Kova in Japan, never to buyers;
   accept/decline per inventory order; decline = cancel/refund, no
   shipment, no penalty.
+- Late policy (Allen, 2026-12-31): no penalty for a late shipment or
+  late message replies. Kova communicates with the logistics company
+  (OpenLogi planned) to resolve the issue.
