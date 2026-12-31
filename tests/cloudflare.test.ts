@@ -82,4 +82,6 @@ test("cloudflare docs carry exact dashboard steps and free limits", () => {
   assert.match(doc, /sitebytim\/aero-kova/);
   assert.match(doc, /100,000/);
   assert.match(doc, /aero-kova\.com/);
+  assert.match(doc, /saved\s+for the March release or after he purchases the domains/);
+  assert.match(doc, /GitHub Pages is the active public site and canonical/);
 });

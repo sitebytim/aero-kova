@@ -8,7 +8,7 @@ export default function HomePage(){return <>
 <section className="shop-hero" aria-labelledby="catalogue-title"><div className="shop-hero-scene" aria-hidden="true"><ClubBackground variant="shop" /></div><div className="shop-hero-copy">
 <p className="eyebrow eyebrow--gold">GALLERY INDEX · ギャラリー索引</p><h1 id="catalogue-title">Gallery Index</h1><p className="kova-wordmark">KovΛ</p>
 <p className="hero-lede">Stay a while. Dream a little. Browse and react freely — no login needed. Aero is free to join; Kova is paid membership.</p>
-<p className="wip-note">Work in progress — expected fully operational March 2027. Static preview here; live login, comments and member rooms live in the full Space.</p>
+<p className="wip-note">Work in progress — expected fully operational March 2027. Static preview here; live login, database, comments, reactions, newsletter signup, admin and member rooms are saved for the March release or domain launch.</p>
 <div className="hero-actions"><Link href="/join" className="pill pill--gold">Join / recruiting →</Link><Link href="/tea" className="pill pill--white">Teahouse Tea</Link><Link href="/zine" className="pill">The Zine</Link><Link href="/blog" className="pill">Blog + vlogs</Link></div>
 </div></section>
 <section className="recruit-strip" aria-label="Access tiers">

@@ -182,12 +182,12 @@ $env:NEXT_PUBLIC_SITE_URL = "https://sitebytim.github.io/aero-kova"
 npm run build:static
 ```
 
-For a root custom domain, rebuild with `STATIC_BASE_PATH=""` and
-`NEXT_PUBLIC_SITE_URL="https://aero-kova.site"`. The checked-in
-`public/robots.txt` and `public/sitemap.xml` already point at the intended
-`https://aero-kova.site/`; the static builder regenerates both for whichever
-site URL is configured, so the GitHub Pages bundle advertises its own sitemap
-until the custom domain is attached.
+GitHub Pages is the active public canonical for now:
+`https://sitebytim.github.io/aero-kova/` with base path `/aero-kova`.
+The checked-in `public/robots.txt` and `public/sitemap.xml` point there, and
+the static builder regenerates both for whichever site URL is configured.
+For a root custom domain later, rebuild with `STATIC_BASE_PATH=""` and the
+purchased domain in `NEXT_PUBLIC_SITE_URL`.
 
 ### Attach aero-kova.site later
 
@@ -219,13 +219,16 @@ or, after cutover, `site:aero-kova.site`.
 > Do not make the repository public just to enable Pages without Allen's
 > explicit decision.
 
-## Cloudflare free stack (chosen 2026-12-31)
+## Cloudflare free stack — saved for March release / domain purchase
 
-Allen chose Cloudflare Pages + Workers + D1 + R2 as the free hosting
-path toward live login, database, comments/reactions, newsletter
-signup and admin/member rooms by March 2027. GitHub Pages remains the
-recruiting/showcase mirror until the Cloudflare URL is verified; STORES
-remains the temporary sales site and payments stay there.
+Allen paused Cloudflare on 2026-12-31: build the GitHub version to match
+the Space, and save the Cloudflare-dependent live stuff (login, database,
+comments/reactions, newsletter signup, admin/member rooms) for the March
+release or after he purchases the domains. GitHub Pages is therefore the
+active public site and canonical; do not link `aero-kova.pages.dev` or
+`aero-kova-live.pages.dev` publicly. STORES remains the temporary sales
+site and payments stay there. The Cloudflare preparation below is kept in
+the repo, inactive, ready to resume then.
 
 Git auto-deploy project: **`aero-kova-live`**
 (`https://aero-kova-live.pages.dev`). The earlier `aero-kova` Pages

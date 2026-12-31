@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aero-kova.site/sitemap.xml
+Sitemap: https://sitebytim.github.io/aero-kova/sitemap.xml

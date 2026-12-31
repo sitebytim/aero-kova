@@ -11,7 +11,7 @@ const normalizeBase = (value) => {
   return clean.startsWith("/") ? clean : `/${clean}`;
 };
 const basePath = normalizeBase(process.env.STATIC_BASE_PATH);
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || (basePath ? `https://sitebytim.github.io${basePath}` : "https://aero-kova.site")).replace(/\/+$/, "");
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || (basePath ? `https://sitebytim.github.io${basePath}` : "https://sitebytim.github.io/aero-kova")).replace(/\/+$/, "");
 const routes = ["/", "/aero/", "/kova/", "/vitrine/", "/login/", "/register/", "/join/", "/blog/", "/zine/", "/tea/"];
 const env = { ...process.env, STATIC_BASE_PATH: basePath, NEXT_PUBLIC_STATIC_BASE_PATH: basePath, NEXT_PUBLIC_SITE_URL: siteUrl };
 const nextBin = path.join(root, "node_modules", "next", "dist", "bin", "next");

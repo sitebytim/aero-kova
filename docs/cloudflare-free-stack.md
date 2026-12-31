@@ -1,4 +1,9 @@
-# Aero & Kova on the Cloudflare free stack
+# Aero & Kova on the Cloudflare free stack — saved for March / domains
+
+Allen paused Cloudflare on 2026-12-31: GitHub Pages matches the Space
+public face meanwhile, and this Cloudflare-dependent live slice is saved
+for the March release or after he purchases the domains. Do not link
+`aero-kova.pages.dev` or `aero-kova-live.pages.dev` publicly until then.
 
 Allen chose the Cloudflare free stack on 2026-12-31. Goal: live login,
 database, comments/reactions, newsletter signup and admin/member rooms
@@ -6,8 +11,9 @@ by March 2027, staying ¥0-down until earnings justify premiums. STORES
 (`https://aero-kova.stores.jp/`) remains the temporary sales site;
 payments stay on STORES and card details are never collected here.
 
-GitHub Pages stays the recruiting/showcase mirror until the Cloudflare
-URL is verified live. No passwords or tokens are ever pasted into chat
+GitHub Pages is the active public site and canonical
+(`https://sitebytim.github.io/aero-kova/`) until the March release or
+domain purchase resumes this plan. No passwords or tokens are ever pasted into chat
 or committed to this repo.
 
 ## Git auto-deploy project: aero-kova-live
@@ -94,10 +100,9 @@ desired; it holds no deployment).
    - Newsletter validation rejects bad input; a real consented
      signup lands in D1. Comment/reaction smoke test on one
      catalogue slug; comments appear only after desk approval.
-8. Keep GitHub Pages as mirror until the checks above pass; then
-   point recruiting links at `aero-kova-live.pages.dev`. Future
-   pushes to `main` auto-deploy — no Cloudflare write-API approval
-   prompts.
+8. Only at March release / after domain purchase, and only after the
+   checks above pass, point recruiting links at the Cloudflare/domain
+   URL. Until then GitHub Pages stays canonical and public.
 9. Custom domain later. Attach `aero-kova.com` only when
    development is finished and Allen approves the registrar purchase:
    Pages project → Custom domains → add domain, then rebuild with
