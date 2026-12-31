@@ -11,7 +11,7 @@ import { Emblem } from "./Emblem";
 import { assetPath } from "@/lib/site";
 
 const SECTION_ORDER = [
-  { category: "Teahouse Tea", id: "teahouse-tea", title: "Teahouse Tea", note: "Luxurious bespoke gift · shipping + Kova 3.0% fee included · not yet for sale" },
+  { category: "Teahouse Tea", id: "teahouse-tea", title: "Teahouse Tea", note: "Luxurious bespoke gift · shipping + OpenLogi actual + Kova 3.0% included · not yet for sale" },
   { category: "Apple", id: "apple", title: "Apple", note: "Baubles · members' exchange" },
   { category: "Louis Vuitton", id: "louis-vuitton", title: "Louis Vuitton", note: "Eleven-piece ladder · baubles-only" },
   { category: "Jewelry", id: "jewelry", title: "Jewelry", note: "Baubles · members' exchange" },

@@ -2290,9 +2290,9 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     "name": "Teahouse Tea",
     "category": "Teahouse Tea",
     "baubles": null,
-    "detail": "A luxurious bespoke gift, sourced in the centuries-old tradition of fine Chinese tea. Buyer price includes shipping and the Kova 3.0% fee; Kova buys inventory, seller ships only to Kova and is paid directly before shipping. Not yet for sale pending product, labelling and import details.",
+    "detail": "A luxurious bespoke gift, sourced in the centuries-old tradition of fine Chinese tea. Customer price includes shipping, OpenLogi actual logistics and the Kova 3.0% fee; Kova buys inventory, seller ships only to Kova and is paid directly before shipping. Not yet for sale pending product, labelling and import details.",
     "specs": [
-      "Shipping + Kova 3.0% fee included in buyer price",
+      "Shipping + OpenLogi actual + Kova 3.0% fee included in customer price",
       "Seller may accept or decline each inventory order",
       "Temporary sales site: aero-kova.stores.jp"
     ],

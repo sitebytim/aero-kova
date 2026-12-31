@@ -248,3 +248,15 @@ limits and the upgrade trigger:
 [docs/cloudflare-free-stack.md](docs/cloudflare-free-stack.md).
 Attach `aero-kova.com` only when development is finished and Allen
 approves the registrar purchase.
+
+## Teahouse Tea pricing — STORES + OpenLogi
+
+Customer price factors in inventory + China-to-Kova shipping + OpenLogi
+actual logistics (inbound/storage/pick-pack/delivery, pay-as-you-go) +
+3.0% Kova fee + STORES Free payment fee (card 5.5% + ¥40, higher for other
+methods) + import/tax/buffer, until Allen upgrades the STORES plan. Total
+cut formula: **3.0% Kova + OpenLogi actual**. Seller inventory/shipping
+money is protected and never reduced by these costs. OpenLogi account not
+yet created/connected. Full formula and worked SS ¥5,000 example
+(OpenLogi ≈¥330 / 6.6% + 3.0% = 9.6% total):
+[docs/tea-stores-openlogi-pricing.md](docs/tea-stores-openlogi-pricing.md).

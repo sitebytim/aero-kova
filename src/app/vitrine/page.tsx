@@ -19,7 +19,7 @@ export default async function VitrinePage() {
           <p className="kova-wordmark kova-wordmark--large">KovΛ</p>
           <h1 id="vitrine-title" className="brand-heading">Service Vitrine</h1>
           <p className="hero-lede">Luxurious, mysterious, delightfully corporate.</p>
-          <p>Corporate minimalist display for cocoa butter cream, fragrance, light jewelry accessories, samples and new-member trinkets. Teahouse tea joins as a luxurious bespoke gift — shipping and Kova 3.0% fee included in the buyer price, Kova buys inventory, seller ships only to Kova.</p><p>First enterprise member — a tea house — recruited by administrative action, free of charge. Temporary sales site until web design is finished: aero-kova.stores.jp. Work in progress, expected fully operational March 2027.</p>
+          <p>Corporate minimalist display for cocoa butter cream, fragrance, light jewelry accessories, samples and new-member trinkets. Teahouse tea joins as a luxurious bespoke gift — shipping, OpenLogi actual logistics and Kova 3.0% fee included in the customer price, Kova buys inventory, seller ships only to Kova.</p><p>First enterprise member — a tea house — recruited by administrative action, free of charge. Temporary sales site until web design is finished: aero-kova.stores.jp. Work in progress, expected fully operational March 2027.</p>
         </div>
         <figure className="vitrine-image">
           {/* eslint-disable-next-line @next/next/no-img-element */}

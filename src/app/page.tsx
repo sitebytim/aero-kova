@@ -18,7 +18,7 @@ export default function HomePage(){return <>
 <section className="feature-grid" aria-label="Tea, vitrine and first enterprise member">
 <article className="feature-card feature-card--tea"><img src={assetPath("/catalogue/teahouse-tea-leaves.webp")} alt="Loose white tea leaves in hand" /><div>
 <p className="eyebrow eyebrow--gold">TEAHOUSE TEA · CONCEPT</p><h2>A luxurious bespoke gift</h2>
-<p>Sourced in the centuries-old tradition of fine Chinese tea. Buyer price includes shipping and the Kova 3.0% fee — no separate shipping charge.</p>
+<p>Sourced in the centuries-old tradition of fine Chinese tea. Customer price includes shipping and the Kova 3.0% fee (3.0% Kova + OpenLogi actual logistics) — no separate shipping charge.</p>
 <p>Kova buys the inventory; the tea house ships only to Kova, is paid directly before shipping, and may accept or decline each inventory order.</p>
 <div className="hero-actions"><Link href="/tea" className="pill pill--gold">Tea terms →</Link><a className="pill pill--white" href="https://aero-kova.stores.jp/" target="_blank" rel="noreferrer">Temporary sales site ↗</a></div>
 <p className="muted">Tea not yet for sale pending product, labelling and import details.</p></div></article>
