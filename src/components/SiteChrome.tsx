@@ -77,7 +77,7 @@ function ShopFooter() {
           <Link href="/register">Become a member</Link>
           <Link href="/login">Log in</Link>
           <Link href="/kova">Kova page</Link><Link href="/tea">Teahouse Tea</Link><Link href="/vitrine">Service Vitrine</Link><span>Work in progress · fully operational March 2027</span>
-          <a href="https://aero-kova.stores.jp/" target="_blank" rel="noreferrer">Temporary sales site ↗</a>
+          <a href="https://aero-kova.stores.jp/" target="_blank" rel="noreferrer">Temporary sales site ↗</a><Link href="/support">Customer service / resolution</Link>
           <span>Community fund · pledge threshold set by the desk</span>
         </section>
       </div>
@@ -115,7 +115,7 @@ function KovaFooter() {
           <h2>Exchange</h2>
           <Link href="/kova#prize-pool">Prize Pool</Link>
           <Link href="/kova#redemptions">Redemptions</Link>
-          <Link href="/kova#points-ledger">Points Ledger</Link>
+          <Link href="/kova#points-ledger">Points Ledger</Link><Link href="/support">Customer service / resolution</Link>
           <Link href="/">◆ Gallery Index →</Link>
           <Link href="/aero">Aero →</Link>
         </section>
