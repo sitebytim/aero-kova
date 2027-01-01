@@ -33,7 +33,7 @@ export default function HotLinksCatalog() {
         <h1 className="hl-title">🔥 Hot Links</h1>
         <p className="hl-gifs" aria-hidden="true">
           <img src="../../catalogue/gif-spicy.gif" alt="" /><img src="../../catalogue/gif-wee-woman.gif" alt="" />
-          <img src="../../catalogue/gif-avatar.gif" alt="" /><img src="../../catalogue/gif-gem.gif" alt="" />
+          <img src="../../catalogue/gif-avatar.gif" alt="" /><img src="../../catalogue/gif-gem.gif" alt="" /><img src="../../catalogue/gif-pastel-hearts.gif" alt="" />
         </p>
         <p className="hl-sub">The ladies&rsquo; special catalogue — lingerie, perfumes, stockings, romance novels, tarot, candles and love-making accessories down the Retro rabbit hole.
           Baubles-only, desk confirms every piece before exchange.</p>

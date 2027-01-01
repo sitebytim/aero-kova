@@ -16,7 +16,7 @@ for (const group of groups) {
   const sourceDir = path.join(root, "assets", group);
   const targetDir = path.join(root, "public", group);
   await mkdir(targetDir, { recursive: true });
-  const entries = (await readdir(sourceDir)).filter((name) => name.endsWith(".webp.b64") || name.endsWith(".mp3.b64")).sort();
+  const entries = (await readdir(sourceDir)).filter((name) => name.endsWith(".webp.b64") || name.endsWith(".mp3.b64") || name.endsWith(".gif.b64")).sort();
   for (const entry of entries) {
     const encoded = await readFile(path.join(sourceDir, entry), "utf8");
     const bytes = Buffer.from(encoded.replace(/\s+/g, ""), "base64");
