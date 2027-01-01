@@ -6,21 +6,72 @@ import { useEffect, useState } from "react";
 
 
 function activeArea(pathname: string) {
-  if (pathname === "/") return "shop";
   if (pathname.startsWith("/aero")) return "aero";
-  return "kova";
+  if (/^\/(kova|vitrine|login|register)(\/|$)/.test(pathname)) return "kova";
+  return "shop";
 }
+
+/* Shelves live in the menu (Space parity): branch colour dot + shelf anchor. */
+const SHELVES: Array<[string, string, string]> = [
+  ["Fundraising", "/#fundraising", "#8ecae6"],
+  ["Teahouse Tea", "/tea", "#a7c796"],
+  ["Service Vitrine", "/vitrine", "#e9c46a"],
+  ["Apple", "/#apple", "#dfe8f5"],
+  ["Louis Vuitton", "/#louis-vuitton", "#e9c46a"],
+  ["Jewelry", "/#jewelry", "#f2c6de"],
+  ["Accessories", "/#accessories", "#c4b5fd"],
+  ["Men’s Formal", "/#mens-formal", "#a5b4fc"],
+  ["Women’s Most Requested", "/#womens-most-requested", "#fda4af"],
+  ["Men’s Most Requested", "/#mens-most-requested", "#93c5fd"],
+  ["Tokyo Brands", "/#tokyo-brands", "#fca5a5"],
+  ["Okayama Brands", "/#okayama-brands", "#a7c796"],
+  ["Tech", "/#tech", "#8ecae6"],
+  ["Stream Gear", "/#stream-gear", "#67e8f9"],
+  ["Supermarket · shelf-stable", "/#supermarket", "#86efac"],
+  ["Yachts", "/#yachts", "#7dd3fc"],
+  ["Wish Gallery", "/#wish-gallery", "#ff7aa8"],
+  ["Popularity", "/#popularity", "#fbbf24"],
+  ["Urban merch keepers", "/#urban-merch", "#e9c46a"],
+];
+const SITE_LINKS: Array<[string, string]> = [
+  ["Gallery Index", "/"],
+  ["Blog + vlogs", "/blog"],
+  ["The Zine", "/zine"],
+  ["Join / recruiting", "/join"],
+  ["Customer service", "/support"],
+  ["Log in", "/login"],
+];
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const active = activeArea(pathname);
   const isKova = active === "kova";
   const [wishCount,setWishCount]=useState(0);
+  const [menuOpen,setMenuOpen]=useState(false);
   useEffect(()=>{const read=()=>{try{setWishCount(JSON.parse(localStorage.getItem("kova-wishlist")||"[]").length)}catch{}};read();window.addEventListener("kova-wishlist",read);return()=>window.removeEventListener("kova-wishlist",read)},[]);
+  useEffect(()=>{setMenuOpen(false)},[pathname]);
+  useEffect(()=>{
+    if(!menuOpen) return;
+    const onKey=(e:KeyboardEvent)=>{if(e.key==="Escape")setMenuOpen(false)};
+    document.addEventListener("keydown",onKey);
+    document.body.style.overflow="hidden";
+    return()=>{document.removeEventListener("keydown",onKey);document.body.style.overflow=""};
+  },[menuOpen]);
 
   return (
     <>
       <div className="switcher-wrap">
+        <div className="top-nav">
+          <Link href="/" className="top-brand" aria-label="Aero and Kova home"><span aria-hidden="true">◆</span> Aero &amp; KovΛ</Link>
+          <nav className="top-links" aria-label="Site">
+            {SITE_LINKS.slice(1,5).map(([label,href])=>(
+              <Link key={href} href={href} className={pathname===href?"active":""} aria-current={pathname===href?"page":undefined}>{label}</Link>
+            ))}
+          </nav>
+          <button type="button" className="menu-button" aria-expanded={menuOpen} aria-controls="site-menu" onClick={()=>setMenuOpen(true)}>
+            <span aria-hidden="true">☰</span> Menu
+          </button>
+        </div>
         <nav className="segment-switcher" aria-label="Aero and Kova areas">
           <Link href="/" className={active === "shop" ? "segment segment--shop active" : "segment segment--shop"} aria-current={active === "shop" ? "page" : undefined}>
             <span className="segment-title">◆ Gallery Index</span>
@@ -36,14 +87,40 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
           </Link>
         </nav>
       </div>
+      {menuOpen && (
+        <div className="menu-backdrop" onClick={()=>setMenuOpen(false)}>
+          <aside id="site-menu" className="menu-drawer" aria-label="Site menu" onClick={(e)=>e.stopPropagation()}>
+            <div className="menu-head">
+              <span className="menu-brand">◆ Aero &amp; KovΛ</span>
+              <button type="button" className="menu-close" aria-label="Close menu" onClick={()=>setMenuOpen(false)}>✕</button>
+            </div>
+            <p className="menu-eyebrow">Shelves</p>
+            <nav className="menu-shelves" aria-label="Gallery shelves">
+              {SHELVES.map(([label,href,colour])=>(
+                <Link key={label} href={href} onClick={()=>setMenuOpen(false)}>
+                  <span className="menu-dot" style={{background:colour}} aria-hidden="true" />{label}
+                </Link>
+              ))}
+            </nav>
+            <p className="menu-eyebrow">Site</p>
+            <nav className="menu-site" aria-label="Site pages">
+              {SITE_LINKS.map(([label,href])=>(
+                <Link key={href} href={href} className={pathname===href?"active":""} aria-current={pathname===href?"page":undefined} onClick={()=>setMenuOpen(false)}>{label}</Link>
+              ))}
+              <a href="https://aero-kova.stores.jp/" target="_blank" rel="noreferrer">Temporary sales site ↗</a>
+            </nav>
+            <p className="menu-note">Gallery Index public · Aero free login · Kova paid membership</p>
+          </aside>
+        </div>
+      )}
       <main id="top">{children}</main>
       {isKova ? <KovaFooter /> : <ShopFooter />}
       <nav className="bottom-bar" aria-label="Gallery quick navigation">
         <Link href="/" className={pathname==="/"?"active":""}><span>◆</span>Gallery Index</Link>
         <Link href="/#wish-gallery"><span>♥</span>Wishlist{wishCount?` ${wishCount}`:""}</Link>
         <Link href="/#comments"><span>◐</span>Comments</Link>
-        <Link href="/join"><span>✦</span>Profile</Link>
-        <Link href="/#shelves"><span>☰</span>Menu</Link>
+        <Link href="/join" className={/^\/(join|login|register)$/.test(pathname)?"active":""}><span>✦</span>Profile</Link>
+        <button type="button" aria-expanded={menuOpen} aria-controls="site-menu" onClick={()=>setMenuOpen(true)}><span>☰</span>Menu</button>
       </nav>
     </>
   );
