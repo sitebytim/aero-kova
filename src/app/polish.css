@@ -1,0 +1,30 @@
+/* Site polish 2027-01-01: spacing, overflow, active states, established logo.
+   Loaded after globals.css; preserves Space bottom bar + mobile card fix. */
+.top-brand{display:inline-flex;align-items:center;gap:.55rem}
+.menu-brand{display:inline-flex;align-items:center;gap:.55rem}
+.bottom-bar .bottom-item{height:60px}
+.bottom-label{position:relative}
+.wish-badge{display:inline-grid;place-items:center;min-width:1.15rem;height:1.15rem;margin-left:.25rem;padding:0 .25rem;border-radius:999px;background:#f9a8d4;color:#2a0e1c;font-size:.68rem;font-weight:800;vertical-align:top}
+.bottom-item--wishlist.active .wish-badge{background:#2a0e1c;color:#f9a8d4}
+.card-name,.card-meta,.section-heading span{overflow-wrap:anywhere}
+.card-meta span{white-space:nowrap}
+.dialog h2{padding-right:3rem}
+.feature-card--fundraising>div{align-content:center}
+.shelf-index{scroll-margin-top:6rem}
+@media(max-width:900px){
+  .shop-hero-copy,.aero-hero-copy,.kova-hero-copy{padding-top:9rem}
+}
+@media(max-width:640px){
+  .shop-hero-copy,.aero-hero-copy,.kova-hero-copy{padding:8.5rem 1rem 6.5rem}
+  .segment-note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .menu-shelves{grid-template-columns:1fr 1fr}
+  .site-map-footer{padding-bottom:5.5rem}
+  body{padding-bottom:7rem}
+  .card-meta span{font-size:.74rem}
+}
+@media(max-width:380px){
+  .menu-shelves{grid-template-columns:1fr}
+  .top-brand{font-size:.95rem}
+  .menu-button{padding:.5rem .85rem}
+}
+@media(min-width:1024px){body{padding-bottom:2rem}.site-map-footer{padding-bottom:3rem}}

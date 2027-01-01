@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-
+import { Emblem } from "./Emblem";
 
 function activeArea(pathname: string) {
   if (pathname.startsWith("/aero")) return "aero";
@@ -11,7 +11,6 @@ function activeArea(pathname: string) {
   return "shop";
 }
 
-/* Shelves live in the menu (Space parity): branch colour dot + shelf anchor. */
 const SHELVES: Array<[string, string, string]> = [
   ["Fundraising", "/#fundraising", "#8ecae6"],
   ["Teahouse Tea", "/tea", "#a7c796"],
@@ -27,6 +26,7 @@ const SHELVES: Array<[string, string, string]> = [
   ["Okayama Brands", "/#okayama-brands", "#a7c796"],
   ["Tech", "/#tech", "#8ecae6"],
   ["Stream Gear", "/#stream-gear", "#67e8f9"],
+  ["Media Equipment", "/#media-equipment", "#fbbf24"],
   ["Supermarket · shelf-stable", "/#supermarket", "#86efac"],
   ["Yachts", "/#yachts", "#7dd3fc"],
   ["Wish Gallery", "/#wish-gallery", "#ff7aa8"],
@@ -59,12 +59,17 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
     document.body.style.overflow="hidden";
     return()=>{document.removeEventListener("keydown",onKey);document.body.style.overflow=""};
   },[menuOpen]);
+  const onHome = pathname === "/";
+  const wishActive = onHome && hash === "#wish-gallery";
+  const commentsActive = onHome && hash === "#comments";
+  const galleryActive = onHome && !wishActive && !commentsActive;
+  const profileActive = /^\/(join|login|register)$/.test(pathname);
 
   return (
     <>
       <div className="switcher-wrap">
         <div className="top-nav">
-          <Link href="/" className="top-brand" aria-label="Aero and Kova home"><span aria-hidden="true">◆</span> Aero &amp; KovΛ</Link>
+          <Link href="/" className="top-brand" aria-label="Aero and Kova home"><Emblem size={30} /> Aero &amp; KovΛ</Link>
           <nav className="top-links" aria-label="Site">
             {SITE_LINKS.slice(1,5).map(([label,href])=>(
               <Link key={href} href={href} className={pathname===href?"active":""} aria-current={pathname===href?"page":undefined}>{label}</Link>
@@ -93,7 +98,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
         <div className="menu-backdrop" onClick={()=>setMenuOpen(false)}>
           <aside id="site-menu" className="menu-drawer" aria-label="Site menu" onClick={(e)=>e.stopPropagation()}>
             <div className="menu-head">
-              <span className="menu-brand">◆ Aero &amp; KovΛ</span>
+              <span className="menu-brand"><Emblem size={30} /> Aero &amp; KovΛ</span>
               <button type="button" className="menu-close" aria-label="Close menu" onClick={()=>setMenuOpen(false)}>✕</button>
             </div>
             <p className="menu-eyebrow">Shelves</p>
@@ -118,10 +123,10 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <main id="top">{children}</main>
       {isKova ? <KovaFooter /> : <ShopFooter />}
       <nav className="bottom-bar" aria-label="Gallery quick navigation">
-        <Link href="/" className={`bottom-item bottom-item--gallery${pathname==="/"&&hash!=="#wish-gallery"&&hash!=="#comments"?" active":""}`}><span className="bottom-icon" aria-hidden="true">◆</span><span className="bottom-label">Gallery Index</span></Link>
-        <Link href="/#wish-gallery" className={`bottom-item bottom-item--wishlist${hash==="#wish-gallery"?" active":""}`}><span className="bottom-icon" aria-hidden="true">♥</span><span className="bottom-label">Wishlist{wishCount?` ${wishCount}`:""}</span></Link>
-        <Link href="/#comments" className={`bottom-item bottom-item--comments${hash==="#comments"?" active":""}`}><span className="bottom-icon" aria-hidden="true">💬</span><span className="bottom-label">Comments</span></Link>
-        <Link href="/join" className={`bottom-item bottom-item--profile${/^\/(join|login|register)$/.test(pathname)?" active":""}`}><span className="bottom-icon" aria-hidden="true">✦</span><span className="bottom-label">Profile</span></Link>
+        <Link href="/" aria-current={galleryActive?"page":undefined} className={`bottom-item bottom-item--gallery${galleryActive?" active":""}`}><span className="bottom-icon" aria-hidden="true">◆</span><span className="bottom-label">Gallery Index</span></Link>
+        <Link href="/#wish-gallery" aria-current={wishActive?"page":undefined} className={`bottom-item bottom-item--wishlist${wishActive?" active":""}`}><span className="bottom-icon" aria-hidden="true">♥</span><span className="bottom-label">Wishlist{wishCount?<span className="wish-badge" aria-label={`${wishCount} saved`}>{wishCount}</span>:null}</span></Link>
+        <Link href="/#comments" aria-current={commentsActive?"page":undefined} className={`bottom-item bottom-item--comments${commentsActive?" active":""}`}><span className="bottom-icon" aria-hidden="true">💬</span><span className="bottom-label">Comments</span></Link>
+        <Link href="/join" aria-current={profileActive?"page":undefined} className={`bottom-item bottom-item--profile${profileActive?" active":""}`}><span className="bottom-icon" aria-hidden="true">✦</span><span className="bottom-label">Profile</span></Link>
         <button type="button" className={`bottom-item bottom-item--menu${menuOpen?" active":""}`} aria-expanded={menuOpen} aria-controls="site-menu" onClick={()=>setMenuOpen(!menuOpen)}><span className="bottom-icon" aria-hidden="true">{menuOpen?"✕":"☰"}</span><span className="bottom-label">Menu</span></button>
       </nav>
     </>
@@ -137,6 +142,7 @@ function ShopFooter() {
           <h2>Catalogue</h2>
           <Link href="/#apple">Apple</Link>
           <Link href="/#stream-gear">Stream Gear</Link>
+          <Link href="/#media-equipment">Media Equipment</Link>
           <Link href="/#jewelry">Jewelry</Link>
           <Link href="/#teahouse-tea">Teahouse Tea</Link><Link href="/#louis-vuitton">Louis Vuitton</Link><Link href="/#mens-formal">Men’s Formal</Link><Link href="/#yachts">Yachts</Link><Link href="/#wish-gallery">Wish Gallery</Link><Link href="/#urban-merch">Urban merch keepers</Link>
         </section>

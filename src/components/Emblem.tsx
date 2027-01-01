@@ -1,27 +1,30 @@
 export function Emblem({ size = 180 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 200 200" role="img" aria-label="Aero and Kova ring and gem emblem">
+    <svg width={size} height={size} viewBox="0 0 200 200" role="img" aria-label="KovΛ established emblem: champagne ring, diagonal orbit, square centre gem, two diamonds, two pearls" style={{ flex: "none", display: "block" }}>
       <defs>
-        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#f3d27a" />
-          <stop offset="55%" stopColor="#c9962e" />
-          <stop offset="100%" stopColor="#8a6414" />
+        <linearGradient id="kova-champagne" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#e8d5b5" />
+          <stop offset="55%" stopColor="#c9a87c" />
+          <stop offset="100%" stopColor="#a8845c" />
         </linearGradient>
-        <linearGradient id="gem" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#dff6ff" />
-          <stop offset="55%" stopColor="#7fd4f7" />
-          <stop offset="100%" stopColor="#2b7fb8" />
+        <linearGradient id="kova-gem" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#eef6fb" />
+          <stop offset="55%" stopColor="#c3d9e8" />
+          <stop offset="100%" stopColor="#9db9cf" />
         </linearGradient>
+        <radialGradient id="kova-pearl" cx=".35" cy=".3" r=".9">
+          <stop offset="0%" stopColor="#f7ead6" />
+          <stop offset="100%" stopColor="#c9a87c" />
+        </radialGradient>
       </defs>
-      <circle cx="100" cy="104" r="58" fill="none" stroke="url(#gold)" strokeWidth="10" />
-      <ellipse cx="100" cy="100" rx="88" ry="34" fill="none" stroke="url(#gold)" strokeWidth="2.5" transform="rotate(-18 100 100)" opacity="0.85" />
-      <polygon points="100,18 124,52 100,86 76,52" fill="url(#gem)" opacity="0.95" />
-      <polygon points="100,30 114,52 100,74 86,52" fill="#ffffff" opacity="0.35" />
-      <circle cx="100" cy="52" r="9" fill="#eaf9ff" opacity="0.9" />
-      <polygon points="176,72 186,86 176,100 166,86" fill="url(#gem)" />
-      <polygon points="28,126 36,137 28,148 20,137" fill="url(#gem)" opacity="0.9" />
-      <circle cx="158" cy="140" r="4" fill="url(#gold)" />
-      <circle cx="44" cy="58" r="4" fill="url(#gold)" />
+      <circle cx="100" cy="100" r="56" fill="none" stroke="url(#kova-champagne)" strokeWidth="9" />
+      <ellipse cx="100" cy="100" rx="86" ry="30" fill="none" stroke="url(#kova-champagne)" strokeWidth="2.4" transform="rotate(-24 100 100)" />
+      <rect x="84" y="84" width="32" height="32" fill="url(#kova-gem)" />
+      <circle cx="100" cy="100" r="10" fill="#f4fafd" opacity="0.85" />
+      <polygon points="52,30 62,42 52,54 42,42" fill="url(#kova-gem)" />
+      <polygon points="150,146 160,158 150,170 140,158" fill="url(#kova-gem)" />
+      <circle cx="156" cy="42" r="8" fill="url(#kova-pearl)" />
+      <circle cx="44" cy="158" r="8" fill="url(#kova-pearl)" />
     </svg>
   );
 }

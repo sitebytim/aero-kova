@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SiteChrome } from "@/components/SiteChrome";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
+import "./polish.css";
 
 const title = "Aero & Kova — Gallery Index, Aero travel and KovΛ members' club";
 const description = "Browse the Aero & Kova catalogue in Kova baubles, preview Aero Japan travel, and discover the KovΛ members' club and Service Vitrine.";
