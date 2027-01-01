@@ -54,7 +54,30 @@ const EVENTS: PEvent[] = [
 const BOOK_CATS = ["All", "Field Guides & Lore", "Decks & Divination", "Consciousness & Skepticism", "Back Issues / Zines"];
 const EP_TAGS = ["All", "Remote Viewing", "Alien Cults", "Biology & Psi", "Zine Companion"];
 const EVENT_STATUSES = ["All", "Upcoming", "Open Booths", "Room-Share", "Online Salon", "Archived"];
-type Tab = "all" | "bookshop" | "podcast" | "readings" | "events";
+type Tab = "all" | "bookshop" | "podcast" | "readings" | "events" | "institutes";
+type Institute = { name: string; kind: string; accent: string; blurb: string; links: { label: string; url: string }[] };
+
+/* Institutes directory (Allen, 2027-01-01 additional links). Note kept
+   verbatim in spirit: traditional government/academic accreditors do not
+   accredit psychic-ability schools — these are established training
+   colleges and research-backed centers, linked to their official sites. */
+const INSTITUTES: Institute[] = [
+  { name: "Arthur Findlay College (UK)", kind: "TRAINING", accent: "cyan",
+    blurb: "Over 100 years of spiritual training in mediumship, psychic development, healing, trance, and spirit art, with online and residential courses.",
+    links: [{ label: "Home ↗", url: "https://www.arthurfindlaycollege.org/" },
+            { label: "Online & Residential Courses ↗", url: "https://www.arthurfindlaycollege.org/courses/" }] },
+  { name: "Berkeley Psychic Institute (USA)", kind: "TRAINING", accent: "magenta",
+    blurb: "Offering psychic training since 1973, with online meditation, spiritual healing, and clairvoyant training programs.",
+    links: [{ label: "Classes & Locations ↗", url: "https://www.berkeleypsychic.com/classes" },
+            { label: "Berkeley BPI ↗", url: "https://www.berkeleybpi.com/" }] },
+  { name: "Rhine Education Center / Rhine Research Center (USA)", kind: "RESEARCH", accent: "lime",
+    blurb: "Structured online courses and certificates of completion in scientific parapsychology, remote viewing, ethics, and consciousness studies.",
+    links: [{ label: "Current Courses ↗", url: "https://www.rhineedu.org/index.php/current-courses-at-the-rhine-education-center" },
+            { label: "Course Portal ↗", url: "https://moodle.rhine.org/course/index.php" }] },
+  { name: "Society for Psychical Research (UK)", kind: "ARCHIVE", accent: "gold",
+    blurb: "Research body and online library/archive of psychical research publications, investigations, and recordings.",
+    links: [{ label: "Official Site ↗", url: "https://www.spr.ac.uk/" }] },
+];
 
 const fmt = (sec: number) => `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
 
@@ -129,11 +152,11 @@ export default function PsychicFriends() {
           <h1 className="pf-title">PSYCHIC FRIENDS <span>DISPATCH</span></h1>
           <p className="pf-sub">&gt;&gt; Bookshop • Podcast Hub • Readings Desk • Convention &amp; Event Boards &lt;&lt;</p>
           <p className="pf-counts">SECTOR-09 RABBIT HOLE · KOVA MEMBERS · SUBSCRIBERS: 00 · BOOKS: {BOOKS.length} ·
-            EPISODES: {EPISODES.length} · READERS: {READERS.length} · EVENTS: {EVENTS.length}</p>
+            EPISODES: {EPISODES.length} · READERS: {READERS.length} · EVENTS: {EVENTS.length} · INSTITUTES: {INSTITUTES.length}</p>
         </header>
 
         <nav className="pf-tabs" aria-label="Dispatch modules">
-          {([["all", "★ OVERVIEW / ALL"], ["bookshop", "📚 BOOKSHOP"], ["podcast", "🎙️ PODCAST HUB"], ["readings", "🔮 READINGS DESK"], ["events", "🎪 EVENT BOARDS"]] as [Tab, string][]).map(([t, label]) => (
+          {([["all", "★ OVERVIEW / ALL"], ["bookshop", "📚 BOOKSHOP"], ["podcast", "🎙️ PODCAST HUB"], ["readings", "🔮 READINGS DESK"], ["events", "🎪 EVENT BOARDS"], ["institutes", "🏛️ INSTITUTES"]] as [Tab, string][]).map(([t, label]) => (
             <button key={t} type="button" aria-pressed={tab === t}
               className={`pf-btn pf-tab ${tab === t ? "pf-tab-active" : ""}`} onClick={() => setTab(t)}>{label}</button>
           ))}
@@ -343,6 +366,32 @@ export default function PsychicFriends() {
                 ))}
               </div>
             )}
+          </section>
+        )}
+
+        {show("institutes") && (
+          <section className="pf-module pf-bevel" aria-label="Training and research institutes directory">
+            <div className="pf-module-head pf-head-violet">
+              <div><h2 className="pf-h2 pf-glow-violet">🏛️ TRAINING &amp; RESEARCH INSTITUTES</h2>
+                <p>Note: Traditional government and academic accreditors do not accredit psychic-ability schools.
+                  These are established training colleges and research-backed centers.</p></div>
+              <span className="pf-badge pf-badge-cyan">DIRECTORY</span>
+            </div>
+            <div className="pf-grid pf-grid-2">
+              {INSTITUTES.map((inst) => (
+                <article key={inst.name} className={`pf-card pf-inset pf-institute pf-inst-${inst.accent}`}>
+                  <div className="pf-card-row"><h3>{inst.name}</h3>
+                    <span className={`pf-chip pf-chip-${inst.accent}`}>{inst.kind}</span></div>
+                  <p>{inst.blurb}</p>
+                  <div className="pf-inst-links">
+                    {inst.links.map((l, i) => (
+                      <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer"
+                        className={`pf-btn ${i === 0 ? `pf-btn-${inst.accent}` : `pf-btn-ghost-${inst.accent}`}`}>{l.label}</a>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
           </section>
         )}
 

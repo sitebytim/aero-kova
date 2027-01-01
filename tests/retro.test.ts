@@ -94,7 +94,10 @@ test("psychic friends dispatch rabbit hole inside sector-09", () => {
   assert.match(buildStatic, /"\/retro\/sector-09\/psychic-friends\/"/); // static route registered
   assert.match(page, /index: false/); // noindex rabbit hole
   for (const s of ["PSYCHIC FRIENDS", "BOOKSHOP", "PODCAST HUB", "READINGS DESK", "EVENT BOARDS",
-    "Kozyrev", "Giggle Factor", "Jaytee", "Sheep-Goat", "PENDING APPROVAL QUEUE"]) assert.ok(comp.includes(s), s);
+    "Kozyrev", "Giggle Factor", "Jaytee", "Sheep-Goat", "PENDING APPROVAL QUEUE",
+    "TRAINING &amp; RESEARCH INSTITUTES", "Arthur Findlay College", "Berkeley Psychic Institute",
+    "Rhine Education Center", "Society for Psychical Research", "do not accredit psychic-ability schools",
+    "arthurfindlaycollege.org/courses", "berkeleypsychic.com/classes", "rhineedu.org", "spr.ac.uk"]) assert.ok(comp.includes(s), s);
   assert.match(comp, /SUBSCRIBERS: 00/); // honest counts, no invented hit counter
   assert.ok(!comp.includes("001994") && !comp.includes("tailwind"), "no fake counter / CDN");
   assert.match(comp, /entertainment and reflection only/); // readings boundary
