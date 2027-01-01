@@ -25,6 +25,9 @@ test("bottom bar keeps Gallery Index, Wishlist, Comments, Profile, Menu", () => 
 
 test("navigation aesthetics: sticky glass, honey focus, reduced motion", () => {
   assert.match(css, /\.switcher-wrap\{position:sticky/);
+  assert.match(css, /@media\(max-width:640px\)\{[\s\S]*\.switcher-wrap\{position:relative/);
+  assert.match(css, /\.dialog-backdrop \{[^}]*z-index: 90/);
+  assert.match(css, /scroll-margin-top:5\.25rem/);
   assert.match(css, /focus-visible\{outline:2px solid var\(--gold\)/);
   assert.match(css, /prefers-reduced-motion/);
   assert.match(css, /\.menu-drawer\{/);

@@ -275,7 +275,7 @@ main { width: min(1240px, 100%); margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3re
 .card-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .card-name { font-family: Comfortaa, "Noto Sans TC", sans-serif; font-weight: 700; padding-inline: .35rem; }
 .card-baubles { color: var(--gold); font-weight: 700; padding-inline: .35rem; }
-.dialog-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.8); backdrop-filter: blur(8px); display: grid; place-items: center; padding: 1rem; z-index: 60; }
+.dialog-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.8); backdrop-filter: blur(8px); display: grid; place-items: center; padding: 1rem; z-index: 90; }
 .dialog { position: relative; width: min(720px, 100%); max-height: min(92vh, 980px); overflow: auto; background: var(--surface-2); border: 1px solid var(--gold-soft); border-radius: 28px; padding: 2rem; }
 .dialog-art { overflow: hidden; border-radius: var(--radius); background: #05070a; display: grid; place-items: center; }
 .dialog-art img { width: 100%; max-height: 52vh; object-fit: contain; display: block; }
@@ -646,7 +646,7 @@ body{padding-bottom:5.2rem}
 .catalogue-section .card:hover{border-color:var(--branch);box-shadow:0 18px 55px rgba(0,0,0,.45),0 0 0 1px color-mix(in srgb,var(--branch) 45%,transparent)}
 .catalogue-section .card-baubles{color:var(--branch)}
 .comments-block{margin-top:3rem;scroll-margin-top:7rem}
-.bottom-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:.8rem;z-index:50;display:grid;grid-template-columns:repeat(5,1fr);gap:.25rem;width:min(760px,calc(100vw - 1.2rem));padding:.45rem;border:1px solid rgba(233,196,106,.32);border-radius:999px;background:rgba(7,9,13,.9);backdrop-filter:blur(18px);box-shadow:0 22px 65px rgba(0,0,0,.55)}
+.bottom-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:.8rem;z-index:40;display:grid;grid-template-columns:repeat(5,1fr);gap:.25rem;width:min(760px,calc(100vw - 1.2rem));padding:.45rem;border:1px solid rgba(233,196,106,.32);border-radius:999px;background:rgba(7,9,13,.9);backdrop-filter:blur(18px);box-shadow:0 22px 65px rgba(0,0,0,.55)}
 .bottom-bar a{display:grid;place-items:center;gap:.05rem;min-height:3.2rem;padding:.35rem .25rem;border-radius:999px;color:var(--dim);text-decoration:none;font-size:.78rem;font-weight:700;text-align:center}
 .bottom-bar a span{font-size:1.05rem;color:var(--gold)}
 .bottom-bar a:hover,.bottom-bar a.active{background:rgba(233,196,106,.14);color:var(--text)}
@@ -717,4 +717,17 @@ body{padding-bottom:5.2rem}
   .menu-backdrop,.menu-drawer{animation:none}
   .segment,.top-links a,.menu-button,.menu-shelves a,.shelf-index a{transition:none}
   html{scroll-behavior:auto}
+}
+
+/* Mobile menu/card fix 2027-01-01: only slim top bar sticks; segment switcher
+   scrolls away so it never covers item cards; dialog above all chrome. */
+@media(max-width:640px){
+  .switcher-wrap{position:relative;top:auto;z-index:60}
+  .top-nav{position:sticky;top:.45rem;z-index:60}
+  .segment-switcher{position:relative;z-index:1}
+  .catalogue-section,.card{scroll-margin-top:5.25rem}
+  .dialog-backdrop{padding:.6rem .6rem calc(.6rem + env(safe-area-inset-bottom));align-items:start;overflow-y:auto}
+  .dialog{max-height:calc(100dvh - 1.2rem - env(safe-area-inset-bottom));margin-top:.2rem}
+  .bottom-bar{bottom:calc(.55rem + env(safe-area-inset-bottom))}
+  main{padding-bottom:5.5rem}
 }
