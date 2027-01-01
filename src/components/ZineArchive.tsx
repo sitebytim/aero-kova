@@ -29,7 +29,36 @@ const RECIPES = [
     blurb: "Crisp botanical tonic layered under a dark Neapolitan espresso shot and expressed Amalfi lemon oils.",
     ingredients: ["1 double shot dark espresso","150ml chilled dry tonic water","Large clear ice cubes","Wide strip Amalfi lemon peel","Optional: 5ml rosemary syrup"],
     steps: ["Pack a tall glass with ice and pour in chilled tonic water.","Slowly float cooled espresso over the back of a spoon.","Express Amalfi lemon peel over the surface and tuck inside."] },
+  { id: "recipe-4", tag: "INDONESIAN // VEGAN", serves: "SERVES 02", tone: "s", name: "Midnight Nasi Goreng, Editing-Bay Cut",
+    blurb: "Pop-culture lane: the late-night plate behind every montage. Smoky kecap manis rice, tempeh crumble, cucumber crunch — our original weeknight version.",
+    ingredients: ["2 cups day-old jasmine rice","150g tempeh, crumbled","2 tbsp kecap manis, 1 tbsp sambal","Shallot, garlic, spring onion","Cucumber, tomato, lime, fried shallots"],
+    steps: ["Crisp tempeh crumble in oil; set aside.","Fry shallot, garlic and sambal until fragrant; add rice, break every clump.","Glaze with kecap manis, toss tempeh back, finish lime, cucumber and fried shallots."] },
+  { id: "recipe-5", tag: "CAMBODIAN // VEGAN", serves: "SERVES 02", tone: "a", name: "Kroeung Mushroom Amok, Banana-Leaf Premiere",
+    blurb: "Pop-culture lane: steamed, silky, festival-night food. Lemongrass kroeung paste folded through coconut and mushrooms, our original home version.",
+    ingredients: ["300g mixed mushrooms","3 tbsp yellow kroeung paste","200ml coconut milk","1 tbsp palm sugar, lime leaves","Banana leaf or ramekins, rice to serve"],
+    steps: ["Whisk kroeung, coconut milk and palm sugar; fold in mushrooms and lime leaf.","Steam in banana-leaf cups or ramekins 18 minutes until just set.","Rest 5 minutes; serve over jasmine rice with herbs."] },
+  { id: "recipe-6", tag: "SEITAN // VEGAN", serves: "MAKES 08", tone: "t", name: "Seitan Satay Skewers, Arcade Credits",
+    blurb: "Pop-culture lane: street-stall energy, plant-based chew. Steamed seitan, charred edges, peanut sauce built for dipping between rounds.",
+    ingredients: ["250g seitan, cubed","2 tbsp soy sauce, 1 tbsp maple syrup","Turmeric, coriander, garlic","Peanut butter, coconut milk, lime, chilli","Cucumber and red onion to serve"],
+    steps: ["Marinate seitan 20 minutes in soy, maple and spices.","Skewer and grill until edges char.","Simmer peanut, coconut, lime and chilli into a sauce; dip generously."] },
+  { id: "recipe-7", tag: "PESCATARIAN // 20 MIN", serves: "SERVES 02", tone: "a", name: "Citrus Mackerel, Seaside Episode",
+    blurb: "Pop-culture lane: the coastal episode plate. Oily fish, bright citrus, herbs — pescatarian cooking with a soundtrack.",
+    ingredients: ["2 mackerel fillets","Orange and lemon zest + juice","Garlic, chilli, parsley","Olive oil, sea salt","Warm potatoes or crusty bread"],
+    steps: ["Salt mackerel 10 minutes; pat dry.","Sear skin-side down until crisp; flip for 30 seconds.","Spoon over citrus, garlic, chilli and parsley; serve at once."] },
 ];
+
+const COOKBOOKS = [
+  { lane: "Indonesian", title: "The Indonesian Vegetarian Table", note: "80 plant-based regional dishes; jackfruit rendang, gado-gado." },
+  { lane: "Indonesian", title: "The Classic Indonesian Kitchen Cookbook", note: "150 homestyle staples; swap freely with tempeh or tofu." },
+  { lane: "Cambodian", title: "The Food & Cooking of Cambodia", note: "60+ Khmer recipes, 250+ step-by-step colour photographs." },
+  { lane: "Cambodian", title: "My Cambodia", note: "100+ Khmer and Cambodian-American recipes, ebook." },
+  { lane: "Seitan", title: "Bringing Home the Seitan", note: "100 high-protein wheat-meat recipes and texture technique." },
+  { lane: "Seitan", title: "プロのベジミートレシピ", note: "Japanese digital guide, 88 soy-meat, tofu, yuba and fu recipes." },
+  { lane: "Pescatarian", title: "The Ultimate International Fish Cookbook", note: "100+ global seafood dishes with technique guides." },
+  { lane: "Pescatarian", title: "Fish-tastic!", note: "100 adaptable fish recipes, photographed step by step." },
+  { lane: "Pescatarian", title: "Pescatarian Cookbook", note: "Easy fish, seafood and vegetarian meals in one volume." },
+];
+const FREE_HUBS = "Free photo-backed hubs to browse alongside: Vegan Punks and PisangSusu.com (Indonesian), Messy Vegan Cook and Vegan Food Quest (Khmer), Yup, It\u2019s Vegan and Elephantastic Vegan (seitan).";
 
 const KIT = [
   { code: "ED-01 // PDF GUIDE", tone: "a", name: "Napoli 72H E-Ink Itinerary PDF",
@@ -340,7 +369,18 @@ export default function ZineArchive() {
         )}
 
         {tab === "recipes" && (
-          <div role="tabpanel" id="zine-panel-recipes" aria-labelledby="zine-tab-recipes" className="z-grid">
+          <div role="tabpanel" id="zine-panel-recipes" aria-labelledby="zine-tab-recipes">
+          <article className="z-card" style={{ marginBottom: "1rem" }}>
+            <div className="z-meta"><span className="z-tag z-tag-s">RECIPE POLICY</span><span>POP-CULTURE LANES</span></div>
+            <h2>Pescatarian, vegan, vegetarian — that is the house table</h2>
+            <p>Zine recipe articles run pop-culture lanes — Indonesian, Cambodian, seitan and
+              pescatarian — written as originals in our own words. If a classic Italian dish
+              truly depends on red meat, halal ingredients are the standard; common ragù and
+              sauce recipes are easy to find everywhere, so we skip them here. Cultural staples
+              like chicken or duck are likewise easy to find, with an occasional exception for
+              a hard-to-find recipe — the best chicken dish ever earns its page.</p>
+          </article>
+          <div className="z-grid">
             {RECIPES.map((r) => (
               <article key={r.id} className={`z-card z-card-${r.tone}`}>
                 <div>
@@ -359,6 +399,18 @@ export default function ZineArchive() {
                 </button>
               </article>
             ))}
+          </div>
+          <article className="z-card" style={{ marginTop: "1rem" }}>
+            <div className="z-meta"><span className="z-tag z-tag-a">LIBRARY / TUTORIALS SHELF</span><span>LISTED, NOT COPIED</span></div>
+            <h2>Cookbooks we are cooking from</h2>
+            <p>Borrow from the library or buy secondhand first. Titles are listed for study;
+              no book text or recipes are copied here — Zine recipes are our originals.</p>
+            <div className="z-screen"><ul>
+              {COOKBOOKS.map((b) => <li key={b.title}><strong>{b.lane}:</strong> {b.title} — {b.note}</li>)}
+            </ul></div>
+            <p>{FREE_HUBS}</p>
+            <p><Link href="/library">Open the Library shelf →</Link></p>
+          </article>
           </div>
         )}
 

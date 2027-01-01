@@ -34,3 +34,15 @@ test("recipes copy cleanly and signals panel is well-formed", () => {
   assert.match(comp, /zine-panel-signals/);
   assert.match(comp, /aria-labelledby="zine-tab-signals"/);
 });
+
+test("cookbook lanes, policy and library shelf", () => {
+  for (const x of ["Midnight Nasi Goreng","Kroeung Mushroom Amok","Seitan Satay","Citrus Mackerel",
+    "The Indonesian Vegetarian Table","The Food & Cooking of Cambodia","Bringing Home the Seitan",
+    "Fish-tastic!","LISTED, NOT COPIED","halal ingredients","best chicken dish ever"])
+    assert.ok(comp.includes(x), x);
+  assert.ok(!/pork/i.test(comp), "house rule");
+  const lib = readFileSync("src/app/library/page.tsx", "utf8");
+  assert.match(lib, /Cookbook Shelf/);
+  assert.match(lib, /Borrow \/ secondhand/);
+  assert.ok(!/pork/i.test(lib), "house rule");
+});
