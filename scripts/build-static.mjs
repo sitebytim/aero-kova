@@ -12,7 +12,7 @@ const normalizeBase = (value) => {
 };
 const basePath = normalizeBase(process.env.STATIC_BASE_PATH);
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || (basePath ? `https://sitebytim.github.io${basePath}` : "https://sitebytim.github.io/aero-kova")).replace(/\/+$/, "");
-const routes = ["/", "/aero/", "/kova/", "/vitrine/", "/login/", "/register/", "/join/", "/blog/", "/zine/", "/retro/", "/retro/hot-links/", "/retro/weird-world/", "/retro/sector-09/", "/aero/touring/", "/library/", "/tea/", "/support/"];
+const routes = ["/", "/aero/", "/kova/", "/vitrine/", "/login/", "/register/", "/join/", "/blog/", "/zine/", "/retro/", "/retro/hot-links/", "/retro/weird-world/", "/retro/sector-09/", "/retro/sector-09/psychic-friends/", "/aero/touring/", "/library/", "/tea/", "/support/"];
 const env = { ...process.env, STATIC_BASE_PATH: basePath, NEXT_PUBLIC_STATIC_BASE_PATH: basePath, NEXT_PUBLIC_SITE_URL: siteUrl };
 const nextBin = path.join(root, "node_modules", "next", "dist", "bin", "next");
 

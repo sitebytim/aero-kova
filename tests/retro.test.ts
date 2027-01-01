@@ -84,3 +84,25 @@ test("weird facts database searchable, flagged, digital fonts", () => {
   for (const s of ["Baader-Meinhof","Mandela Effect","Giggle Factor","Aetherius","MUFON","Torsion Field","Kozyrev","Emoto","PSEUDOSCIENCE","Reducing Valve","Sheep-Goat","Backster","Jaytee","Animal Telepathy Claims"]) assert.ok(facts.includes(s), s);
   assert.ok(!/cursive|Chalkboard|Comic Neue/.test(wwcss));
 });
+
+test("psychic friends dispatch rabbit hole inside sector-09", () => {
+  const sector = readFileSync("src/app/retro/sector-09/page.tsx", "utf8");
+  const page = readFileSync("src/app/retro/sector-09/psychic-friends/page.tsx", "utf8");
+  const comp = readFileSync("src/components/PsychicFriends.tsx", "utf8");
+  const css = readFileSync("src/app/retro/sector-09/psychic-friends/psychic-friends.css", "utf8");
+  assert.match(sector, /\/retro\/sector-09\/psychic-friends/); // linked from Sector-09 only
+  assert.match(buildStatic, /"\/retro\/sector-09\/psychic-friends\/"/); // static route registered
+  assert.match(page, /index: false/); // noindex rabbit hole
+  for (const s of ["PSYCHIC FRIENDS", "BOOKSHOP", "PODCAST HUB", "READINGS DESK", "EVENT BOARDS",
+    "Kozyrev", "Giggle Factor", "Jaytee", "Sheep-Goat", "PENDING APPROVAL QUEUE"]) assert.ok(comp.includes(s), s);
+  assert.match(comp, /SUBSCRIBERS: 00/); // honest counts, no invented hit counter
+  assert.ok(!comp.includes("001994") && !comp.includes("tailwind"), "no fake counter / CDN");
+  assert.match(comp, /entertainment and reflection only/); // readings boundary
+  assert.match(comp, /not medical, legal, or financial advice/);
+  assert.match(comp, /this browser/); // bag/RSVP/booking preview honesty
+  assert.ok(!/\$\d/.test(comp), "provisional lux, no dollar prices");
+  assert.match(css, /Press Start 2P/); assert.match(css, /VT323/); assert.match(css, /Courier New/);
+  assert.ok(!/Tahoma|Times New Roman|Quicksand|Comfortaa|Chalkboard|Comic Neue|Arial Black|Space Mono|cursive/i.test(css),
+    "digital fonts only, no script");
+  assert.match(css, /prefers-reduced-motion/);
+});

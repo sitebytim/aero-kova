@@ -118,6 +118,16 @@ export default function Sector09Page() {
             decoration. Everything real on this page is sourced and public.</p>
         </div>
 
+        <h2 className="s9-h2">🔮 06. PSYCHIC FRIENDS DISPATCH — DEEPER STILL</h2>
+        <div className="s9-dossier">
+          <p><Link href="/retro/sector-09/psychic-friends">★ PSYCHIC FRIENDS DISPATCH ★</Link> — the 1990s
+            telepathy-edition hub filed inside Sector-09: psychic bookshop cross-linked to podcast
+            dispatches (Kozyrev&rsquo;s mirrors, the Giggle Factor, polygraphed plants), a readings desk
+            with clear boundaries, and convention / room-share boards. Neon bevels, pixel type, equalizer bars.</p>
+          <p>Readings are for entertainment and reflection only — never medical, legal or financial advice.
+            Preview hub: bag, RSVPs and slot requests stay in your browser until the desk opens them.</p>
+        </div>
+
         <p className="s9-note"><Link href="/retro">← Back to Cyberzone &rsquo;99</Link> ·{" "}
           <Link href="/retro/weird-world">🌀 Weird World science</Link> ·{" "}
           <Link href="/retro/hot-links">🔥 Hot Links</Link></p>
