@@ -8,7 +8,7 @@ import "./touring.css";
 export const metadata: Metadata = {
   title: "Aero touring — Peach routes from Tokyo",
   description: "Peach flights from Tokyo toward Korea, Taiwan, Thailand, Hong Kong and the Cambodia, Malaysia, Java, Mongolia and Bhutan watchlist, cheapest first, with a 3D route globe and live RSS updates. Preview only; no paid Aero bookings yet.",
-  alternates: { canonical: "/aero/touring/", types: { "application/rss+xml": "/peach-feed.xml" } },
+  alternates: { canonical: "/aero/touring/" },
 };
 
 const STATUS_LABEL = {
