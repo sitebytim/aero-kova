@@ -17,7 +17,7 @@ export default function HotLinksCatalog() {
       <div className="hl-shell">
         <p className="hl-eyebrow">CYBERZONE &rsquo;99 · HOT LINKS · KOVA MEMBERS ONLY · 20+</p>
         <h1 className="hl-title">🔥 Hot Links</h1>
-        <p className="hl-sub">The ladies' special catalogue — lingerie, perfumes, stockings, romance novels, tarot, candles and love-making accessories down the Retro rabbit hole.
+        <p className="hl-sub">The ladies&rsquo; special catalogue — lingerie, perfumes, stockings, romance novels, tarot, candles and love-making accessories down the Retro rabbit hole.
           Baubles-only, desk confirms every piece before exchange.</p>
         {!entered ? (
           <div className="hl-gate" role="dialog" aria-labelledby="hl-gate-title">
