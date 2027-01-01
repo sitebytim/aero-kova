@@ -28,8 +28,8 @@ export default function WeirdWorldPage() {
           the flashier, more retro and more psychedelic the links get. Articles are stubs —
           full dispatches arrive with the March live stack.</p>
         <p className="ww-gifs" aria-hidden="true">
-          <img src="../../catalogue/gif-ufo.gif" alt="" /><img src="../../catalogue/gif-alien.gif" alt="" />
-          <img src="../../catalogue/gif-globe.gif" alt="" /><img src="../../catalogue/gif-starfield.gif" alt="" />
+          <img src="../../catalogue/gif-ufo.gif" alt="" />
+          <img src="../../catalogue/gif-globe.gif" alt="" />
           <img src="../../catalogue/gif-cd.gif" alt="" />
         </p>
         <div className="ww-grid">
