@@ -1,12 +1,37 @@
 /* CYBERZONE '99 — Win95 rabbit hole. Chill is the default state:
-   no strobe, no scanline flicker, no sparkle trail. MAX 90s is opt-in
-   via the toggle, and prefers-reduced-motion always wins. */
-.retro99{background:#000018;color:#e8ffff;font-family:"Comic Sans MS","Times New Roman",Arial,sans-serif;
+   gentle GIF-style star twinkle only, no strobe or scanline flicker.
+   MAX 90s is opt-in via the toggle, and prefers-reduced-motion
+   always wins. Star bits twinkle the old 90s way (Allen,
+   2027-01-01): tiled starfield backgrounds blinked in hard steps()
+   frames like an animated GIF, plus ✦/✧ sparkle-cross text layers
+   swapping opacity/colour frame by frame — no smooth fades. */
+.retro99{position:relative;isolation:isolate;overflow:hidden;
+  background:#000018;color:#e8ffff;font-family:"Comic Sans MS","Times New Roman",Arial,sans-serif;
   background-image:radial-gradient(2px 2px at 15px 25px,#fff,transparent),radial-gradient(2px 2px at 55px 75px,#0ff,transparent),
   radial-gradient(1.5px 1.5px at 95px 35px,#f0f,transparent),radial-gradient(2px 2px at 140px 90px,#ff0,transparent),
+  radial-gradient(1.5px 1.5px at 175px 130px,#39ff14,transparent),radial-gradient(1px 1px at 85px 160px,#fff,transparent),
   linear-gradient(rgba(0,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,0,255,.08) 1px,transparent 1px);
-  background-size:200px 200px,200px 200px,200px 200px,200px 200px,32px 32px,32px 32px;
+  background-size:200px 200px,200px 200px,200px 200px,200px 200px,200px 200px,200px 200px,32px 32px,32px 32px;
   margin:0 calc(50% - 50vw);padding:0 0 10rem}
+/* Twinkle layer A: cyan/white sparkle crosses, GIF-frame blink */
+.retro99::before{content:"✦ · ✧ ★ · ✦ · ✧ · ★ ✦ · ✧ ★ · ✦\A · ★ ✦ · ✧ · ★ · ✦ ✧ · ★ ✦ · ✧\A ✧ · ★ · ✦ ✧ · ★ ✦ · ✧ · ★ · ✦ ★\A · ✦ ★ · ✧ ✦ · ★ · ✧ ★ · ✦ · ✧ ·\A ★ · ✧ ✦ · ★ ✧ · ✦ · ★ ✦ · ✧ ★ ·\A · ✧ · ★ ✦ · ✧ ★ · ✦ · ★ ✧ · ✦ ★\A ✦ ★ · ✧ · ✦ ★ ✧ · ★ · ✦ ★ · ✧ ✦\A · ✧ ✦ ★ · ✧ · ★ ✦ ★ · ✧ · ✦ · ★\A ✧ · ✦ · ★ ✧ ★ · ✦ · ✧ ✦ ★ · ✧ ·\A · ★ ✧ ✦ · ★ · ✧ ✦ · ★ · ✧ ★ ✦ ·\A ✦ · ★ ✧ · ✦ ★ · ✧ · ★ ✦ · ✧ · ★\A · ✧ ★ · ✦ ✧ · ★ ✦ · ✧ ★ · ✦ ★ ·\A ★ ✦ · ✧ · ★ ✦ ✧ · ★ · ✦ ✧ ★ · ✦\A · ✧ · ★ ✦ · ✧ ★ ✦ · ★ · ✧ · ✦ ★\A ✧ ★ ✦ · ✧ · ★ · ✦ ★ ✧ · ✦ · ★ ✧\A · ✦ · ✧ ★ ✦ · ★ ✧ · ✦ ★ · ✧ ✦ ·\A ✦ · ★ · ✧ ✦ ★ · ✧ · ★ ✦ ✧ · ★ ·\A · ★ ✧ · ✦ · ★ ✧ ✦ · ✧ ★ · ✦ · ✧\A ✧ ✦ ★ · ✧ ★ · ✦ · ✧ · ★ ✦ ★ · ✧\A · ✧ · ✦ ★ · ✧ ✦ ★ · ✧ · ★ ✦ · ★";
+  position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  white-space:pre;font-size:.95rem;line-height:2.7;letter-spacing:1.7rem;
+  color:#0ff;text-shadow:2px 2px 0 #f0f,-1px -1px 0 #fff;
+  animation:r-twinkle-a 2.8s steps(2,end) infinite}
+/* Twinkle layer B: magenta/yellow crosses offset half a frame later */
+.retro99::after{content:"✧ ★ · ✦ · ✧ ★ ✦ · ✧ · ★ ✦ · ✧ ★\A ✦ · ✧ · ★ ✦ ✧ ★ · ✦ · ✧ ★ · ✦ ·\A · ✦ ★ ✧ · ★ · ✦ ✧ · ★ ✦ ✧ · ★ ✦\A ★ · ✧ ✦ ★ · ✧ · ✦ ★ · ✧ ✦ · ★ ·\A · ✧ · ★ · ✦ ★ ✧ ✦ · ★ · ✧ ✦ ★ ·\A ✦ ★ ✧ · ✦ · ★ ✧ · ✦ ★ · ✧ · ★ ✦\A · ★ · ✦ ✧ ★ · ✧ ✦ ★ · ✧ · ✦ ★ ·\A ✧ · ★ ✦ · ✧ ★ · ✦ ✧ · ★ ✦ · ✧ ★\A · ✦ ✧ ★ · ✧ ✦ · ★ · ✧ ★ ✦ · ✧ ·\A ★ ✧ · ✦ ★ · ✧ ✦ · ★ ✧ · ✦ ★ ✧ ·\A · ✧ ✦ · ★ ✧ ★ ✦ · ✧ · ✦ · ★ ✦ ★\A ✦ · ★ ✧ ✦ · ✧ ★ · ✦ ✧ ★ · ✧ · ✦\A · ★ ✦ · ✧ ★ ✦ · ✧ · ★ ✦ ★ · ✧ ✦\A ✧ ✦ · ★ · ✧ ✦ ★ ✧ · ✦ · ★ ✧ · ★\A · ✦ ★ ✧ · ✦ ★ · ✧ ✦ ★ · ✧ · ✦ ·\A ★ · ✧ · ✦ ✧ · ★ ✦ ✧ ★ · ✦ ★ · ✧\A · ✧ ★ ✦ ✧ · ★ · ✦ · ✧ ✦ ★ · ✧ ·\A ✦ ✧ · ★ ✦ · ✧ ★ ✦ · ✧ · ★ · ✦ ★\A · ★ · ✧ ✦ ★ ✧ · ✦ ★ · ✧ ✦ · ★ ✧\A ✧ · ✦ ★ · ✧ · ★ ✦ · ✧ ★ ✦ ✧ · ✦";
+  position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  white-space:pre;font-size:.8rem;line-height:3.1;letter-spacing:2.1rem;
+  color:#f0f;text-shadow:2px 2px 0 #ff0,-1px -1px 0 #39ff14;
+  transform:translate(1.4rem,1.1rem);
+  animation:r-twinkle-b 3.6s steps(2,end) infinite}
+@keyframes r-twinkle-a{0%{opacity:.95}50%{opacity:.25;color:#fff}}
+@keyframes r-twinkle-b{0%{opacity:.2}50%{opacity:.9;color:#ff0}}
+/* MAX 90s: same GIF frames, faster — still steps(), never a fade */
+.retro99.max90::before{animation-duration:.9s}
+.retro99.max90::after{animation-duration:1.15s}
+.r-marquee,.r-shell{position:relative;z-index:1}
 .retro99 a{color:#0ff}
 .r-marquee{background:#000;border-bottom:4px solid #d0f;overflow:hidden;padding:.35rem 0;font-weight:bold;color:#ff0}
 .r-marquee span{display:inline-block;white-space:nowrap}

@@ -26,6 +26,16 @@ test("chill by default, reduced motion wins, honest counts", () => {
   assert.match(comp, /this browser session only/); // guestbook honest
 });
 
+test("star bits twinkle GIF-style, chill gentle, reduced motion wins", () => {
+  assert.match(css, /\.retro99::before\{content:"✦/); // sparkle-cross layer A
+  assert.match(css, /\.retro99::after\{content:"✧/); // sparkle-cross layer B
+  assert.match(css, /@keyframes r-twinkle-a/);
+  assert.match(css, /@keyframes r-twinkle-b/);
+  assert.match(css, /steps\(2,end\)/); // hard GIF frames, no smooth fade
+  assert.match(css, /\.retro99\.max90::before\{animation-duration:\.9s\}/); // faster only opt-in
+  assert.match(css, /prefers-reduced-motion:reduce\)\{\s*\.retro99 \*/); // twinkle off too
+});
+
 test("every recipe has an appetizing photo bundle and source credit", () => {
   for (const slug of ["nerano", "sfogliatella", "espresso-tonic", "nasi-goreng", "amok", "seitan-satay", "mackerel"]) {
     assert.ok(existsSync(`assets/recipes/${slug}.webp.b64`), slug);
