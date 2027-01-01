@@ -41,3 +41,21 @@ test("support page is registered in the static snapshot routes", () => {
 test("no X mention in navigation chrome", () => {
   assert.equal(/twitter|x\.com/i.test(chrome), false);
 });
+
+test("bottom bar Space style: dark glass capsule, white inactive, branch active", () => {
+  assert.match(css, /Bottom menu Space parity/);
+  assert.match(css, /\.bottom-bar\{[^}]*max-width:448px[^}]*border:1px solid rgba\(255,255,255,\.15\)[^}]*background:rgba\(11,14,19,\.92\)/);
+  assert.match(css, /\.bottom-bar\{[^}]*z-index:40/);
+  assert.match(css, /bottom:calc\(12px \+ env\(safe-area-inset-bottom\)\)/);
+  assert.match(css, /@media\(min-width:1024px\)\{\.bottom-bar\{display:none\}/);
+  assert.match(css, /\.bottom-item\{[^}]*min-height:52px[^}]*color:#fff[^}]*font-size:12px[^}]*font-weight:700/);
+  assert.match(css, /\.bottom-icon\{font-size:19px/);
+  assert.match(css, /bottom-item--gallery\.active[^}]*background:#fff;color:#14100a/);
+  assert.match(css, /bottom-item--wishlist\.active\{background:#f9a8d4;color:#2a0e1c/);
+  assert.match(css, /linear-gradient\(135deg,#fbebbe,#f3d98b 30%,#e9c46a 55%,#d9a94a 80%,#f0d488\)/);
+  assert.match(css, /bottom-item--profile\.active\{color:#201005\}/);
+  for (const cls of ["bottom-item--gallery","bottom-item--wishlist","bottom-item--comments","bottom-item--profile","bottom-item--menu"]) {
+    assert.ok(chrome.includes(cls), cls);
+  }
+  assert.ok(chrome.includes("💬"));
+});

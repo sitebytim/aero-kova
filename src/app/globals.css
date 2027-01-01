@@ -731,3 +731,25 @@ body{padding-bottom:5.2rem}
   .bottom-bar{bottom:calc(.55rem + env(safe-area-inset-bottom))}
   main{padding-bottom:5.5rem}
 }
+
+/* Bottom menu Space parity 2027-01-01: floating dark-glass capsule, mobile/tablet
+   only (lg:hidden in Space), white inactive, branch-colour active fills.
+   Keeps mobile card fix: z-index 40 below header 60 / drawer 80 / dialog 90. */
+.bottom-bar{left:12px;right:12px;transform:none;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;gap:4px;width:auto;max-width:448px;margin-inline:auto;padding:6px;border:1px solid rgba(255,255,255,.15);border-radius:999px;background:rgba(11,14,19,.92);backdrop-filter:blur(8px);box-shadow:0 18px 50px rgba(0,0,0,.65)}
+.bottom-bar .bottom-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;padding:8px;border:0;border-radius:999px;background:transparent;color:#fff;text-decoration:none;font-family:Quicksand,"Noto Sans TC",sans-serif;font-size:12px;font-weight:700;line-height:1.08;text-align:center;cursor:pointer;transition:transform .18s ease,filter .18s ease,background .18s ease,color .18s ease}
+.bottom-bar .bottom-icon{font-size:19px;line-height:1;color:inherit}
+.bottom-bar .bottom-label{text-align:center}
+.bottom-bar .bottom-item:hover{background:transparent;color:#fff}
+.bottom-bar .bottom-item:active{transform:scale(.97)}
+.bottom-bar .bottom-item--gallery.active,.bottom-bar .bottom-item--menu.active{background:#fff;color:#14100a;box-shadow:none}
+.bottom-bar .bottom-item--wishlist.active{background:#f9a8d4;color:#2a0e1c;box-shadow:none}
+.bottom-bar .bottom-item--comments.active,.bottom-bar .bottom-item--profile.active{background-image:linear-gradient(135deg,#fbebbe,#f3d98b 30%,#e9c46a 55%,#d9a94a 80%,#f0d488);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(90,60,10,.35),0 6px 18px rgba(217,169,74,.16)}
+.bottom-bar .bottom-item--comments.active{color:#14100a}
+.bottom-bar .bottom-item--profile.active{color:#201005}
+.bottom-bar .bottom-item--comments.active:hover,.bottom-bar .bottom-item--profile.active:hover{filter:brightness(1.06)}
+.bottom-bar .bottom-item--comments.active:active,.bottom-bar .bottom-item--profile.active:active{filter:brightness(.97)}
+.bottom-bar .bottom-item:focus-visible{outline:2px solid #e9c46a;outline-offset:2px;box-shadow:0 0 0 4px rgba(233,196,106,.18)}
+@media(max-width:1023px){body{padding-bottom:9rem}}
+@media(min-width:1024px){.bottom-bar{display:none}body{padding-bottom:6rem}}
+@media(max-width:640px){.bottom-bar{bottom:calc(12px + env(safe-area-inset-bottom))}.bottom-bar .bottom-item{font-size:12px}main{padding-bottom:5.5rem}}
+@media(prefers-reduced-motion:reduce){.bottom-bar .bottom-item{transition:none}.bottom-bar .bottom-item:active{transform:none}}

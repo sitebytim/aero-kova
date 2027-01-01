@@ -48,6 +48,8 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
   const isKova = active === "kova";
   const [wishCount,setWishCount]=useState(0);
   const [menuOpen,setMenuOpen]=useState(false);
+  const [hash,setHash]=useState("");
+  useEffect(()=>{const read=()=>setHash(window.location.hash);read();window.addEventListener("hashchange",read);return()=>window.removeEventListener("hashchange",read)},[]);
   useEffect(()=>{const read=()=>{try{setWishCount(JSON.parse(localStorage.getItem("kova-wishlist")||"[]").length)}catch{}};read();window.addEventListener("kova-wishlist",read);return()=>window.removeEventListener("kova-wishlist",read)},[]);
   useEffect(()=>{setMenuOpen(false)},[pathname]);
   useEffect(()=>{
@@ -116,11 +118,11 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <main id="top">{children}</main>
       {isKova ? <KovaFooter /> : <ShopFooter />}
       <nav className="bottom-bar" aria-label="Gallery quick navigation">
-        <Link href="/" className={pathname==="/"?"active":""}><span>◆</span>Gallery Index</Link>
-        <Link href="/#wish-gallery"><span>♥</span>Wishlist{wishCount?` ${wishCount}`:""}</Link>
-        <Link href="/#comments"><span>◐</span>Comments</Link>
-        <Link href="/join" className={/^\/(join|login|register)$/.test(pathname)?"active":""}><span>✦</span>Profile</Link>
-        <button type="button" aria-expanded={menuOpen} aria-controls="site-menu" onClick={()=>setMenuOpen(true)}><span>☰</span>Menu</button>
+        <Link href="/" className={`bottom-item bottom-item--gallery${pathname==="/"&&hash!=="#wish-gallery"&&hash!=="#comments"?" active":""}`}><span className="bottom-icon" aria-hidden="true">◆</span><span className="bottom-label">Gallery Index</span></Link>
+        <Link href="/#wish-gallery" className={`bottom-item bottom-item--wishlist${hash==="#wish-gallery"?" active":""}`}><span className="bottom-icon" aria-hidden="true">♥</span><span className="bottom-label">Wishlist{wishCount?` ${wishCount}`:""}</span></Link>
+        <Link href="/#comments" className={`bottom-item bottom-item--comments${hash==="#comments"?" active":""}`}><span className="bottom-icon" aria-hidden="true">💬</span><span className="bottom-label">Comments</span></Link>
+        <Link href="/join" className={`bottom-item bottom-item--profile${/^\/(join|login|register)$/.test(pathname)?" active":""}`}><span className="bottom-icon" aria-hidden="true">✦</span><span className="bottom-label">Profile</span></Link>
+        <button type="button" className={`bottom-item bottom-item--menu${menuOpen?" active":""}`} aria-expanded={menuOpen} aria-controls="site-menu" onClick={()=>setMenuOpen(!menuOpen)}><span className="bottom-icon" aria-hidden="true">{menuOpen?"✕":"☰"}</span><span className="bottom-label">Menu</span></button>
       </nav>
     </>
   );
