@@ -57,7 +57,7 @@
 .r-hero{border:5px ridge #0d4ff0;background:#12002b;padding:1.4rem;text-align:center;margin-bottom:1rem}
 .retro99.max90 .r-hero{animation:r-border 2s linear infinite}
 @keyframes r-border{0%{border-color:#f0f}33%{border-color:#0ff}66%{border-color:#39ff14}100%{border-color:#f0f}}
-.r-badges span{display:inline-block;background:#ff0;color:#000;font-family:"Silkscreen","Silkscreen","DotGothic16","VT323";
+.r-badges span{display:inline-block;background:#ff0;color:#000;font-family:"Silkscreen","DotGothic16","VT323";
   font-size:.7rem;padding:.15rem .5rem;border:2px solid #000;margin:.15rem}
 .r-title{font-family:Impact,"Comic Sans MS";font-size:clamp(2.2rem,7vw,4rem);margin:.4rem 0;color:#0ff;
   transform:skewX(-6deg);text-shadow:3px 3px 0 #000080,5px 5px 0 #f0f}
@@ -105,4 +105,4 @@
 .retro99 h1,.retro99 h2,.retro99 h3{font-family:Impact,"Comic Sans MS"}
 .retro99 p,.retro99 li,.retro99 label,.retro99 button,.retro99 a{font-family:"Comic Sans MS","Courier New"}
 .retro99 .r-marquee,.retro99 .r-live{font-family:"VT323","Courier New";font-size:1.1rem;letter-spacing:.05em}
-.retro99 .r-badges-wall span{font-family:"Silkscreen","Silkscreen","DotGothic16","VT323"}
+.retro99 .r-badges-wall span{font-family:"Silkscreen","DotGothic16","VT323"}

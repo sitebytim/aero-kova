@@ -12,7 +12,7 @@
 .ww-card{background:#10102e;border:5px ridge #f0f;padding:1rem;box-shadow:6px 6px 0 #000}
 .ww-card:nth-child(2n){border-color:#0ff;transform:rotate(-.6deg)}
 .ww-card:nth-child(3n){border-color:#39ff14;transform:rotate(.6deg)}
-.ww-tag{font-family:"Silkscreen","Silkscreen","DotGothic16","VT323";color:#ff0;letter-spacing:.12em;font-size:.85rem}
+.ww-tag{font-family:"Silkscreen","DotGothic16","VT323";color:#ff0;letter-spacing:.12em;font-size:.85rem}
 .ww-card h2{font-family:Impact,"Comic Sans MS";letter-spacing:.03em;color:#0ff;font-size:1.3rem}
 .ww-card p{line-height:1.55;color:#e8ffff;font-size:.92rem}
 .weirdworld a{color:#39ff14}

@@ -31,7 +31,7 @@
 .s9-card p{color:#d9ffe6;line-height:1.55;font-size:.9rem}
 .sector09 a{color:#0ff;font-weight:bold}.sector09 a:visited{color:#ff66ff}
 .sector09 a:hover{background:#ff0;color:#000}
-.s9-tag{font-family:"Silkscreen","Silkscreen","DotGothic16","VT323";color:#39ff14;letter-spacing:.12em;font-size:.85rem}
+.s9-tag{font-family:"Silkscreen","DotGothic16","VT323";color:#39ff14;letter-spacing:.12em;font-size:.85rem}
 .s9-dossier{border:3px dashed #0ff;background:#050512;padding:1rem;font-family:"Courier New";color:#d9ffe6;line-height:1.65}
 .s9-dossier li{margin:.45rem 0}
 .s9-redact{background:#000;color:#000;border-bottom:1px dotted #f0f;padding:0 4px}
