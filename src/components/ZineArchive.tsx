@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { RECIPES } from "@/lib/recipes";
 
 /* LINE 04 // NAPOLI — Daily Luxury Letter signal archive.
    Kaleido Neapolitan palette, E-ink day / Matrix night, Soft-Club FM.
@@ -14,37 +15,6 @@ const PRESETS = [
     chords: [[196,261.63,293.66,392],[146.83,164.81,220,293.66],[164.81,220,246.94,329.63],[130.81,196,220,293.66]] },
   { id: "03: E-INK_DRIFT", status: "LOOP: A2 → E2 // LOW-PASS DRONE", cutoff: 640, intervalMs: 5600,
     chords: [[110,164.81,220,261.63],[110,146.83,196,246.94],[82.41,123.47,164.81,246.94],[98,146.83,196,246.94]] },
-];
-
-const RECIPES = [
-  { id: "recipe-1", tag: "PRIMI // 25 MIN", serves: "SERVES 02", tone: "s", name: "Spaghetti alla Nerano",
-    blurb: "Silky fried courgette coins emulsified with aged Provolone del Monaco, fresh basil, and starchy pasta water.",
-    ingredients: ["200g bronze-die spaghetti","3 medium courgettes, thin coins","90g Provolone del Monaco, grated","Fresh basil leaves & olive oil","Black pepper & sea salt"],
-    steps: ["Shallow-fry courgette coins in olive oil until golden; rest on paper.","Cook spaghetti al dente, reserving a mug of pasta water.","Toss pasta off-heat with courgettes, basil, cheese, and splashes of water until glossy."] },
-  { id: "recipe-2", tag: "DOLCE // 35 MIN", serves: "MAKES 06", tone: "t", name: "Sfogliatella-Style Ricotta Pastry",
-    blurb: "Crisp laminated shells filled with whipped sheep's ricotta, candied orange peel, cinnamon, and vanilla.",
-    ingredients: ["1 sheet puff pastry, thin-rolled","200g drained sheep's ricotta","40g sugar & 1 egg yolk","Zest of 1 orange + cinnamon pinch","2 tbsp semolina cooked in milk"],
-    steps: ["Fold ricotta with cooled semolina, sugar, yolk, zest, and cinnamon.","Roll pastry tightly into a log, slice rounds, and shape into cones.","Pipe in filling and bake at 195°C for 22 min until deeply amber."] },
-  { id: "recipe-3", tag: "BEVANDE // 05 MIN", serves: "SERVES 01", tone: "a", name: "Iced Espresso Tonic (Amalfi)",
-    blurb: "Crisp botanical tonic layered under a dark Neapolitan espresso shot and expressed Amalfi lemon oils.",
-    ingredients: ["1 double shot dark espresso","150ml chilled dry tonic water","Large clear ice cubes","Wide strip Amalfi lemon peel","Optional: 5ml rosemary syrup"],
-    steps: ["Pack a tall glass with ice and pour in chilled tonic water.","Slowly float cooled espresso over the back of a spoon.","Express Amalfi lemon peel over the surface and tuck inside."] },
-  { id: "recipe-4", tag: "INDONESIAN // VEGAN", serves: "SERVES 02", tone: "s", name: "Midnight Nasi Goreng, Editing-Bay Cut",
-    blurb: "Pop-culture lane: the late-night plate behind every montage. Smoky kecap manis rice, tempeh crumble, cucumber crunch — our original weeknight version.",
-    ingredients: ["2 cups day-old jasmine rice","150g tempeh, crumbled","2 tbsp kecap manis, 1 tbsp sambal","Shallot, garlic, spring onion","Cucumber, tomato, lime, fried shallots"],
-    steps: ["Crisp tempeh crumble in oil; set aside.","Fry shallot, garlic and sambal until fragrant; add rice, break every clump.","Glaze with kecap manis, toss tempeh back, finish lime, cucumber and fried shallots."] },
-  { id: "recipe-5", tag: "CAMBODIAN // VEGAN", serves: "SERVES 02", tone: "a", name: "Kroeung Mushroom Amok, Banana-Leaf Premiere",
-    blurb: "Pop-culture lane: steamed, silky, festival-night food. Lemongrass kroeung paste folded through coconut and mushrooms, our original home version.",
-    ingredients: ["300g mixed mushrooms","3 tbsp yellow kroeung paste","200ml coconut milk","1 tbsp palm sugar, lime leaves","Banana leaf or ramekins, rice to serve"],
-    steps: ["Whisk kroeung, coconut milk and palm sugar; fold in mushrooms and lime leaf.","Steam in banana-leaf cups or ramekins 18 minutes until just set.","Rest 5 minutes; serve over jasmine rice with herbs."] },
-  { id: "recipe-6", tag: "SEITAN // VEGAN", serves: "MAKES 08", tone: "t", name: "Seitan Satay Skewers, Arcade Credits",
-    blurb: "Pop-culture lane: street-stall energy, plant-based chew. Steamed seitan, charred edges, peanut sauce built for dipping between rounds.",
-    ingredients: ["250g seitan, cubed","2 tbsp soy sauce, 1 tbsp maple syrup","Turmeric, coriander, garlic","Peanut butter, coconut milk, lime, chilli","Cucumber and red onion to serve"],
-    steps: ["Marinate seitan 20 minutes in soy, maple and spices.","Skewer and grill until edges char.","Simmer peanut, coconut, lime and chilli into a sauce; dip generously."] },
-  { id: "recipe-7", tag: "PESCATARIAN // 20 MIN", serves: "SERVES 02", tone: "a", name: "Citrus Mackerel, Seaside Episode",
-    blurb: "Pop-culture lane: the coastal episode plate. Oily fish, bright citrus, herbs — pescatarian cooking with a soundtrack.",
-    ingredients: ["2 mackerel fillets","Orange and lemon zest + juice","Garlic, chilli, parsley","Olive oil, sea salt","Warm potatoes or crusty bread"],
-    steps: ["Salt mackerel 10 minutes; pat dry.","Sear skin-side down until crisp; flip for 30 seconds.","Spoon over citrus, garlic, chilli and parsley; serve at once."] },
 ];
 
 const COOKBOOKS = [
@@ -85,7 +55,6 @@ export default function ZineArchive() {
   const [toast, setToast] = useState("");
   const [queue, setQueue] = useState<string[]>([]);
   const [expanded, setExpanded] = useState(false);
-  const [copied, setCopied] = useState("");
   const [signals, setSignals] = useState<{ handle: string; msg: string; time: string }[]>([]);
   const [playing, setPlaying] = useState(false);
   const [preset, setPreset] = useState(0);
@@ -194,13 +163,6 @@ export default function ZineArchive() {
     } else click(720);
   };
 
-  const copyRecipe = async (r: (typeof RECIPES)[number]) => {
-    const text = `${r.name}\n\nINGREDIENTS\n${r.ingredients.map((i) => `- ${i}`).join("\n")}\n\nSTEPS\n${r.steps.map((s, i) => `${i + 1}. ${s}`).join("\n")}`;
-    try { await navigator.clipboard.writeText(text); setCopied(r.id); showToast("RECIPE COPIED TO CLIPBOARD");
-      setTimeout(() => setCopied(""), 1600); }
-    catch { showToast("COPY FAILED — SELECT MANUALLY"); }
-    click(920);
-  };
 
   const q = String(queue.length).padStart(2, "0");
   return (
@@ -386,17 +348,10 @@ export default function ZineArchive() {
                 <div>
                   <div className="z-meta"><span className={`z-tag z-tag-${r.tone}`}>{r.tag}</span><span>{r.serves}</span></div>
                   <h2>{r.name}</h2><p>{r.blurb}</p>
-                  <div className="z-screen">
-                    <strong>INGREDIENTS</strong>
-                    <ul>{r.ingredients.map((i) => <li key={i}>{i}</li>)}</ul>
-                    <strong style={{ marginTop: ".6rem" }}>STEPS</strong>
-                    <ol>{r.steps.map((s) => <li key={s}>{s}</li>)}</ol>
-                  </div>
-                  <p>Full archive: Italian five and spicy Indian five with desserts, in Tutorials.</p>
+                  <p>Full recipe with an appetizing photo lives down the Retro rabbit hole,
+                    so this archive keeps its dot-matrix calm.</p>
                 </div>
-                <button type="button" className="z-btn" onClick={() => void copyRecipe(r)}>
-                  {copied === r.id ? "COPIED ✓" : "COPY RECIPE"}
-                </button>
+                <Link className="z-btn" href={`/retro#${r.slug}`}>FULL RECIPE + PHOTO → CYBERZONE &rsquo;99</Link>
               </article>
             ))}
           </div>

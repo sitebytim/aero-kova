@@ -39,6 +39,7 @@ const SITE_LINKS: Array<[string, string]> = [
   ["The Zine", "/zine"],
   ["Join / recruiting", "/join"],
   ["Customer service", "/support"],
+  ["Retro rabbit hole", "/retro"],
   ["Log in", "/login"],
 ];
 

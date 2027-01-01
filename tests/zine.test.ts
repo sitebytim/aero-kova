@@ -28,15 +28,21 @@ test("tabs, synth and honest counts", () => {
   assert.ok(!/€\d/.test(comp), "no invented kit prices");
 });
 
-test("recipes copy cleanly and signals panel is well-formed", () => {
-  assert.match(comp, /COPY RECIPE/);
-  assert.match(comp, /Spaghetti alla Nerano/);
+test("recipe cards link to the Retro rabbit hole, signals panel well-formed", () => {
+  assert.match(comp, /FULL RECIPE \+ PHOTO/);
+  assert.match(comp, /\/retro#/);
+  const recipes = readFileSync("src/lib/recipes.ts", "utf8");
+  assert.match(recipes, /Spaghetti alla Nerano/);
+  assert.ok(!/pork/i.test(recipes), "house rule");
   assert.match(comp, /zine-panel-signals/);
   assert.match(comp, /aria-labelledby="zine-tab-signals"/);
 });
 
 test("cookbook lanes, policy and library shelf", () => {
-  for (const x of ["Midnight Nasi Goreng","Kroeung Mushroom Amok","Seitan Satay","Citrus Mackerel",
+  const recipes = readFileSync("src/lib/recipes.ts", "utf8");
+  for (const x of ["Midnight Nasi Goreng","Kroeung Mushroom Amok","Seitan Satay","Citrus Mackerel"])
+    assert.ok(recipes.includes(x), x);
+  for (const x of [
     "The Indonesian Vegetarian Table","The Food & Cooking of Cambodia","Bringing Home the Seitan",
     "Fish-tastic!","LISTED, NOT COPIED","halal ingredients","best chicken dish ever"])
     assert.ok(comp.includes(x), x);

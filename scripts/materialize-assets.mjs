@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
  * Generated WebP files are gitignored; the .b64 bundles are the repo source.
  */
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const groups = ["catalogue", "concepts"];
+const groups = ["catalogue", "concepts", "recipes"];
 let total = 0;
 
 for (const group of groups) {

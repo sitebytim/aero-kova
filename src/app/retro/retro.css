@@ -1,0 +1,74 @@
+/* CYBERZONE '99 — Win95 rabbit hole. Chill is the default state:
+   no strobe, no scanline flicker, no sparkle trail. MAX 90s is opt-in
+   via the toggle, and prefers-reduced-motion always wins. */
+.retro99{background:#000018;color:#e8ffff;font-family:"Comic Sans MS","Times New Roman",Arial,sans-serif;
+  background-image:radial-gradient(2px 2px at 15px 25px,#fff,transparent),radial-gradient(2px 2px at 55px 75px,#0ff,transparent),
+  radial-gradient(1.5px 1.5px at 95px 35px,#f0f,transparent),radial-gradient(2px 2px at 140px 90px,#ff0,transparent),
+  linear-gradient(rgba(0,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,0,255,.08) 1px,transparent 1px);
+  background-size:200px 200px,200px 200px,200px 200px,200px 200px,32px 32px,32px 32px;
+  margin:0 calc(50% - 50vw);padding:0 0 10rem}
+.retro99 a{color:#0ff}
+.r-marquee{background:#000;border-bottom:4px solid #d0f;overflow:hidden;padding:.35rem 0;font-weight:bold;color:#ff0}
+.r-marquee span{display:inline-block;white-space:nowrap}
+.retro99.max90 .r-marquee span{animation:r-marquee 18s linear infinite}
+@keyframes r-marquee{from{transform:translateX(60%)}to{transform:translateX(-100%)}}
+.r-shell{max-width:64rem;margin:1rem auto;padding:0 .5rem}
+.r-window{background:#c0c0c0;border:3px outset #fff;box-shadow:6px 6px 0 #000}
+.r-titlebar{background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-family:Tahoma,Arial,sans-serif;
+  font-weight:bold;font-size:.75rem;padding:.3rem .5rem;display:flex;justify-content:space-between;gap:1rem}
+.r-menubar{background:#c0c0c0;color:#000;font-family:Tahoma,Arial,sans-serif;font-size:.7rem;padding:.2rem .5rem;
+  border-bottom:2px groove #dfdfdf;display:flex;gap:.8rem;flex-wrap:wrap}
+.r-menubar-right{margin-left:auto;font-family:"Courier New",monospace;font-weight:bold;color:#000080}
+.r-canvas{background:#08001f;padding:1rem;border:2px inset #666}
+.r-controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;background:#181838;border:3px outset #9090ff;
+  padding:.6rem;font-size:.8rem;margin-bottom:1rem}
+.r-live{color:#39ff14;font-weight:bold}
+.r-btn{background:#c0c0c0;color:#000;border:3px outset #fff;font-weight:bold;cursor:pointer;
+  font-family:Tahoma,Arial,sans-serif;padding:.35rem .8rem;font-size:.8rem;text-decoration:none;display:inline-block}
+.r-btn:active{border-style:inset}
+.r-btn-active{background:#0ff;color:#000040}
+.r-btn:focus-visible,.retro99 a:focus-visible{outline:3px solid #ff0;outline-offset:2px}
+.r-hero{border:5px ridge #0d4ff0;background:#12002b;padding:1.4rem;text-align:center;margin-bottom:1rem}
+.retro99.max90 .r-hero{animation:r-border 2s linear infinite}
+@keyframes r-border{0%{border-color:#f0f}33%{border-color:#0ff}66%{border-color:#39ff14}100%{border-color:#f0f}}
+.r-badges span{display:inline-block;background:#ff0;color:#000;font-family:Impact,"Arial Black",sans-serif;
+  font-size:.7rem;padding:.15rem .5rem;border:2px solid #000;margin:.15rem}
+.r-title{font-family:Impact,"Arial Black",sans-serif;font-size:clamp(2.2rem,7vw,4rem);margin:.4rem 0;color:#0ff;
+  transform:skewX(-6deg);text-shadow:3px 3px 0 #000080,5px 5px 0 #f0f}
+.retro99.max90 .r-title{animation:r-strobe .9s linear infinite}
+@keyframes r-strobe{0%{color:#f0f}33%{color:#ff0}66%{color:#39ff14}100%{color:#0ff}}
+.r-sub{font-weight:bold;color:#f9a8d4}
+.r-construction{height:.7rem;margin-top:1rem;border:2px solid #000;
+  background:repeating-linear-gradient(-45deg,#ff0,#ff0 12px,#000 12px,#000 24px)}
+.r-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.r-toast{background:#000080;color:#ff0;font-weight:bold;border:3px outset #9090ff;padding:.6rem;
+  display:flex;justify-content:space-between;gap:1rem;margin-bottom:1rem;font-size:.85rem}
+.r-layout{display:grid;grid-template-columns:1fr;gap:1rem}
+@media(min-width:900px){.r-layout{grid-template-columns:2fr 1fr}}
+.r-panel,.r-recipe{background:#10102e;border:3px outset #2b2b4a;padding:1.1rem;margin-bottom:1rem}
+.r-panel h2,.r-recipe h2{font-family:Impact,"Arial Black",sans-serif;color:#ff0;letter-spacing:.03em}
+.r-recipe{scroll-margin-top:7rem}
+.r-recipe-head{display:flex;justify-content:space-between;font-family:"Courier New",monospace;font-size:.75rem;color:#0ff}
+.r-recipe img{width:100%;height:auto;display:block;border:4px ridge #f0f;margin:.6rem 0}
+.r-credit{font-size:.72rem;color:#a5f3fc}
+.r-recipe h3{color:#39ff14;font-family:"Courier New",monospace}
+.r-recipe li{margin:.25rem 0;line-height:1.45}
+.r-side{display:flex;flex-direction:column;gap:1rem}
+.r-box{background:#180033;border:3px outset #2b2b4a;padding:1rem;text-align:center;font-size:.85rem}
+.r-box h3{font-family:Impact,"Arial Black",sans-serif;color:#f0f}
+.r-counter{display:flex;gap:.25rem;justify-content:center}
+.r-counter span{background:#000;color:#39ff14;border:2px inset #666;font-family:"Courier New",monospace;
+  font-weight:bold;font-size:1.2rem;padding:.1rem .4rem;text-shadow:0 0 6px #39ff14}
+.r-badges-wall span{display:inline-block;width:88px;min-height:31px;border:2px outset #fff;background:#000080;
+  color:#ff0;font-size:.55rem;font-weight:bold;margin:.2rem;padding:.3rem;vertical-align:top}
+.r-entry{background:#000;border-left:4px solid #39ff14;padding:.6rem;margin:.5rem 0;text-align:left}
+.r-panel label{display:block;font-size:.8rem;font-weight:bold;color:#0ff;margin:.6rem 0}
+.r-panel input,.r-panel textarea{display:block;width:100%;margin-top:.25rem;background:#fff;color:#000;
+  border:2px inset #666;padding:.45rem;font-family:"Courier New",monospace}
+.r-webring{font-family:"Courier New",monospace;color:#ff0;text-align:center}
+.r-footer{text-align:center;color:#0ff;font-size:.8rem;border-top:4px double #f0f;padding-top:.8rem;margin-top:1rem}
+.r-statusbar{background:#c0c0c0;color:#000;font-family:"Courier New",monospace;font-size:.7rem;
+  padding:.25rem .5rem;display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){
+  .retro99 *,.retro99 *::before,.retro99 *::after{animation:none!important;transition:none!important}
+}
