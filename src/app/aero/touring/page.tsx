@@ -51,7 +51,7 @@ export default function AeroTouringPage() {
             </li>
           ))}
         </ol>
-        <p className="muted">Watchlist countries cannot be price-ranked: Peach's official route map (as of 1 Oct 2026) lists no Cambodia, Malaysia, Indonesia/Java, Mongolia, Bhutan, Macao, Guam or Pacific-island destination. When Peach announces one, the RSS feed below catches it and the route joins the ranking.</p>
+        <p className="muted">Watchlist countries cannot be price-ranked: Peach&rsquo;s official route map (as of 1 Oct 2026) lists no Cambodia, Malaysia, Indonesia/Java, Mongolia, Bhutan, Macao, Guam or Pacific-island destination. When Peach announces one, the RSS feed below catches it and the route joins the ranking.</p>
       </section>
 
       <section className="panel" aria-labelledby="china-group-title">
@@ -63,7 +63,7 @@ export default function AeroTouringPage() {
           <li><strong>Who needs it:</strong> visa-required passports travelling as one booked tour group — on this itinerary mainly US and Indonesian passport holders. Japanese and Korean passport holders currently enter mainland China visa-free for 30 days*; Chinese passport holders are home.</li>
           <li><strong>Group shape:</strong> usually 5 or more travellers, one receiving agency in China, one roster, one itinerary — the group enters, stays and leaves together. Port group visas for 2 or more exist at some arrival ports when pre-filed by the agency.</li>
           <li><strong>File:</strong> agency invitation/confirmation letter, typed group list, day-by-day itinerary with hotel and flight confirmations, passports in roster order, group application form as the consulate or visa centre requires.</li>
-          <li><strong>Where:</strong> Chinese embassy, consulate or visa application centre for the group's place of application. Fees, format (collective sheet vs stickers) and processing vary by mission — confirm before quoting, allow weeks, approval is never guaranteed.</li>
+          <li><strong>Where:</strong> Chinese embassy, consulate or visa application centre for the group&rsquo;s place of application. Fees, format (collective sheet vs stickers) and processing vary by mission — confirm before quoting, allow weeks, approval is never guaranteed.</li>
           <li><strong>Alternatives:</strong> individual L tourist visas, 240-hour visa-free transit with onward ticket to a third country/region, Hainan and Hong Kong/Macao–Guangdong tour-group exemptions where they genuinely fit.</li>
         </ul>
         <p className="muted">*Visa-free windows are time-limited policy and can expire or change; verify the current list and end date before promising any group a visa-free entry. Aero is pre-establishment and not yet licensed to file applications.</p>
