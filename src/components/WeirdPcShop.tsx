@@ -6,23 +6,23 @@ import { useState } from "react";
    supplier names, yen and stock stay desk-side. In-browser preview
    only until the March live stack. */
 const ITEMS = [
-  { slug: "m90q-gen6-jp", icon: "🖥️", img: "/catalogue/lil-pc-m90q.webp", lane: "TINY PC · JP DOMESTIC", name: "ThinkCentre M90q Tiny Gen 6 — JP (13ACCTO1WWJP4)", baubles: 16,
+  { slug: "m90q-gen6-jp", icon: "🖥️", img: "../../catalogue/lil-pc-m90q.webp", lane: "TINY PC · JP DOMESTIC", name: "ThinkCentre M90q Tiny Gen 6 — JP (13ACCTO1WWJP4)", baubles: 16,
     note: "Lenovo Japan direct build: easy local warranty, 100V-ready slim-tip power brick, RAM and SSD customizable before checkout. The Japan-first pick." },
-  { slug: "m90q-gen6-us", icon: "🇺🇸", img: "/catalogue/lil-pc-m90q.webp", lane: "TINY PC · US SKU", name: "ThinkCentre M90q Tiny Gen 6 — US (13AC001TUS)", baubles: null,
+  { slug: "m90q-gen6-us", icon: "🇺🇸", img: "../../catalogue/lil-pc-m90q.webp", lane: "TINY PC · US SKU", name: "ThinkCentre M90q Tiny Gen 6 — US (13AC001TUS)", baubles: null,
     note: "Pre-built with Intel Core Ultra 5 235, 1× 32GB DDR5 and 512GB NVMe SSD. Better for US buyers — import markups make it overpriced for Japan delivery. Baubles to confirm with the desk." },
-  { slug: "aoqhir-riser", icon: "🔌", img: "/catalogue/lil-pc-riser.webp", lane: "GPU KIT · RISER", name: "AoQhir PCIe Riser Adapter Board", baubles: 1,
+  { slug: "aoqhir-riser", icon: "🔌", img: "../../catalogue/lil-pc-riser.webp", lane: "GPU KIT · RISER", name: "AoQhir PCIe Riser Adapter Board", baubles: 1,
     note: "Domestic alternative to eBay riser listings, variants for Tiny5 (M720q/M920q), Tiny6 (M90q Gen 1/2) and Tiny8 (M90q Gen 3/P360). Adding a GPU to a Gen 6? You need riser 5C50W32107 — desk confirms exact fit for your generation before exchange." },
-  { slug: "lenovo-230w", icon: "⚡", img: "/catalogue/lil-pc-adapter.webp", lane: "GPU KIT · POWER", name: "Lenovo ThinkPad 230W Slim AC Adapter", baubles: 1,
+  { slug: "lenovo-230w", icon: "⚡", img: "../../catalogue/lil-pc-adapter.webp", lane: "GPU KIT · POWER", name: "Lenovo ThinkPad 230W Slim AC Adapter", baubles: 1,
     note: "Slim-tip 230W brick, constant stock on Lenovo Japan's official store with free shipping. The dependable replacement for stock 65W/90W bricks when a GPU goes in." },
-  { slug: "rtx-a1000", icon: "🧠", img: "/catalogue/lil-pc-a1000.webp", lane: "GPU KIT · WORKSTATION", name: "NVIDIA RTX A1000 8GB GDDR6 Low Profile", baubles: 12,
+  { slug: "rtx-a1000", icon: "🧠", img: "../../catalogue/lil-pc-a1000.webp", lane: "GPU KIT · WORKSTATION", name: "NVIDIA RTX A1000 8GB GDDR6 Low Profile", baubles: 12,
     note: "Single-slot low-profile workstation card, 50W, PCIe 4.0 x8, 4× mini DisplayPort 1.4a. Trusted domestic route found: major Japanese retailer listing with Japan warranty channels, desk confirms stock (some listings are backorder) and exact baubles before exchange. The CAD/AI pick over the gaming card." },
-  { slug: "yeston-3050", icon: "🎮", img: "/catalogue/lil-pc-yeston.webp", lane: "GPU KIT · GRAPHICS", name: "Yeston GeForce RTX 3050 6GB GDDR6 Low Profile", baubles: 6,
+  { slug: "yeston-3050", icon: "🎮", img: "../../catalogue/lil-pc-yeston.webp", lane: "GPU KIT · GRAPHICS", name: "Yeston GeForce RTX 3050 6GB GDDR6 Low Profile", baubles: 6,
     note: "Single-slot low-profile card that ships domestically with free delivery — the easiest GPU to keep ordering consistently. RTX A1000 8GB below is the workstation alternative." },
-  { slug: "gpd-win-mini-hx370", icon: "🎮", img: "/catalogue/lil-pc-gpd-hx370.webp", lane: "HANDHELD · DOMESTIC GENUINE", name: "GPD WIN Mini 2025 — Ryzen AI 9 HX 370 ブラック 32GB/2TB", baubles: 31,
+  { slug: "gpd-win-mini-hx370", icon: "🎮", img: "../../catalogue/lil-pc-gpd-hx370.webp", lane: "HANDHELD · DOMESTIC GENUINE", name: "GPD WIN Mini 2025 — Ryzen AI 9 HX 370 ブラック 32GB/2TB", baubles: 31,
     note: "7-inch 1920×1080 120Hz clamshell UMPC, about 555g, Radeon 890M, TDP up to 35W, Windows 11. Domestic genuine package with 1-year warranty route; desk confirms stock and exact baubles before exchange." },
-  { slug: "gpd-win-mini-8840u", icon: "🕹️", img: "/catalogue/lil-pc-gpd-8840u.webp", lane: "HANDHELD · DOMESTIC GENUINE", name: "GPD WIN Mini 2025 — Ryzen 7 8840U ブラック 16GB/1TB", baubles: 21,
+  { slug: "gpd-win-mini-8840u", icon: "🕹️", img: "../../catalogue/lil-pc-gpd-8840u.webp", lane: "HANDHELD · DOMESTIC GENUINE", name: "GPD WIN Mini 2025 — Ryzen 7 8840U ブラック 16GB/1TB", baubles: 21,
     note: "Same 7-inch 120Hz clamshell body, Radeon 780M, about 555g. The value pick of the pair; domestic genuine package, desk confirms stock and exact baubles before exchange." },
-  { slug: "gpd-win-mini-grip", icon: "✋", img: "/catalogue/lil-pc-gpd-grip.webp", lane: "HANDHELD · ACCESSORY", name: "GPD WIN Mini 2025 専用グリップ", baubles: 1,
+  { slug: "gpd-win-mini-grip", icon: "✋", img: "../../catalogue/lil-pc-gpd-grip.webp", lane: "HANDHELD · ACCESSORY", name: "GPD WIN Mini 2025 専用グリップ", baubles: 1,
     note: "Dedicated quick-release gaming grip handle for the WIN Mini 2025 — long sessions without claw hands. Desk confirms fit and stock before exchange." },
 ] as const;
 
