@@ -2221,6 +2221,29 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     "sortOrder": 104
   },
   {
+    "slug": "first-class-l9",
+    "name": "First Class L9 Enclosed Electric Tricycle",
+    "category": "Vehicles",
+    "subcategory": "Electric Tricycle",
+    "baubles": 29,
+    "detail": "Lavender enclosed-cabin electric tricycle for weatherproof family trips — handlebar control, transparent doors, windshield wipers and a spacious cabin. Baubles-only in the public catalogue; desk confirms battery, dimensions, Japan road legality and exact specification before exchange.",
+    "specs": [
+      "Motor: 72/60V 1000W",
+      "Controller: 72/60V 1000W",
+      "Tires: Zhengxin 3.00-10",
+      "Suspension: hydraulic shock absorption",
+      "Brakes: front disc, rear drum",
+      "Enclosed cabin with transparent doors and windshield wipers",
+      "Handlebar-controlled three-wheeler",
+      "Battery, size, wheelbase and track width to confirm with desk"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [{"src": "/catalogue/first-class-l9.webp", "alt": "Lavender enclosed electric tricycle cabin vehicle, front three-quarter view"}],
+    "imageAlt": "Lavender enclosed electric tricycle cabin vehicle, front three-quarter view",
+    "sortOrder": 104
+  },
+  {
     "slug": "vehicles-shelf",
     "name": "Vehicles shelf",
     "category": "Vehicles",
