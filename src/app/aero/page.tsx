@@ -31,6 +31,7 @@ export default async function AeroPage() {
           <div className="progress progress--sky" aria-label={`Aero Stage 1 progress ${percent} percent`}><span style={{ width: `${percent}%` }} /></div>
           <div className="hero-actions">
             <Link href="/" className="pill pill--white">◆ Shop</Link>
+            <Link href="/aero/touring" className="pill pill--sky">Peach touring routes →</Link>
             <Link href="/kova" className="pill pill--gold">✦ Kova page →</Link>
           </div>
         </div>

@@ -35,6 +35,7 @@ const SHELVES: Array<[string, string, string]> = [
 ];
 const SITE_LINKS: Array<[string, string]> = [
   ["Gallery Index", "/"],
+  ["Aero touring", "/aero/touring"],
   ["Blog + vlogs", "/blog"],
   ["The Zine", "/zine"],
   ["Join / recruiting", "/join"],
@@ -71,7 +72,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
         <div className="top-nav">
           <Link href="/" className="top-brand" aria-label="Aero and Kova home"><Emblem size={30} /> Aero &amp; KovΛ</Link>
           <nav className="top-links" aria-label="Site">
-            {SITE_LINKS.slice(1,5).map(([label,href])=>(
+            {SITE_LINKS.slice(1,6).map(([label,href])=>(
               <Link key={href} href={href} className={pathname===href?"active":""} aria-current={pathname===href?"page":undefined}>{label}</Link>
             ))}
           </nav>
@@ -150,6 +151,7 @@ function ShopFooter() {
           <p className="footer-brand footer-brand--sky">Aero</p>
           <h2>Opening soon</h2>
           <Link href="/aero">Stage 1 · Aero preview</Link>
+          <Link href="/aero/touring">Aero touring · Peach routes</Link>
           <span>¥0 of ¥50,000 raised</span>
           <span>Tokyo first · no paid bookings yet</span>
         </section>

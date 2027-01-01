@@ -12,7 +12,7 @@ const normalizeBase = (value) => {
 };
 const basePath = normalizeBase(process.env.STATIC_BASE_PATH);
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || (basePath ? `https://sitebytim.github.io${basePath}` : "https://sitebytim.github.io/aero-kova")).replace(/\/+$/, "");
-const routes = ["/", "/aero/", "/kova/", "/vitrine/", "/login/", "/register/", "/join/", "/blog/", "/zine/", "/tea/", "/support/"];
+const routes = ["/", "/aero/", "/aero/touring/", "/kova/", "/vitrine/", "/login/", "/register/", "/join/", "/blog/", "/zine/", "/tea/", "/support/"];
 const env = { ...process.env, STATIC_BASE_PATH: basePath, NEXT_PUBLIC_STATIC_BASE_PATH: basePath, NEXT_PUBLIC_SITE_URL: siteUrl };
 const nextBin = path.join(root, "node_modules", "next", "dist", "bin", "next");
 
@@ -62,6 +62,7 @@ await mkdir(path.join(out, "_next"), { recursive: true });
 await cp(path.join(root, ".next", "static"), path.join(out, "_next", "static"), { recursive: true });
 await cp(path.join(root, "public", "catalogue"), path.join(out, "catalogue"), { recursive: true });
 await cp(path.join(root, "public", "concepts"), path.join(out, "concepts"), { recursive: true });
+await cp(path.join(root, "public", "aero"), path.join(out, "aero"), { recursive: true });
 await writeFile(path.join(out, ".nojekyll"), "");
 await writeFile(path.join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
 await writeFile(path.join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.map((r) => `  <url><loc>${siteUrl}${r}</loc></url>`).join("\n")}\n</urlset>\n`);

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Aero touring — Peach updates</title>
+    <link>https://sitebytim.github.io/aero-kova/aero/touring/</link>
+    <description>Peach Aviation news and press headlines republished by Aero touring. Peach publishes no official RSS; this feed refreshes daily from flypeach.com. Preview only, no paid Aero bookings yet.</description>
+    <language>en</language>
+    <lastBuildDate>Thu, 01 Jan 2027 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Flight Operations Affected by Heavy snow</title>
+      <link>https://www.flypeach.com/en/news</link>
+      <guid isPermaLink="false">peach-2026-12-30-heavy-snow</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Congestion during long holiday</title>
+      <link>https://www.flypeach.com/en/news</link>
+      <guid isPermaLink="false">peach-2026-12-18-congestion</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Notice: Revision to Rules for Carrying Dangerous Goods on Board (Effective January 1, 2027)</title>
+      <link>https://www.flypeach.com/en/news/20261208</link>
+      <guid isPermaLink="false">peach-2026-12-08-dangerous-goods</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Tickets for Select Routes for the 2027 Summer Schedule Now on Sale!!</title>
+      <link>https://www.flypeach.com/en/corporate/press</link>
+      <guid isPermaLink="false">peach-2026-11-19-summer-2027</guid>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>
