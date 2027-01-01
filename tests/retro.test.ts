@@ -119,7 +119,7 @@ test("lil pc shop in weird world with retro bag checkout", () => {
   assert.match(page, /WeirdPcShop/);
   for (const s of ["LIL", "PC SHOP", "13ACCTO1WWJP4", "13AC001TUS", "Core Ultra 5 235",
     "AoQhir", "Tiny5", "Tiny8", "5C50W32107", "230W Slim", "Yeston", "RTX 3050 6GB",
-    "RTX A1000 8GB", "ADD TO BAG", "REQUEST LOGGED (PREVIEW)", "Baubles to confirm"])
+    "RTX A1000 8GB", "rtx-a1000", "Trusted domestic route", "ADD TO BAG", "REQUEST LOGGED (PREVIEW)", "Baubles to confirm"])
     assert.ok(shop.includes(s), s);
   assert.ok(!/¥|amazon\.co\.jp|lenovo\.com/i.test(shop), "baubles-only, no supplier links");
   const css = readFileSync("src/app/retro/weird-world/weird-world.css", "utf8");

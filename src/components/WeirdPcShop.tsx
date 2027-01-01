@@ -14,8 +14,10 @@ const ITEMS = [
     note: "Domestic alternative to eBay riser listings, variants for Tiny5 (M720q/M920q), Tiny6 (M90q Gen 1/2) and Tiny8 (M90q Gen 3/P360). Adding a GPU to a Gen 6? You need riser 5C50W32107 — desk confirms exact fit for your generation before exchange." },
   { slug: "lenovo-230w", icon: "⚡", lane: "GPU KIT · POWER", name: "Lenovo ThinkPad 230W Slim AC Adapter", baubles: 1,
     note: "Slim-tip 230W brick, constant stock on Lenovo Japan's official store with free shipping. The dependable replacement for stock 65W/90W bricks when a GPU goes in." },
+  { slug: "rtx-a1000", icon: "🧠", lane: "GPU KIT · WORKSTATION", name: "NVIDIA RTX A1000 8GB GDDR6 Low Profile", baubles: 12,
+    note: "Single-slot low-profile workstation card, 50W, PCIe 4.0 x8, 4× mini DisplayPort 1.4a. Trusted domestic route found: major Japanese retailer listing with Japan warranty channels, desk confirms stock (some listings are backorder) and exact baubles before exchange. The CAD/AI pick over the gaming card." },
   { slug: "yeston-3050", icon: "🎮", lane: "GPU KIT · GRAPHICS", name: "Yeston GeForce RTX 3050 6GB GDDR6 Low Profile", baubles: 6,
-    note: "Single-slot low-profile card that ships domestically with free delivery — the easiest GPU to keep ordering consistently. RTX A1000 8GB is the workstation alternative; desk confirms." },
+    note: "Single-slot low-profile card that ships domestically with free delivery — the easiest GPU to keep ordering consistently. RTX A1000 8GB below is the workstation alternative." },
 ] as const;
 
 export default function WeirdPcShop() {
