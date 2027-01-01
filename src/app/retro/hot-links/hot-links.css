@@ -64,3 +64,34 @@
 .hl-card{box-shadow:0 0 0 2px #f0f,0 0 22px rgba(255,105,180,.7),0 0 34px rgba(165,180,252,.4),inset 0 0 28px rgba(224,168,153,.3)}
 .hl-gate{box-shadow:0 0 30px rgba(255,0,255,.75),0 0 44px rgba(249,168,212,.45)}
 @media(prefers-reduced-motion:reduce){.hotlinks::before,.hotlinks::after{display:none}.hl-heart{animation:none!important}}
+
+/* Retro cart + checkout (Allen, 2027-01-02): Psychic Friends bookshop
+   bag pattern in Hot Links glitter — in-browser preview only. */
+.hl-bagbar{position:sticky;top:.6rem;z-index:5;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;
+  border:4px ridge #ff69b4;background:#1b0036;padding:.55rem .9rem;margin:1rem 0;box-shadow:0 0 22px rgba(255,0,255,.65);
+  font-family:"Silkscreen","VT323","Courier New";color:#ff0}
+.hl-bagbar .hl-btn{margin:0}
+.hl-toast{border:3px outset #f9a8d4;background:#2b0050;color:#fff;padding:.55rem .9rem;font-weight:bold}
+.hl-add{width:100%;margin:.4rem 0 0;background:linear-gradient(90deg,#e0a899,#ff69b4,#a5b4fc)}
+.hl-checkout{border:5px ridge #f0f;background:#16002e;padding:1.2rem;margin:1rem 0;box-shadow:0 0 28px rgba(255,105,180,.6)}
+.hl-checkout h2,.hl-checkout h3{font-family:Impact,"Comic Sans MS";color:#ff0;letter-spacing:.03em}
+.hl-baglist{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+.hl-baglist li{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;justify-content:space-between;
+  border:3px outset #800040;background:#10102e;padding:.55rem .8rem}
+.hl-bagname{flex:1 1 12rem;color:#fff}
+.hl-qty{display:inline-flex;gap:.45rem;align-items:center}
+.hl-qty button,.hl-remove{background:#c0c0c0;color:#000;border:3px outset #fff;font-weight:bold;cursor:pointer;
+  font-family:"Comic Sans MS","Courier New";padding:.15rem .6rem}
+.hl-qty button:active,.hl-remove:active{border-style:inset}
+.hl-total{font-family:Impact,"Comic Sans MS";font-size:1.3rem;color:#ff0}
+.hl-total span{font-family:"Comic Sans MS","Courier New";font-size:.8rem;color:#f9a8d4}
+.hl-form{display:grid;gap:.8rem;max-width:34rem}
+.hl-form label{display:grid;gap:.3rem;color:#ffd6e7;font-size:.92rem}
+.hl-form input[type="text"],.hl-form input:not([type]),.hl-form textarea{background:#fff;color:#000;border:3px inset #f9a8d4;
+  padding:.55rem .7rem;font-family:"Courier New";font-size:1rem;width:100%;box-sizing:border-box}
+.hl-form .hl-check{display:flex;gap:.5rem;align-items:center}
+.hl-checkout-btn{font-size:1rem;background:linear-gradient(90deg,#ff69b4,#f0f,#a5b4fc);color:#000}
+.hl-ticket{border:4px dashed #ff0;background:#2b0050;padding:1rem}
+.hl-ticket h3{margin-top:0}
+.hotlinks button:focus-visible,.hotlinks input:focus-visible,.hotlinks textarea:focus-visible{outline:3px solid #ff0;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.hl-bagbar{position:static}}

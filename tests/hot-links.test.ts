@@ -63,3 +63,11 @@ test("sector-09 deepest rabbit hole: public FOIA, no onion links, not main nav",
   assert.match(retro, /\/retro\/sector-09/);
   assert.ok(!chrome.includes("sector-09"), "not in main menu");
 });
+
+test("retro cart and checkout preview like psychic bookshop bag", () => {
+  for (const s of ["ADD TO BAG", "SHOPPING BAG", "Retro checkout", "REQUEST LOGGED (PREVIEW)",
+    "Discreet packaging", "no order or payment is taken", "March live stack"]) assert.ok(comp.includes(s), s);
+  const css = readFileSync("src/app/retro/hot-links/hot-links.css", "utf8");
+  assert.match(css, /hl-bagbar/); assert.match(css, /hl-checkout/);
+  assert.ok(!/¥/.test(comp), "baubles-only checkout");
+});
