@@ -13,10 +13,11 @@ export default function HotLinksCatalog() {
   const [entered, setEntered] = useState(false);
   return (
     <section className="hotlinks" aria-label="Hot Links secret members catalogue">
+      <div className="hl-hearts" aria-hidden="true">{["💖","✨","💗","🩶","💜","✨","💖","💙","💗","✨","🩷","💜"].map((h,i)=>(<span key={i} className={`hl-heart hl-heart-${i%4}`}>{h}</span>))}</div>
       <div className="hl-shell">
         <p className="hl-eyebrow">CYBERZONE &rsquo;99 · HOT LINKS · KOVA MEMBERS ONLY · 20+</p>
         <h1 className="hl-title">🔥 Hot Links</h1>
-        <p className="hl-sub">The secret lingerie catalogue down the Retro rabbit hole.
+        <p className="hl-sub">The ladies' special catalogue — lingerie, perfumes, stockings, romance novels, tarot, candles and love-making accessories down the Retro rabbit hole.
           Baubles-only, desk confirms every piece before exchange.</p>
         {!entered ? (
           <div className="hl-gate" role="dialog" aria-labelledby="hl-gate-title">
@@ -46,7 +47,7 @@ export default function HotLinksCatalog() {
                 </article>
               ))}
             </div>
-            <p className="hl-note"><Link href="/retro">← Back down the rabbit hole</Link></p>
+            <p className="hl-note"><Link href="/retro">← Back down the rabbit hole</Link> · <Link href="/retro/weird-world">🌀 Deeper: Weird World — high-level science, maximum tacky →</Link></p>
           </>
         )}
       </div>

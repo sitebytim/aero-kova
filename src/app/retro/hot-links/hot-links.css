@@ -24,3 +24,19 @@
 .hl-card p{font-size:.85rem;line-height:1.5;color:#ffd6e7}
 .hl-baubles{font-family:Impact,"Arial Black",sans-serif;font-size:1.25rem;color:#ff0}
 @media(prefers-reduced-motion:reduce){.hotlinks *{animation:none!important;transition:none!important}}
+/* Ladies' special: flashier than Cyberzone — glitter rose-gold/pink/magenta/silver/periwinkle hearts */
+.hotlinks{position:relative;overflow:hidden;background-image:radial-gradient(3px 3px at 15px 25px,#f9a8d4,transparent),radial-gradient(3px 3px at 55px 75px,#f0f,transparent),radial-gradient(2px 2px at 95px 35px,#c0c0c0,transparent),radial-gradient(2px 2px at 140px 90px,#a5b4fc,transparent),radial-gradient(2px 2px at 175px 130px,#e0a899,transparent);background-size:200px 200px}
+.hl-title{background:linear-gradient(90deg,#e0a899,#ff69b4,#f0f,#c0c0c0,#a5b4fc,#ff69b4);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(3px 3px 0 #800040);animation:hl-shine 4s steps(24) infinite}
+@keyframes hl-shine{to{background-position:200% 0}}
+.hl-hearts{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hl-heart{position:absolute;top:-3rem;font-size:1.6rem;opacity:.85;animation:hl-fall 9s linear infinite;text-shadow:0 0 8px #f0f,0 0 14px #ff69b4}
+.hl-heart-0{left:6%}.hl-heart-1{left:28%;animation-delay:2.2s}.hl-heart-2{left:55%;animation-delay:4.1s}.hl-heart-3{left:82%;animation-delay:1.3s}
+.hl-hearts .hl-heart:nth-child(5){left:16%;animation-delay:5s}.hl-hearts .hl-heart:nth-child(6){left:42%;animation-delay:3s}
+.hl-hearts .hl-heart:nth-child(7){left:68%;animation-delay:6.2s}.hl-hearts .hl-heart:nth-child(8){left:92%;animation-delay:2.8s}
+.hl-hearts .hl-heart:nth-child(n+9){animation-delay:7s}
+@keyframes hl-fall{0%{transform:translateY(0) rotate(-8deg) scale(1)}50%{transform:translateY(55vh) rotate(10deg) scale(1.25)}100%{transform:translateY(115vh) rotate(-8deg) scale(1)}}
+.hl-card{border:4px ridge #e0a899;box-shadow:0 0 0 2px #f0f,0 0 18px rgba(255,105,180,.55),inset 0 0 24px rgba(165,180,252,.25)}
+.hl-card:hover{box-shadow:0 0 0 2px #c0c0c0,0 0 28px rgba(255,0,255,.8)}
+.hl-baubles{background:linear-gradient(90deg,#e0a899,#ff0,#ff69b4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hl-gate{border-color:#ff69b4;box-shadow:0 0 24px rgba(255,0,255,.6)}
+@media(prefers-reduced-motion:reduce){.hl-heart,.hl-title{animation:none!important}.hl-hearts{display:none}}

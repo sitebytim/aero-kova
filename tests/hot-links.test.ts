@@ -34,3 +34,19 @@ test("baubles-only cards with original image bundles, no yen or brand link", () 
   assert.ok(!/¥|victoriassecret\.com/i.test(data + comp), "baubles-only, no brand link");
   assert.match(data, /baubles: [12]/);
 });
+
+test("ladies special lanes, flashy hearts, weird world deeper link", () => {
+  for (const slug of ["perfume-jadore","perfume-miss-dior","stockings-lace-garter","stockings-astigu","romance-pride","tarot-my","tarot-kawaii","candle-baies","candle-roses","oil-warming-vanilla","oil-massage-candle","oil-strawberry-cava"]) {
+    assert.ok(existsSync(`assets/catalogue/hotlink-${slug}.webp.b64`), slug);
+    assert.ok(data.includes(`/catalogue/hotlink-${slug}.webp`), slug);
+  }
+  for (const lane of ["Perfumes","Stockings","Romance Novels","Tarot Sets","Candles","Love-Making Accessories"]) assert.ok(data.includes(lane), lane);
+  const css = readFileSync("src/app/retro/hot-links/hot-links.css", "utf8");
+  assert.match(css, /hl-fall/); assert.match(css, /prefers-reduced-motion/);
+  assert.ok(!/¥/.test(data + comp), "baubles-only");
+  const weird = readFileSync("src/app/retro/weird-world/page.tsx", "utf8");
+  assert.match(weird, /WEIRD WORLD/); assert.match(weird, /index: false/);
+  assert.match(buildStatic, /"\/retro\/weird-world\/"/);
+  assert.match(retro, /\/retro\/weird-world/);
+  assert.ok(!chrome.includes("weird-world"), "not in main menu");
+});
