@@ -12,7 +12,7 @@ const normalizeBase = (value) => {
 };
 const basePath = normalizeBase(process.env.STATIC_BASE_PATH);
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || (basePath ? `https://sitebytim.github.io${basePath}` : "https://sitebytim.github.io/aero-kova")).replace(/\/+$/, "");
-const routes = ["/", "/aero/", "/kova/", "/vitrine/", "/login/", "/register/", "/join/", "/blog/", "/zine/", "/retro/", "/aero/touring/", "/library/", "/tea/", "/support/"];
+const routes = ["/", "/aero/", "/kova/", "/vitrine/", "/login/", "/register/", "/join/", "/blog/", "/zine/", "/retro/", "/retro/hot-links/", "/aero/touring/", "/library/", "/tea/", "/support/"];
 const env = { ...process.env, STATIC_BASE_PATH: basePath, NEXT_PUBLIC_STATIC_BASE_PATH: basePath, NEXT_PUBLIC_SITE_URL: siteUrl };
 const nextBin = path.join(root, "node_modules", "next", "dist", "bin", "next");
 
@@ -32,7 +32,8 @@ function seoHtml(html, route) {
   const canonical = `${siteUrl}${route}`;
   html = html.replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${canonical}"/>`);
   if (!html.includes('rel="canonical"')) html = html.replace("</head>", `<link rel="canonical" href="${canonical}"/></head>`);
-  if (!/name="robots"/.test(html)) html = html.replace("</head>", `<meta name="robots" content="index, follow"/></head>`);
+  if (route.includes("hot-links")) { html = html.replace(/<meta name="robots" content="[^"]*"\s*\/?>/, `<meta name="robots" content="noindex, nofollow"/>`); if (!html.includes('content="noindex')) html = html.replace("</head>", `<meta name="robots" content="noindex, nofollow"/></head>`); }
+  else if (!/name="robots"/.test(html)) html = html.replace("</head>", `<meta name="robots" content="index, follow"/></head>`);
   return html;
 }
 
@@ -66,7 +67,7 @@ await cp(path.join(root, "public", "recipes"), path.join(out, "recipes"), { recu
 for (const f of ["peach-feed.xml", "peach-feed.xsl"]) { try { await cp(path.join(root, "public", f), path.join(out, f)); } catch {} }
 await writeFile(path.join(out, ".nojekyll"), "");
 await writeFile(path.join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
-await writeFile(path.join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.map((r) => `  <url><loc>${siteUrl}${r}</loc></url>`).join("\n")}\n</urlset>\n`);
+await writeFile(path.join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.filter((r) => !r.includes("hot-links")).map((r) => `  <url><loc>${siteUrl}${r}</loc></url>`).join("\n")}\n</urlset>\n`);
 async function count(dir) { let n=0, bytes=0; for (const e of await readdir(dir,{withFileTypes:true})) { const p=path.join(dir,e.name); if(e.isDirectory()){const c=await count(p);n+=c.n;bytes+=c.bytes;}else{n++;bytes+=(await stat(p)).size;} } return {n,bytes}; }
 const totals = await count(out);
 console.log(`Static bundle: ${totals.n} files, ${(totals.bytes/1024/1024).toFixed(2)} MiB, basePath=${basePath || "/"}, siteUrl=${siteUrl}`);

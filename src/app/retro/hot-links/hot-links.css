@@ -1,0 +1,26 @@
+/* Hot Links — secret members catalogue, blush silk over Cyberzone dark. */
+.hotlinks{background:#12002b;color:#ffe4ef;margin:0 calc(50% - 50vw);padding:2rem 1rem 10rem;
+  background-image:radial-gradient(2px 2px at 15px 25px,#f9a8d4,transparent),radial-gradient(2px 2px at 55px 75px,#f0f,transparent);
+  background-size:200px 200px,200px 200px;font-family:Tahoma,Arial,sans-serif}
+.hl-shell{max-width:64rem;margin:0 auto}
+.hl-eyebrow{font-family:"Courier New",monospace;letter-spacing:.14em;font-size:.72rem;color:#f9a8d4}
+.hl-title{font-family:Impact,"Arial Black",sans-serif;font-size:clamp(2.4rem,7vw,4rem);margin:.3rem 0;color:#ff0;
+  text-shadow:3px 3px 0 #800040,5px 5px 0 #f0f}
+.hl-sub{max-width:42rem;line-height:1.55;color:#ffd6e7}
+.hl-gate{border:5px ridge #f0f;background:#1b0036;padding:1.6rem;max-width:36rem;margin-top:1.4rem}
+.hl-gate h2{font-family:Impact,"Arial Black",sans-serif;color:#ff0;letter-spacing:.03em}
+.hl-gate p{line-height:1.55}
+.hotlinks a{color:#0ff}
+.hl-btn{background:#c0c0c0;color:#000;border:3px outset #fff;font-weight:bold;cursor:pointer;
+  font-family:Tahoma,Arial,sans-serif;padding:.6rem 1.1rem;font-size:.9rem;margin:.6rem 0}
+.hl-btn:active{border-style:inset}
+.hl-btn:focus-visible,.hotlinks a:focus-visible{outline:3px solid #ff0;outline-offset:2px}
+.hl-note{color:#f9a8d4;font-size:.88rem;line-height:1.55}
+.hl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem;margin:1.2rem 0}
+.hl-card{background:#10102e;border:3px outset #800040;padding:.8rem}
+.hl-card img{width:100%;height:auto;display:block;border:4px ridge #f9a8d4}
+.hl-lane{font-family:"Courier New",monospace;font-size:.7rem;letter-spacing:.12em;color:#0ff;text-transform:uppercase}
+.hl-card h2{font-size:1rem;line-height:1.35;color:#fff}
+.hl-card p{font-size:.85rem;line-height:1.5;color:#ffd6e7}
+.hl-baubles{font-family:Impact,"Arial Black",sans-serif;font-size:1.25rem;color:#ff0}
+@media(prefers-reduced-motion:reduce){.hotlinks *{animation:none!important;transition:none!important}}
