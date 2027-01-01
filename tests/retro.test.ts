@@ -125,3 +125,13 @@ test("lil pc shop in weird world with retro bag checkout", () => {
   const css = readFileSync("src/app/retro/weird-world/weird-world.css", "utf8");
   assert.match(css, /ww-bagbar/); assert.match(css, /ww-checkout/);
 });
+
+test("lil pc shop every item has seller product image and gpd cards", () => {
+  const shop = readFileSync("src/components/WeirdPcShop.tsx", "utf8");
+  const slugs = [...shop.matchAll(/slug: "([^"]+)"/g)].map((m) => m[1]);
+  const imgs = [...shop.matchAll(/img: "\/catalogue\/(lil-pc-[^"]+)\.webp"/g)].map((m) => m[1]);
+  assert.equal(imgs.length, slugs.length, "every item imaged");
+  for (const img of new Set(imgs)) assert.ok(existsSync(`assets/catalogue/${img}.webp.b64`), img);
+  for (const s of ["GPD WIN Mini 2025", "Ryzen AI 9 HX 370", "32GB/2TB", "Ryzen 7 8840U", "16GB/1TB", "専用グリップ"])
+    assert.ok(shop.includes(s), s);
+});
