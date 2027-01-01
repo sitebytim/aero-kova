@@ -25,6 +25,8 @@ export const PEACH_ROUTES: PeachRoute[] = [
   { country: "Hong Kong", city: "Hong Kong", airport: "Hong Kong (HKG)", from: "Osaka (Kansai)", status: "via-osaka", fareYen: 15180, note: "Peach flies Osaka–Hong Kong; no Tokyo–Hong Kong Peach route. Tokyo–Osaka leg not included.", lat: 22.31, lon: 113.91 },
   { country: "Cambodia", city: "Phnom Penh", airport: "Phnom Penh (PNH)", from: "—", status: "watchlist", fareYen: null, note: "No Peach service on the official route map. Watchlist only — no fare invented.", lat: 11.55, lon: 104.84 },
   { country: "Malaysia", city: "Kuala Lumpur", airport: "Kuala Lumpur (KUL)", from: "—", status: "watchlist", fareYen: null, note: "No Peach service on the official route map. Watchlist only — no fare invented.", lat: 2.75, lon: 101.71 },
+  { country: "Mongolia", city: "Ulaanbaatar", airport: "Chinggis Khaan (UBN)", from: "—", status: "watchlist", fareYen: null, note: "No Peach service to Mongolia. Connecting itineraries only via other carriers — watchlist, no fare invented.", lat: 47.84, lon: 106.77 },
+  { country: "Bhutan", city: "Paro · Thimphu", airport: "Paro (PBH)", from: "—", status: "watchlist", fareYen: null, note: "No Peach service to Bhutan. Connecting itineraries only via other carriers — watchlist, no fare invented.", lat: 27.4, lon: 89.42 },
   { country: "Indonesia · Java", city: "Jakarta", airport: "Soekarno–Hatta (CGK)", from: "—", status: "watchlist", fareYen: null, note: "No Peach service to Java/Indonesia on the official route map. Watchlist only — no fare invented.", lat: -6.13, lon: 106.66 },
 ];
 

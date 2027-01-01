@@ -7,7 +7,7 @@ import "./touring.css";
 
 export const metadata: Metadata = {
   title: "Aero touring — Peach routes from Tokyo",
-  description: "Peach flights from Tokyo toward Korea, Taiwan, Thailand, Hong Kong and the Cambodia, Malaysia and Java watchlist, cheapest first, with a 3D route globe and live RSS updates. Preview only; no paid Aero bookings yet.",
+  description: "Peach flights from Tokyo toward Korea, Taiwan, Thailand, Hong Kong and the Cambodia, Malaysia, Java, Mongolia and Bhutan watchlist, cheapest first, with a 3D route globe and live RSS updates. Preview only; no paid Aero bookings yet.",
   alternates: { canonical: "/aero/touring/", types: { "application/rss+xml": "/aero/touring/feed.xml" } },
 };
 
@@ -24,7 +24,7 @@ export default function AeroTouringPage() {
         <div>
           <p className="eyebrow eyebrow--sky">AERO TOURING · PEACH ROUTES · PREVIEW</p>
           <h1 id="touring-title">From Tokyo,<br />cheapest first.</h1>
-          <p className="hero-lede">Korea and Taiwan direct. Thailand and Hong Kong via Osaka. Cambodia, Malaysia and Java on the watchlist until Peach flies there.</p>
+          <p className="hero-lede">Korea and Taiwan direct. Thailand and Hong Kong via Osaka. Cambodia, Malaysia, Java, Mongolia and Bhutan on the watchlist until Peach flies there.</p>
           <p>Minimum one-way Peach fares, 2026 winter schedule (25 Oct 2026 – 27 Mar 2027), checked 1 Jan 2027. Fees extra; fares move with seat availability. Aero preview only — no paid bookings before establishment.</p>
           <p className="touring-actions">
             <Link href="/aero" className="pill pill--sky">← Aero preview</Link>
@@ -52,7 +52,7 @@ export default function AeroTouringPage() {
             </li>
           ))}
         </ol>
-        <p className="muted">Watchlist countries cannot be price-ranked: Peach's official route map (as of 1 Oct 2026) lists no Cambodia, Malaysia or Indonesia/Java destination. When Peach announces one, the RSS feed below catches it and the route joins the ranking.</p>
+        <p className="muted">Watchlist countries cannot be price-ranked: Peach's official route map (as of 1 Oct 2026) lists no Cambodia, Malaysia, Indonesia/Java, Mongolia or Bhutan destination. When Peach announces one, the RSS feed below catches it and the route joins the ranking.</p>
       </section>
 
       <section className="panel" aria-labelledby="feed-title">

@@ -117,6 +117,6 @@ export function RouteGlobe() {
 
   return (
     <div className="route-globe" ref={mount} role="img"
-      aria-label="3D globe of Peach air routes: solid arcs Tokyo to Seoul and Taipei, dashed arcs via Osaka to Bangkok and Hong Kong, faint watchlist arcs to Phnom Penh, Kuala Lumpur and Jakarta where Peach does not fly yet. Drag to rotate." />
+      aria-label="3D globe of Peach air routes: solid arcs Tokyo to Seoul and Taipei, dashed arcs via Osaka to Bangkok and Hong Kong, faint watchlist arcs to Phnom Penh, Kuala Lumpur, Jakarta, Ulaanbaatar and Paro where Peach does not fly yet. Drag to rotate." />
   );
 }

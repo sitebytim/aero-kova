@@ -10,7 +10,7 @@ test("priced Peach routes sort cheapest to most expensive", () => {
 });
 
 test("watchlist countries carry no invented fare", () => {
-  for (const country of ["Cambodia", "Malaysia", "Indonesia · Java"]) {
+  for (const country of ["Cambodia", "Malaysia", "Indonesia · Java", "Mongolia", "Bhutan"]) {
     const route = PEACH_ROUTES.find((r) => r.country === country);
     assert.equal(route?.status, "watchlist");
     assert.equal(route?.fareYen, null);
