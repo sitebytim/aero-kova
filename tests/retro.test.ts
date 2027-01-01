@@ -80,6 +80,7 @@ test("weird facts database searchable, flagged, digital fonts", () => {
   assert.match(ww, /WeirdFacts/);
   assert.match(facts, /WEIRD FACTS DATABASE/);
   assert.match(facts, /Search weird facts/);
-  for (const s of ["Baader-Meinhof","Mandela Effect","Giggle Factor","Aetherius","MUFON","Torsion Field","Kozyrev","Emoto","PSEUDOSCIENCE"]) assert.ok(facts.includes(s), s);
+  assert.equal(facts.match(/verdict:"/g)?.length, 23);
+  for (const s of ["Baader-Meinhof","Mandela Effect","Giggle Factor","Aetherius","MUFON","Torsion Field","Kozyrev","Emoto","PSEUDOSCIENCE","Reducing Valve","Sheep-Goat","Backster","Jaytee","Animal Telepathy Claims"]) assert.ok(facts.includes(s), s);
   assert.ok(!/cursive|Chalkboard|Comic Neue/.test(wwcss));
 });
