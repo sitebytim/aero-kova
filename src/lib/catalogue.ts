@@ -1955,14 +1955,16 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     "name": "Sanlorenzo SX120",
     "category": "Yachts",
     "baubles": null,
-    "detail": "Yachts shelf: Sanlorenzo coasting fleet, Japanese luxury yachts and sailing yachts in the full Space; interiors + exterior on water, provisional baubles, licensed partners only.",
+    "detail": "Sanlorenzo crossover flagship, exterior on water, helm and saloon interior. Provisional baubles, licensed partners only, desk confirms exact vessel before exchange.",
     "specs": [
-      "Baubles-only public card",
-      "Desk confirms exact piece before exchange"
+      "LOA 36.58 m \u00b7 beam 8.00 m",
+      "10 guests \u00b7 6 crew \u00b7 max 24 kn",
+      "Crossover flagship \u00b7 beach club terraces",
+      "Baubles-only public card"
     ],
     "variants": [],
     "status": "held",
-    "images": [{"src": "/catalogue/sanlorenzo-sx120-1.webp", "alt": "Sanlorenzo SX120"}, {"src": "/catalogue/sanlorenzo-sx120-2.webp", "alt": "Sanlorenzo SX120 — interior"}],
+    "images": [{"src": "/catalogue/sanlorenzo-sx120-1.webp", "alt": "Sanlorenzo SX120"}, {"src": "/catalogue/sanlorenzo-sx120-2.webp", "alt": "Sanlorenzo SX120 — interior"}, {"src": "/catalogue/sanlorenzo-sx120-3.webp", "alt": "Sanlorenzo SX120 — stern exterior on water"}, {"src": "/catalogue/sanlorenzo-sx120-4.webp", "alt": "Sanlorenzo SX120 — cockpit helm"}, {"src": "/catalogue/sanlorenzo-sx120-5.webp", "alt": "Sanlorenzo SX120 — cabin saloon interior"}],
     "imageAlt": "Sanlorenzo SX120",
     "sortOrder": 90
   },
@@ -1971,14 +1973,16 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     "name": "Sanlorenzo SD132",
     "category": "Yachts",
     "baubles": null,
-    "detail": "Yachts shelf: Sanlorenzo coasting fleet, Japanese luxury yachts and sailing yachts in the full Space; interiors + exterior on water, provisional baubles, licensed partners only.",
+    "detail": "Sanlorenzo semi-displacement flagship, exterior, helm and interior. Provisional baubles, licensed partners only, desk confirms exact vessel before exchange.",
     "specs": [
-      "Baubles-only public card",
-      "Desk confirms exact piece before exchange"
+      "LOA 40.70 m \u00b7 beam 8.47 m",
+      "10 guests \u00b7 8 crew \u00b7 max 17 kn",
+      "Semi-displacement \u00b7 70 m\u00b2 beach area",
+      "Baubles-only public card"
     ],
     "variants": [],
     "status": "held",
-    "images": [{"src": "/catalogue/sanlorenzo-sd132-1.webp", "alt": "Sanlorenzo SD132"}, {"src": "/catalogue/sanlorenzo-sd132-2.webp", "alt": "Sanlorenzo SD132 — interior"}],
+    "images": [{"src": "/catalogue/sanlorenzo-sd132-1.webp", "alt": "Sanlorenzo SD132"}, {"src": "/catalogue/sanlorenzo-sd132-2.webp", "alt": "Sanlorenzo SD132 — interior"}, {"src": "/catalogue/sanlorenzo-sd132-3.webp", "alt": "Sanlorenzo SD132 — stern exterior on water"}, {"src": "/catalogue/sanlorenzo-sd132-4.webp", "alt": "Sanlorenzo SD132 — cockpit helm"}, {"src": "/catalogue/sanlorenzo-sd132-5.webp", "alt": "Sanlorenzo SD132 — cabin saloon interior"}],
     "imageAlt": "Sanlorenzo SD132",
     "sortOrder": 91
   },
@@ -1987,14 +1991,16 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     "name": "Sanlorenzo SL120A",
     "category": "Yachts",
     "baubles": null,
-    "detail": "Yachts shelf: Sanlorenzo coasting fleet, Japanese luxury yachts and sailing yachts in the full Space; interiors + exterior on water, provisional baubles, licensed partners only.",
+    "detail": "Sanlorenzo asymmetric superyacht, exterior, helm and saloon. Provisional baubles, licensed partners only, desk confirms exact vessel before exchange.",
     "specs": [
-      "Baubles-only public card",
-      "Desk confirms exact piece before exchange"
+      "LOA 36.92 m \u00b7 beam 7.60 m",
+      "10 guests \u00b7 5 cabins \u00b7 6 crew",
+      "Asymmetric widebody layout",
+      "Baubles-only public card"
     ],
     "variants": [],
     "status": "held",
-    "images": [{"src": "/catalogue/sanlorenzo-sl120a-1.webp", "alt": "Sanlorenzo SL120A"}, {"src": "/catalogue/sanlorenzo-sl120a-2.webp", "alt": "Sanlorenzo SL120A — interior"}],
+    "images": [{"src": "/catalogue/sanlorenzo-sl120a-1.webp", "alt": "Sanlorenzo SL120A"}, {"src": "/catalogue/sanlorenzo-sl120a-2.webp", "alt": "Sanlorenzo SL120A — interior"}, {"src": "/catalogue/sanlorenzo-sl120a-3.webp", "alt": "Sanlorenzo SL120A — stern exterior on water"}, {"src": "/catalogue/sanlorenzo-sl120a-4.webp", "alt": "Sanlorenzo SL120A — cockpit helm"}, {"src": "/catalogue/sanlorenzo-sl120a-5.webp", "alt": "Sanlorenzo SL120A — cabin saloon interior"}],
     "imageAlt": "Sanlorenzo SL120A",
     "sortOrder": 92
   },
@@ -2003,14 +2009,16 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     "name": "Sanlorenzo SP110",
     "category": "Yachts",
     "baubles": null,
-    "detail": "Yachts shelf: Sanlorenzo coasting fleet, Japanese luxury yachts and sailing yachts in the full Space; interiors + exterior on water, provisional baubles, licensed partners only.",
+    "detail": "Sanlorenzo sport coup\u00e9, stern exterior, helm and interior. Provisional baubles, licensed partners only, desk confirms exact vessel before exchange.",
     "specs": [
-      "Baubles-only public card",
-      "Desk confirms exact piece before exchange"
+      "LOA 33.04 m \u00b7 beam 8.20 m",
+      "Max 39 kn \u00b7 3 guest cabins",
+      "Sport coup\u00e9 \u00b7 triple MAN V12",
+      "Baubles-only public card"
     ],
     "variants": [],
     "status": "held",
-    "images": [{"src": "/catalogue/sanlorenzo-sp110-1.webp", "alt": "Sanlorenzo SP110"}, {"src": "/catalogue/sanlorenzo-sp110-2.webp", "alt": "Sanlorenzo SP110 — interior"}],
+    "images": [{"src": "/catalogue/sanlorenzo-sp110-1.webp", "alt": "Sanlorenzo SP110"}, {"src": "/catalogue/sanlorenzo-sp110-2.webp", "alt": "Sanlorenzo SP110 — interior"}, {"src": "/catalogue/sanlorenzo-sp110-3.webp", "alt": "Sanlorenzo SP110 — stern exterior on water"}, {"src": "/catalogue/sanlorenzo-sp110-4.webp", "alt": "Sanlorenzo SP110 — cockpit helm"}, {"src": "/catalogue/sanlorenzo-sp110-5.webp", "alt": "Sanlorenzo SP110 — cabin saloon interior"}],
     "imageAlt": "Sanlorenzo SP110",
     "sortOrder": 93
   },
@@ -2019,14 +2027,16 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     "name": "Toyota PONAM-35SV",
     "category": "Yachts",
     "baubles": 12000,
-    "detail": "Yachts shelf: Sanlorenzo coasting fleet, Japanese luxury yachts and sailing yachts in the full Space; interiors + exterior on water, provisional baubles, licensed partners only.",
+    "detail": "Toyota PONAM Japanese cruiser, exterior, helm and cabin. Provisional baubles, licensed partners only, desk confirms exact vessel before exchange.",
     "specs": [
-      "Baubles-only public card",
-      "Desk confirms exact piece before exchange"
+      "LOA 11.95 m \u00b7 beam 3.94 m",
+      "Twin 370 PS diesel \u00b7 12 persons",
+      "Aluminium hull \u00b7 fuel 850 L",
+      "Baubles-only public card"
     ],
     "variants": [],
     "status": "available",
-    "images": [{"src": "/catalogue/ponam-35sv-1.webp", "alt": "Toyota PONAM-35SV"}, {"src": "/catalogue/ponam-35sv-2.webp", "alt": "Toyota PONAM-35SV — interior"}],
+    "images": [{"src": "/catalogue/ponam-35sv-1.webp", "alt": "Toyota PONAM-35SV"}, {"src": "/catalogue/ponam-35sv-2.webp", "alt": "Toyota PONAM-35SV — interior"}, {"src": "/catalogue/ponam-35sv-3.webp", "alt": "Toyota PONAM-35SV — stern exterior on water"}, {"src": "/catalogue/ponam-35sv-4.webp", "alt": "Toyota PONAM-35SV — cockpit helm"}, {"src": "/catalogue/ponam-35sv-5.webp", "alt": "Toyota PONAM-35SV — cabin saloon interior"}],
     "imageAlt": "Toyota PONAM-35SV",
     "sortOrder": 94
   },
@@ -2035,14 +2045,16 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     "name": "Yamaha EXULT 43",
     "category": "Yachts",
     "baubles": 16431,
-    "detail": "Yachts shelf: Sanlorenzo coasting fleet, Japanese luxury yachts and sailing yachts in the full Space; interiors + exterior on water, provisional baubles, licensed partners only.",
+    "detail": "Yamaha EXULT 43 luxury cruiser, exterior on water, helm and interior. Provisional baubles, licensed partners only, desk confirms exact vessel before exchange.",
     "specs": [
-      "Baubles-only public card",
-      "Desk confirms exact piece before exchange"
+      "43 ft class Japanese luxury cruiser",
+      "Exterior, helm and saloon detail",
+      "Desk confirms specification",
+      "Baubles-only public card"
     ],
     "variants": [],
     "status": "available",
-    "images": [{"src": "/catalogue/exult-43-1.webp", "alt": "Yamaha EXULT 43"}, {"src": "/catalogue/exult-43-2.webp", "alt": "Yamaha EXULT 43 — interior"}],
+    "images": [{"src": "/catalogue/exult-43-1.webp", "alt": "Yamaha EXULT 43"}, {"src": "/catalogue/exult-43-2.webp", "alt": "Yamaha EXULT 43 — interior"}, {"src": "/catalogue/exult-43-3.webp", "alt": "Yamaha EXULT 43 — stern exterior on water"}, {"src": "/catalogue/exult-43-4.webp", "alt": "Yamaha EXULT 43 — cockpit helm"}, {"src": "/catalogue/exult-43-5.webp", "alt": "Yamaha EXULT 43 — cabin saloon interior"}],
     "imageAlt": "Yamaha EXULT 43",
     "sortOrder": 95
   },
@@ -2051,14 +2063,16 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     "name": "PONAM-31Ⅱ",
     "category": "Yachts",
     "baubles": null,
-    "detail": "Yachts shelf: Sanlorenzo coasting fleet, Japanese luxury yachts and sailing yachts in the full Space; interiors + exterior on water, provisional baubles, licensed partners only.",
+    "detail": "PONAM sports utility cruiser, exterior, flybridge helm and cabin. Provisional baubles, licensed partners only, desk confirms exact vessel before exchange.",
     "specs": [
-      "Baubles-only public card",
-      "Desk confirms exact piece before exchange"
+      "LOA 10.57 m \u00b7 beam 3.20 m",
+      "Twin 260 PS diesel \u00b7 12 persons",
+      "Aluminium hull \u00b7 fuel 620 L",
+      "Baubles-only public card"
     ],
     "variants": [],
     "status": "held",
-    "images": [{"src": "/catalogue/ponam-31ii-1.webp", "alt": "PONAM-31Ⅱ"}, {"src": "/catalogue/ponam-31ii-2.webp", "alt": "PONAM-31Ⅱ — interior"}],
+    "images": [{"src": "/catalogue/ponam-31ii-1.webp", "alt": "PONAM-31Ⅱ"}, {"src": "/catalogue/ponam-31ii-2.webp", "alt": "PONAM-31Ⅱ — interior"}, {"src": "/catalogue/ponam-31ii-3.webp", "alt": "PONAM-31Ⅱ — stern exterior on water"}, {"src": "/catalogue/ponam-31ii-4.webp", "alt": "PONAM-31Ⅱ — cockpit helm"}, {"src": "/catalogue/ponam-31ii-5.webp", "alt": "PONAM-31Ⅱ — cabin saloon interior"}],
     "imageAlt": "PONAM-31Ⅱ",
     "sortOrder": 96
   },
@@ -2085,14 +2099,16 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     "name": "Yamaha DFR-36FB",
     "category": "Yachts",
     "baubles": null,
-    "detail": "Yachts shelf: Sanlorenzo coasting fleet, Japanese luxury yachts and sailing yachts in the full Space; interiors + exterior on water, provisional baubles, licensed partners only.",
+    "detail": "Yamaha DFR-36FB flybridge cruiser, stern, helm and cabin. Provisional baubles, licensed partners only, desk confirms exact vessel before exchange.",
     "specs": [
-      "Baubles-only public card",
-      "Desk confirms exact piece before exchange"
+      "LOA 11.07 m \u00b7 beam 3.20 m",
+      "Flybridge fishing cruiser",
+      "Desk confirms specification",
+      "Baubles-only public card"
     ],
     "variants": [],
     "status": "held",
-    "images": [{"src": "/catalogue/yamaha-dfr36fb-1.webp", "alt": "Yamaha DFR-36FB"}, {"src": "/catalogue/yamaha-dfr36fb-2.webp", "alt": "Yamaha DFR-36FB — interior"}],
+    "images": [{"src": "/catalogue/yamaha-dfr36fb-1.webp", "alt": "Yamaha DFR-36FB"}, {"src": "/catalogue/yamaha-dfr36fb-2.webp", "alt": "Yamaha DFR-36FB — interior"}, {"src": "/catalogue/yamaha-dfr36fb-3.webp", "alt": "Yamaha DFR-36FB — stern exterior on water"}, {"src": "/catalogue/yamaha-dfr36fb-4.webp", "alt": "Yamaha DFR-36FB — cockpit helm"}, {"src": "/catalogue/yamaha-dfr36fb-5.webp", "alt": "Yamaha DFR-36FB — cabin saloon interior"}],
     "imageAlt": "Yamaha DFR-36FB",
     "sortOrder": 98
   },
@@ -2101,14 +2117,16 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     "name": "Yanmar EX38.FB",
     "category": "Yachts",
     "baubles": null,
-    "detail": "Yachts shelf: Sanlorenzo coasting fleet, Japanese luxury yachts and sailing yachts in the full Space; interiors + exterior on water, provisional baubles, licensed partners only.",
+    "detail": "Yanmar EX38.FB flybridge cruiser, exterior, helm and saloon. Provisional baubles, licensed partners only, desk confirms exact vessel before exchange.",
     "specs": [
-      "Baubles-only public card",
-      "Desk confirms exact piece before exchange"
+      "LOA 12.39 m \u00b7 beam 3.40 m",
+      "Fuel 800 L \u00b7 flybridge",
+      "Desk confirms specification",
+      "Baubles-only public card"
     ],
     "variants": [],
     "status": "held",
-    "images": [{"src": "/catalogue/yanmar-ex38fb-1.webp", "alt": "Yanmar EX38.FB"}, {"src": "/catalogue/yanmar-ex38fb-2.webp", "alt": "Yanmar EX38.FB — interior"}],
+    "images": [{"src": "/catalogue/yanmar-ex38fb-1.webp", "alt": "Yanmar EX38.FB"}, {"src": "/catalogue/yanmar-ex38fb-2.webp", "alt": "Yanmar EX38.FB — interior"}, {"src": "/catalogue/yanmar-ex38fb-3.webp", "alt": "Yanmar EX38.FB — stern exterior on water"}, {"src": "/catalogue/yanmar-ex38fb-4.webp", "alt": "Yanmar EX38.FB — cockpit helm"}, {"src": "/catalogue/yanmar-ex38fb-5.webp", "alt": "Yanmar EX38.FB — cabin saloon interior"}],
     "imageAlt": "Yanmar EX38.FB",
     "sortOrder": 99
   },
@@ -2117,14 +2135,16 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     "name": "Okazaki 40 Deck Saloon",
     "category": "Yachts",
     "baubles": null,
-    "detail": "Yachts shelf: Sanlorenzo coasting fleet, Japanese luxury yachts and sailing yachts in the full Space; interiors + exterior on water, provisional baubles, licensed partners only.",
+    "detail": "Okazaki 40 Deck Saloon trawler yacht, exterior, helm and saloon. Baubles to confirm, licensed partners only, desk confirms exact vessel before exchange.",
     "specs": [
-      "Baubles-only public card",
-      "Desk confirms exact piece before exchange"
+      "40 ft class deck saloon",
+      "Japanese trawler yacht",
+      "Baubles to confirm",
+      "Baubles-only public card"
     ],
     "variants": [],
     "status": "held",
-    "images": [{"src": "/catalogue/okazaki-40-1.webp", "alt": "Okazaki 40 Deck Saloon"}, {"src": "/catalogue/okazaki-40-2.webp", "alt": "Okazaki 40 Deck Saloon — interior"}],
+    "images": [{"src": "/catalogue/okazaki-40-1.webp", "alt": "Okazaki 40 Deck Saloon"}, {"src": "/catalogue/okazaki-40-2.webp", "alt": "Okazaki 40 Deck Saloon — interior"}, {"src": "/catalogue/okazaki-40-3.webp", "alt": "Okazaki 40 Deck Saloon — stern exterior on water"}, {"src": "/catalogue/okazaki-40-4.webp", "alt": "Okazaki 40 Deck Saloon — cockpit helm"}, {"src": "/catalogue/okazaki-40-5.webp", "alt": "Okazaki 40 Deck Saloon — cabin saloon interior"}],
     "imageAlt": "Okazaki 40 Deck Saloon",
     "sortOrder": 100
   },
@@ -2133,14 +2153,16 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     "name": "Libeccio 26",
     "category": "Yachts",
     "baubles": null,
-    "detail": "Yachts shelf: Sanlorenzo coasting fleet, Japanese luxury yachts and sailing yachts in the full Space; interiors + exterior on water, provisional baubles, licensed partners only.",
+    "detail": "Libeccio 26 Italian motor yacht, stern, cockpit helm and cabin. Provisional baubles, licensed partners only, desk confirms exact vessel before exchange.",
     "specs": [
-      "Baubles-only public card",
-      "Desk confirms exact piece before exchange"
+      "26 ft class motor yacht",
+      "4 berths \u00b7 fuel 450 L \u00b7 water 200 L",
+      "Max about 32 kn",
+      "Baubles-only public card"
     ],
     "variants": [],
     "status": "held",
-    "images": [{"src": "/catalogue/libeccio-26-1.webp", "alt": "Libeccio 26"}, {"src": "/catalogue/libeccio-26-2.webp", "alt": "Libeccio 26 — interior"}],
+    "images": [{"src": "/catalogue/libeccio-26-1.webp", "alt": "Libeccio 26"}, {"src": "/catalogue/libeccio-26-2.webp", "alt": "Libeccio 26 — interior"}, {"src": "/catalogue/libeccio-26-3.webp", "alt": "Libeccio 26 — stern exterior on water"}, {"src": "/catalogue/libeccio-26-4.webp", "alt": "Libeccio 26 — cockpit helm"}, {"src": "/catalogue/libeccio-26-5.webp", "alt": "Libeccio 26 — cabin saloon interior"}],
     "imageAlt": "Libeccio 26",
     "sortOrder": 101
   },
@@ -2149,14 +2171,16 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     "name": "Jeanneau Sun Odyssey 380",
     "category": "Yachts",
     "baubles": null,
-    "detail": "Yachts shelf: Sanlorenzo coasting fleet, Japanese luxury yachts and sailing yachts in the full Space; interiors + exterior on water, provisional baubles, licensed partners only.",
+    "detail": "Jeanneau Sun Odyssey 380 sailing yacht, stern, twin helm cockpit and saloon. Provisional baubles, licensed partners only, desk confirms exact vessel before exchange.",
     "specs": [
-      "Baubles-only public card",
-      "Desk confirms exact piece before exchange"
+      "LOA 11.75 m \u00b7 beam 3.76 m",
+      "2\u20133 cabins \u00b7 CE A8",
+      "Sailing monohull",
+      "Baubles-only public card"
     ],
     "variants": [],
     "status": "held",
-    "images": [{"src": "/catalogue/jeanneau-sun-odyssey-380-1.webp", "alt": "Jeanneau Sun Odyssey 380"}, {"src": "/catalogue/jeanneau-sun-odyssey-380-2.webp", "alt": "Jeanneau Sun Odyssey 380 — interior"}],
+    "images": [{"src": "/catalogue/jeanneau-sun-odyssey-380-1.webp", "alt": "Jeanneau Sun Odyssey 380"}, {"src": "/catalogue/jeanneau-sun-odyssey-380-2.webp", "alt": "Jeanneau Sun Odyssey 380 — interior"}, {"src": "/catalogue/jeanneau-sun-odyssey-380-3.webp", "alt": "Jeanneau Sun Odyssey 380 — stern exterior on water"}, {"src": "/catalogue/jeanneau-sun-odyssey-380-4.webp", "alt": "Jeanneau Sun Odyssey 380 — cockpit helm"}, {"src": "/catalogue/jeanneau-sun-odyssey-380-5.webp", "alt": "Jeanneau Sun Odyssey 380 — cabin saloon interior"}],
     "imageAlt": "Jeanneau Sun Odyssey 380",
     "sortOrder": 102
   },
@@ -2165,14 +2189,16 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     "name": "Beneteau Oceanis 42",
     "category": "Yachts",
     "baubles": null,
-    "detail": "Yachts shelf: Sanlorenzo coasting fleet, Japanese luxury yachts and sailing yachts in the full Space; interiors + exterior on water, provisional baubles, licensed partners only.",
+    "detail": "Beneteau Oceanis 42 sailing yacht, stern, cockpit helm and saloon. Provisional baubles, licensed partners only, desk confirms exact vessel before exchange.",
     "specs": [
-      "Baubles-only public card",
-      "Desk confirms exact piece before exchange"
+      "LOA 12.86 m \u00b7 beam 4.23 m",
+      "2\u20134 cabins \u00b7 CE Category A",
+      "Sailing monohull \u00b7 water 235 L",
+      "Baubles-only public card"
     ],
     "variants": [],
     "status": "held",
-    "images": [{"src": "/catalogue/beneteau-oceanis-42-1.webp", "alt": "Beneteau Oceanis 42"}, {"src": "/catalogue/beneteau-oceanis-42-2.webp", "alt": "Beneteau Oceanis 42 — interior"}],
+    "images": [{"src": "/catalogue/beneteau-oceanis-42-1.webp", "alt": "Beneteau Oceanis 42"}, {"src": "/catalogue/beneteau-oceanis-42-2.webp", "alt": "Beneteau Oceanis 42 — interior"}, {"src": "/catalogue/beneteau-oceanis-42-3.webp", "alt": "Beneteau Oceanis 42 — stern exterior on water"}, {"src": "/catalogue/beneteau-oceanis-42-4.webp", "alt": "Beneteau Oceanis 42 — cockpit helm"}, {"src": "/catalogue/beneteau-oceanis-42-5.webp", "alt": "Beneteau Oceanis 42 — cabin saloon interior"}],
     "imageAlt": "Beneteau Oceanis 42",
     "sortOrder": 103
   },
@@ -2181,14 +2207,16 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     "name": "Lagoon 42 Millenium",
     "category": "Yachts",
     "baubles": null,
-    "detail": "Yachts shelf: Sanlorenzo coasting fleet, Japanese luxury yachts and sailing yachts in the full Space; interiors + exterior on water, provisional baubles, licensed partners only.",
+    "detail": "Lagoon 42 Millenium catamaran, stern, helm and saloon interior. Provisional baubles, licensed partners only, desk confirms exact vessel before exchange.",
     "specs": [
-      "Baubles-only public card",
-      "Desk confirms exact piece before exchange"
+      "LOA 13.22 m \u00b7 beam 7.68 m",
+      "Berths 6\u201312 \u00b7 3\u20134 cabins",
+      "Sailing catamaran \u00b7 draft 1.26 m",
+      "Baubles-only public card"
     ],
     "variants": [],
     "status": "held",
-    "images": [{"src": "/catalogue/lagoon-42-1.webp", "alt": "Lagoon 42 Millenium"}, {"src": "/catalogue/lagoon-42-2.webp", "alt": "Lagoon 42 Millenium — interior"}],
+    "images": [{"src": "/catalogue/lagoon-42-1.webp", "alt": "Lagoon 42 Millenium"}, {"src": "/catalogue/lagoon-42-2.webp", "alt": "Lagoon 42 Millenium — interior"}, {"src": "/catalogue/lagoon-42-3.webp", "alt": "Lagoon 42 Millenium — stern exterior on water"}, {"src": "/catalogue/lagoon-42-4.webp", "alt": "Lagoon 42 Millenium — cockpit helm"}, {"src": "/catalogue/lagoon-42-5.webp", "alt": "Lagoon 42 Millenium — cabin saloon interior"}],
     "imageAlt": "Lagoon 42 Millenium",
     "sortOrder": 104
   },
