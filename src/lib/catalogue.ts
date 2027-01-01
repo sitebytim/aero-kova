@@ -1922,14 +1922,15 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     "name": "Onitsuka Tiger MEXICO 66",
     "category": "Men's Most Requested",
     "baubles": 2,
-    "detail": "Baubles-only in the public catalogue; details after tapping in the full Space.",
+    "detail": "Modelled by our doll until actual models are recruited. Baubles-only in the public catalogue.",
     "specs": [
       "Baubles-only public card",
-      "Desk confirms exact piece before exchange"
+      "Desk confirms exact piece before exchange",
+      "Doll modelling until actual models are recruited"
     ],
     "variants": [],
     "status": "available",
-    "images": [{"src": "/catalogue/onitsuka-mexico-66-1.webp", "alt": "Onitsuka Tiger MEXICO 66"}],
+    "images": [{"src": "/catalogue/onitsuka-mexico-66-1.webp", "alt": "Onitsuka Tiger MEXICO 66"}, {"src": "/catalogue/onitsuka-mexico-66-doll.webp", "alt": "Ginger afro crown doll modelling Tiger sneakers"}],
     "imageAlt": "Onitsuka Tiger MEXICO 66",
     "sortOrder": 88
   },
