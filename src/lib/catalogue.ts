@@ -2268,7 +2268,11 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
       {"src": "/catalogue/e-palette-2.webp", "alt": "Toyota e-Palette autonomous shuttle exterior"},
       {"src": "/catalogue/e-palette-3.webp", "alt": "Toyota e-Palette side doors open with boarding ramp and seats"},
       {"src": "/catalogue/e-palette-4.webp", "alt": "Toyota e-Palette multi-use concepts: e-commerce, fab lab, pizza, logistics"},
-      {"src": "/catalogue/e-palette-5.webp", "alt": "Toyota e-Palette concept display vehicle"}
+      {"src": "/catalogue/e-palette-5.webp", "alt": "Toyota e-Palette concept display vehicle",
+      {"src": "/catalogue/e-palette-6.webp", "alt": "Toyota e-Palette driver cockpit with yoke steering and displays"},
+      {"src": "/catalogue/e-palette-7.webp", "alt": "Toyota e-Palette digital signage front and roof displays"},
+      {"src": "/catalogue/e-palette-8.webp", "alt": "Toyota e-Palette charging ports, normal and rapid charging"},
+      {"src": "/catalogue/e-palette-9.webp", "alt": "Toyota e-Palette interior route display screen"}
     ],
     "imageAlt": "Toyota e-Palette white electric shuttle, front three-quarter view",
     "sortOrder": 104
