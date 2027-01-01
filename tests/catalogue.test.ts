@@ -73,7 +73,7 @@ test("public seed contains no yen, supplier, product-code or admin fields", () =
 
 test("every catalogue image reference has a materializable asset bundle", () => {
   const refs = new Set(CATALOGUE_SEED.flatMap((item) => item.images.map((image) => image.src)));
-  assert.equal(refs.size, 159);
+  assert.equal(refs.size, 162);
   assert.equal(CATALOGUE_SEED.every((item) => item.images.length > 0), true, "every card has an image");
   for (const ref of refs) {
     assert.match(ref, /^\/catalogue\/[a-z0-9-]+\.webp$/);
@@ -89,6 +89,8 @@ test("every catalogue image reference has a materializable asset bundle", () => 
   assert.equal(bySlug.get("snow-luna-ring")?.images.length, 9);
   assert.equal(bySlug.get("snaptravel-kit-pro-2")?.images.length, 4);
   assert.equal(bySlug.get("onitsuka-mexico-66")?.images.length, 2);
+  assert.equal(bySlug.get("yamaha-sr330")?.images.length, 5);
+  assert.equal(bySlug.get("yamaha-sr330")?.baubles, 6142);
   assert.equal(bySlug.get("apple-studio-display")?.category, "Tech");
   assert.deepEqual(bySlug.get("apple-studio-display")?.variants.map((v) => v.baubles), [27, 27, 32, 32, 34, 39]);
   assert.equal(bySlug.get("apple-studio-display-xdr")?.category, "Tech");

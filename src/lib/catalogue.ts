@@ -2066,15 +2066,17 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     "slug": "yamaha-sr330",
     "name": "Yamaha SR330",
     "category": "Yachts",
-    "baubles": null,
-    "detail": "Yachts shelf: Sanlorenzo coasting fleet, Japanese luxury yachts and sailing yachts in the full Space; interiors + exterior on water, provisional baubles, licensed partners only.",
+    "baubles": 6142,
+    "detail": "Japanese sport cruiser, exterior on water, cockpit helm and cabin interior. Provisional baubles, licensed partners only, desk confirms exact vessel and specification before exchange.",
     "specs": [
-      "Baubles-only public card",
-      "Desk confirms exact piece before exchange"
+      "LOA 10.21 m · beam 3.09 m",
+      "Twin 300 hp outboards · 15 persons",
+      "Fuel 600 L · fresh water 100 L",
+      "Baubles-only public card"
     ],
     "variants": [],
-    "status": "held",
-    "images": [{"src": "/catalogue/yamaha-sr330-1.webp", "alt": "Yamaha SR330"}, {"src": "/catalogue/yamaha-sr330-2.webp", "alt": "Yamaha SR330 — interior"}],
+    "status": "available",
+    "images": [{"src": "/catalogue/yamaha-sr330-1.webp", "alt": "Yamaha SR330 exterior on water"}, {"src": "/catalogue/yamaha-sr330-2.webp", "alt": "Yamaha SR330 — interior"}, {"src": "/catalogue/yamaha-sr330-3.webp", "alt": "Yamaha SR330 — stern exterior and twin outboards"}, {"src": "/catalogue/yamaha-sr330-4.webp", "alt": "Yamaha SR330 — cockpit helm"}, {"src": "/catalogue/yamaha-sr330-5.webp", "alt": "Yamaha SR330 — cabin saloon"}],
     "imageAlt": "Yamaha SR330",
     "sortOrder": 97
   },
