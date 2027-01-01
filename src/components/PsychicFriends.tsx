@@ -1,20 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 
 /* Psychic Friends Dispatch (Allen, 2027-01-01) — rabbit hole inside
    Sector-09. Adapted from Allen's supplied 1990s hub: bookshop, podcast
    hub, readings desk and event boards, cross-linked. Honest static
    preview: bag, RSVPs, booking requests and event submissions live in
    this browser session only; no orders, bookings or listings are taken
-   until the desk opens them with the March live stack. Prices are
+   until the desk opens them with the March live stack. Podcast episodes
+   are real short dispatch cuts (about a minute each) with working audio;
+   full-length episodes arrive with the March live stack. Prices are
    provisional lux (1 lux = ¥100), desk confirms. Readings are for
    entertainment and reflection only — never medical, legal or
    financial advice. Counts are real: subscribers 00. */
 
 type Book = { id: string; title: string; author: string; category: string; format: string; lux: number; episodeId: string; episodeNum: string; coverBg: string; glyph: string };
-type Episode = { id: string; num: string; title: string; date: string; duration: string; durationSec: number; tags: string[]; summary: string; timestamps: string[]; transcript: string; bookIds: string[] };
+type Episode = { id: string; num: string; title: string; date: string; duration: string; durationSec: number; audio: string; tags: string[]; summary: string; timestamps: string[]; transcript: string; bookIds: string[] };
 type Reader = { id: string; name: string; lane: "live" | "async"; specialty: string; length: string; turnaround: string; lux: number; boundaries: string; bio: string };
 type PEvent = { id: string; title: string; dates: string; location: string; org: string; type: string; status: string; official: boolean };
 
@@ -28,10 +30,10 @@ const BOOKS: Book[] = [
 ];
 
 const EPISODES: Episode[] = [
-  { id: "ep14", num: "14", title: "Kozyrev's Mirrors & Telepathic Armor", date: "1994-10-31", duration: "42:18", durationSec: 2538, tags: ["Remote Viewing", "Zine Companion"], summary: "We unpack Siberian aluminum cylinder experiments, Aldous Huxley's \"reducing valve\" theory, and why skepticism might be an evolutionary firewall against telepathic overload.", timestamps: ["00:00 Intro & Zine Dispatch", "08:40 The Reducing Valve Concept", "19:15 Kozyrev's Mirrors in Siberia", "34:10 Listener Q&A"], transcript: "\"If the conscious mind is really a filter designed for survival, then laughing off remote viewing might not be ignorance—it might be armor...\"", bookIds: ["b1"] },
-  { id: "ep13", num: "13", title: "The Giggle Factor & Soviet Cranes", date: "1994-10-14", duration: "38:05", durationSec: 2285, tags: ["Remote Viewing"], summary: "Inside the Stargate Project: how Pat Price described a giant crane at Semipalatinsk, and why intelligence officers joked about being \"found dead next to a psychic.\"", timestamps: ["00:00 Cold Open", "06:20 Operation Semipalatinsk (1974)", "22:00 MUFON Volunteer Training", "33:45 Wrap-Up"], transcript: "\"Even the people signing the checks for remote viewing sessions had a nickname for the embarrassment it caused in Pentagon briefings...\"", bookIds: ["b2", "b6"] },
-  { id: "ep12", num: "12", title: "Polygraphed Plants & Jaytee the Dog", date: "1994-09-29", duration: "45:50", durationSec: 2750, tags: ["Biology & Psi"], summary: "Do plants feel thoughts? We revisit Cleve Backster's 1966 houseplant polygraph test alongside Rupert Sheldrake's videotaped dog anticipation trials.", timestamps: ["00:00 Welcome", "09:10 Cleve Backster & The Dracaena", "24:30 Electroreception in Sharks", "38:00 Jaytee Experiments"], transcript: "\"Nature already runs invisible channels—infrasound, magnetic fields, airborne plant alarms. Where does biology end and psi begin?\"", bookIds: ["b4"] },
-  { id: "ep11", num: "11", title: "Prayer Batteries & Retro Tarot", date: "1994-09-12", duration: "36:40", durationSec: 2200, tags: ["Alien Cults", "Zine Companion"], summary: "From the Aetherius Society's red robes and blue lights to printing our very own 1990s-inspired Tarot deck for Issue #07.", timestamps: ["00:00 Intro", "07:55 Operation Prayer Power", "18:20 Raëlism & 2002 Claims", "29:00 Designing the Deck"], transcript: "\"In 1954 a London cab driver claimed contact with Master Aetherius—and built a surprisingly organized movement around storing spiritual energy...\"", bookIds: ["b3", "b5"] },
+  { id: "ep14", num: "14", title: "Kozyrev's Mirrors & Telepathic Armor", date: "1994-10-31", duration: "1:23", audio: "/audio/psychic-friends/ep14.mp3", durationSec: 83, tags: ["Remote Viewing", "Zine Companion"], summary: "We unpack Siberian aluminum cylinder experiments, Aldous Huxley's \"reducing valve\" theory, and why skepticism might be an evolutionary firewall against telepathic overload.", timestamps: ["00:00 Intro & Zine Dispatch", "08:40 The Reducing Valve Concept", "19:15 Kozyrev's Mirrors in Siberia", "34:10 Listener Q&A"], transcript: "\"If the conscious mind is really a filter designed for survival, then laughing off remote viewing might not be ignorance—it might be armor...\"", bookIds: ["b1"] },
+  { id: "ep13", num: "13", title: "The Giggle Factor & Soviet Cranes", date: "1994-10-14", duration: "1:03", audio: "/audio/psychic-friends/ep13.mp3", durationSec: 63, tags: ["Remote Viewing"], summary: "Inside the Stargate Project: how Pat Price described a giant crane at Semipalatinsk, and why intelligence officers joked about being \"found dead next to a psychic.\"", timestamps: ["00:00 Cold Open", "06:20 Operation Semipalatinsk (1974)", "22:00 MUFON Volunteer Training", "33:45 Wrap-Up"], transcript: "\"Even the people signing the checks for remote viewing sessions had a nickname for the embarrassment it caused in Pentagon briefings...\"", bookIds: ["b2", "b6"] },
+  { id: "ep12", num: "12", title: "Polygraphed Plants & Jaytee the Dog", date: "1994-09-29", duration: "1:06", audio: "/audio/psychic-friends/ep12.mp3", durationSec: 66, tags: ["Biology & Psi"], summary: "Do plants feel thoughts? We revisit Cleve Backster's 1966 houseplant polygraph test alongside Rupert Sheldrake's videotaped dog anticipation trials.", timestamps: ["00:00 Welcome", "09:10 Cleve Backster & The Dracaena", "24:30 Electroreception in Sharks", "38:00 Jaytee Experiments"], transcript: "\"Nature already runs invisible channels—infrasound, magnetic fields, airborne plant alarms. Where does biology end and psi begin?\"", bookIds: ["b4"] },
+  { id: "ep11", num: "11", title: "Prayer Batteries & Retro Tarot", date: "1994-09-12", duration: "1:00", audio: "/audio/psychic-friends/ep11.mp3", durationSec: 60, tags: ["Alien Cults", "Zine Companion"], summary: "From the Aetherius Society's red robes and blue lights to printing our very own 1990s-inspired Tarot deck for Issue #07.", timestamps: ["00:00 Intro", "07:55 Operation Prayer Power", "18:20 Raëlism & 2002 Claims", "29:00 Designing the Deck"], transcript: "\"In 1954 a London cab driver claimed contact with Master Aetherius—and built a surprisingly organized movement around storing spiritual energy...\"", bookIds: ["b3", "b5"] },
 ];
 
 const READERS: Reader[] = [
@@ -108,11 +110,20 @@ export default function PsychicFriends() {
   const [activeEp, setActiveEp] = useState<Episode>(EPISODES[0]);
   const [playing, setPlaying] = useState(false);
   const [playSec, setPlaySec] = useState(0);
-  useEffect(() => {
-    if (!playing) return;
-    const t = setInterval(() => setPlaySec((s) => (s + 1 >= activeEp.durationSec ? 0 : s + 1)), 1000);
-    return () => clearInterval(t);
-  }, [playing, activeEp]);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const basePath = (process.env.NEXT_PUBLIC_STATIC_BASE_PATH || "").replace(/\/+$/, "");
+  const togglePlay = () => {
+    const a = audioRef.current; if (!a) return;
+    if (a.paused) { void a.play(); } else { a.pause(); }
+  };
+  const loadEpisode = (ep: Episode, autoplay: boolean) => {
+    setActiveEp(ep); setPlaySec(0);
+    requestAnimationFrame(() => {
+      const a = audioRef.current; if (!a) return;
+      a.load();
+      if (autoplay) void a.play();
+    });
+  };
   const jumpToEpisode = (epId: string) => {
     setTab("podcast"); setEpTag("All"); setOpenEp(epId);
     setTimeout(() => document.getElementById(`pf-ep-${epId}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 120);
@@ -205,7 +216,7 @@ export default function PsychicFriends() {
             <div className="pf-module-head pf-head-magenta">
               <div><h2 className="pf-h2 pf-glow-magenta">🎙️ PODCAST HUB</h2>
                 <p>Audio dispatches, timestamps, transcripts &amp; direct bookshop shelves.
-                  Preview player — audio arrives with the March live stack.</p></div>
+                  Short dispatch cuts play right here — full-length episodes arrive with the March live stack.</p></div>
               <span className="pf-badge pf-badge-lime pf-blink">LIVE!</span>
             </div>
             <div className="pf-player pf-inset">
@@ -218,11 +229,16 @@ export default function PsychicFriends() {
                 <h3>{activeEp.title}</h3>
                 <div className="pf-player-controls">
                   <button type="button" className={`pf-btn ${playing ? "pf-btn-gold" : "pf-btn-lime"}`}
-                    onClick={() => setPlaying((p) => !p)}>{playing ? "❚❚ PAUSE" : "▶ PLAY"}</button>
+                    onClick={togglePlay}>{playing ? "❚❚ PAUSE" : "▶ PLAY"}</button>
+                  <audio ref={audioRef} src={`${basePath}${activeEp.audio}`} preload="metadata"
+                    onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
+                    onEnded={() => { setPlaying(false); setPlaySec(0); }}
+                    onTimeUpdate={(e) => setPlaySec(Math.floor(e.currentTarget.currentTime))} />
                   <div className="pf-scrub">
                     <input type="range" min={0} max={100} aria-label="Episode position (preview)"
                       value={Math.floor((playSec / activeEp.durationSec) * 100)}
-                      onChange={(e) => setPlaySec(Math.floor((Number(e.target.value) / 100) * activeEp.durationSec))} />
+                      onChange={(e) => { const sec = Math.floor((Number(e.target.value) / 100) * activeEp.durationSec);
+                        setPlaySec(sec); if (audioRef.current) audioRef.current.currentTime = sec; }} />
                     <div className="pf-times"><span>{fmt(playSec)}</span><span>{activeEp.duration}</span></div>
                   </div>
                 </div>
@@ -252,7 +268,7 @@ export default function PsychicFriends() {
                     </div>
                     <div className="pf-ep-actions">
                       <button type="button" className="pf-btn pf-btn-lime"
-                        onClick={() => { setActiveEp(ep); setPlaySec(0); setPlaying(true); showToast(`Now previewing Ep. ${ep.num}!`); }}>▶ LOAD</button>
+                        onClick={() => { loadEpisode(ep, true); showToast(`Now playing Ep. ${ep.num}!`); }}>▶ PLAY</button>
                       <button type="button" className="pf-btn pf-btn-ghost-magenta" aria-expanded={openEp === ep.id}
                         onClick={() => setOpenEp(openEp === ep.id ? null : ep.id)}>{openEp === ep.id ? "▲ HIDE" : "▼ NOTES"}</button>
                     </div>
@@ -261,7 +277,7 @@ export default function PsychicFriends() {
                     <div className="pf-ep-details">
                       <p>{ep.summary}</p>
                       <div className="pf-grid pf-grid-2">
-                        <div className="pf-note-box pf-note-cyan"><h4>TIMESTAMPS</h4>
+                        <div className="pf-note-box pf-note-cyan"><h4>FULL-EPISODE CHAPTERS</h4>
                           <ul>{ep.timestamps.map((ts) => <li key={ts}>• {ts}</li>)}</ul></div>
                         <div className="pf-note-box pf-note-gold"><h4>TRANSCRIPT EXCERPT</h4>
                           <p className="pf-transcript">{ep.transcript}</p></div>

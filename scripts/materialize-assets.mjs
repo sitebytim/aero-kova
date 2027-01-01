@@ -9,14 +9,14 @@ import { fileURLToPath } from "node:url";
  * Generated WebP files are gitignored; the .b64 bundles are the repo source.
  */
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const groups = ["catalogue", "concepts", "recipes"];
+const groups = ["catalogue", "concepts", "recipes", "audio/psychic-friends"];
 let total = 0;
 
 for (const group of groups) {
   const sourceDir = path.join(root, "assets", group);
   const targetDir = path.join(root, "public", group);
   await mkdir(targetDir, { recursive: true });
-  const entries = (await readdir(sourceDir)).filter((name) => name.endsWith(".webp.b64")).sort();
+  const entries = (await readdir(sourceDir)).filter((name) => name.endsWith(".webp.b64") || name.endsWith(".mp3.b64")).sort();
   for (const entry of entries) {
     const encoded = await readFile(path.join(sourceDir, entry), "utf8");
     const bytes = Buffer.from(encoded.replace(/\s+/g, ""), "base64");
@@ -24,6 +24,6 @@ for (const group of groups) {
     await writeFile(target, bytes);
   }
   total += entries.length;
-  console.log(`Materialized ${entries.length} ${group} images into public/${group}.`);
+  console.log(`Materialized ${entries.length} ${group} assets into public/${group}.`);
 }
-console.log(`Materialized ${total} images total.`);
+console.log(`Materialized ${total} assets total.`);

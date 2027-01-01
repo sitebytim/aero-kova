@@ -103,6 +103,9 @@ test("psychic friends dispatch rabbit hole inside sector-09", () => {
   assert.match(comp, /entertainment and reflection only/); // readings boundary
   assert.match(comp, /not medical, legal, or financial advice/);
   assert.match(comp, /this browser/); // bag/RSVP/booking preview honesty
+  assert.equal(comp.match(/\/audio\/psychic-friends\/ep\d+\.mp3/g)?.length, 4); // real episode audio
+  assert.match(comp, /<audio/); assert.match(comp, /Short dispatch cuts play right here/);
+  for (const ep of ["ep11","ep12","ep13","ep14"]) assert.ok(existsSync(`assets/audio/psychic-friends/${ep}.mp3.b64`), ep);
   assert.ok(!/\$\d/.test(comp), "provisional lux, no dollar prices");
   assert.match(css, /Press Start 2P/); assert.match(css, /VT323/); assert.match(css, /Courier New/);
   assert.ok(!/Tahoma|Times New Roman|Quicksand|Comfortaa|Chalkboard|Comic Neue|Arial Black|Space Mono|cursive/i.test(css),

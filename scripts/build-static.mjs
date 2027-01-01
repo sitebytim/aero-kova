@@ -64,6 +64,7 @@ await cp(path.join(root, ".next", "static"), path.join(out, "_next", "static"), 
 await cp(path.join(root, "public", "catalogue"), path.join(out, "catalogue"), { recursive: true });
 await cp(path.join(root, "public", "concepts"), path.join(out, "concepts"), { recursive: true });
 await cp(path.join(root, "public", "recipes"), path.join(out, "recipes"), { recursive: true });
+await cp(path.join(root, "public", "audio"), path.join(out, "audio"), { recursive: true });
 for (const f of ["peach-feed.xml", "peach-feed.xsl"]) { try { await cp(path.join(root, "public", f), path.join(out, f)); } catch {} }
 await writeFile(path.join(out, ".nojekyll"), "");
 await writeFile(path.join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
