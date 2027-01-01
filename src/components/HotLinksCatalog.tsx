@@ -13,7 +13,7 @@ export default function HotLinksCatalog() {
   const [entered, setEntered] = useState(false);
   return (
     <section className="hotlinks" aria-label="Hot Links secret members catalogue">
-      <div className="hl-hearts" aria-hidden="true">{["💖","✨","💗","🩶","💜","✨","💖","💙","💗","✨","🩷","💜"].map((h,i)=>(<span key={i} className={`hl-heart hl-heart-${i%4}`}>{h}</span>))}</div>
+      <div className="hl-hearts" aria-hidden="true">{["💖","✨","💗","🩶","💜","✨","💖","💙","💗","✨","🩷","💜","💫","💖","⭐","💗","✨","🩶","💜","💙","✨","🩷","💖","💫","💗","✨","⭐","💜"].map((h,i)=>(<span key={i} className={`hl-heart hl-heart-${i%12}`}>{h}</span>))}</div>
       <div className="hl-shell">
         <p className="hl-eyebrow">CYBERZONE &rsquo;99 · HOT LINKS · KOVA MEMBERS ONLY · 20+</p>
         <h1 className="hl-title">🔥 Hot Links</h1>

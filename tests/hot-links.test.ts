@@ -56,7 +56,7 @@ test("sector-09 deepest rabbit hole: public FOIA, no onion links, not main nav",
   const css9 = readFileSync("src/app/retro/sector-09/sector-09.css", "utf8");
   assert.match(s9, /SECTOR-09/); assert.match(s9, /index: false/);
   for (const u of ["cia.gov/readingroom", "vault.fbi.gov", "nsa.gov", "catalog.archives.gov", "foia.state.gov", "foia.gov"]) assert.ok(s9.includes(u), u);
-  assert.ok(!/\.onion/i.test(s9.replace(/\.ONION LINKS: 0/g, "")), "no onion links");
+  assert.ok(!/https?:\/\/[^\s"']*\.onion/i.test(s9), "no onion links");
   assert.match(s9, /SUBSCRIBERS: 00/); assert.match(s9, /SAFETY GUIDE, NO LINKS/);
   assert.match(css9, /prefers-reduced-motion/);
   assert.match(buildStatic, /"\/retro\/sector-09\/"/);

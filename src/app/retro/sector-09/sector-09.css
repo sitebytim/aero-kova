@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=DotGothic16&family=VT323&display=swap");
 /* Sector-09 — deepest rabbit hole: tacky, psychedelic, Y2K FOIA vault.
    Chill-safe: slow blink only, reduced-motion turns animation off. */
 .sector09{margin:0 calc(50% - 50vw);padding:1rem .6rem 10rem;color:#00ff66;
@@ -8,12 +9,12 @@
  background:repeating-linear-gradient(45deg,#ff0 0 12px,#000 12px 24px)}
 .s9-frame{max-width:980px;margin:0 auto;border:6px ridge #c0c0c0;background:#00001a;box-shadow:0 0 18px #f0f,0 0 6px #0ff;padding:0 1rem 1.2rem}
 .s9-banner{text-align:center;padding:1rem .5rem;background:linear-gradient(180deg,#000066,#330033);border-bottom:4px groove #c0c0c0;margin:0 -1rem}
-.s9-eyebrow{font-family:"Courier New",monospace;letter-spacing:.14em;font-size:.7rem;color:#0ff}
+.s9-eyebrow{font-family:"VT323","Courier New",monospace;letter-spacing:.14em;font-size:1rem;color:#0ff}
 .s9-title{font-family:Impact,"Arial Black",sans-serif;font-size:clamp(1.7rem,6vw,2.8rem);letter-spacing:2px;margin:.3rem 0;
  background:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#f0f,#f00);background-size:200% auto;
  -webkit-background-clip:text;background-clip:text;color:transparent;animation:s9-rainbow 6s linear infinite}
 @keyframes s9-rainbow{to{background-position:200% center}}
-.s9-sub{color:#ff0}.s9-counts{font-family:"Courier New",monospace;color:#0ff;font-size:.78rem}
+.s9-sub{color:#ff0}.s9-counts{font-family:"VT323","Courier New",monospace;color:#0ff;font-size:1.05rem}
 .s9-blink{animation:s9-blink 1.6s steps(1,end) infinite;color:#ff3366}
 @keyframes s9-blink{0%,49%{opacity:1}50%,100%{opacity:.15}}
 .s9-ticker{background:#000;color:#ff0;border-bottom:3px double #f0f;padding:.35rem 0;margin:0 -1rem 1rem;
@@ -26,13 +27,16 @@
 .s9-card{border:3px outset #c0c0c0;background:#050512;padding:.9rem;box-shadow:5px 5px 0 #000}
 .s9-card:nth-child(2n){transform:rotate(-.5deg);border-color:#0ff}
 .s9-card:nth-child(3n){transform:rotate(.5deg);border-color:#f0f}
-.s9-card h3{margin:.2rem 0 .4rem;color:#ff0;font-size:1rem}
+.s9-card h3{font-family:Impact,"Arial Black",sans-serif;letter-spacing:.03em;margin:.2rem 0 .4rem;color:#ff0;font-size:1.15rem}
 .s9-card p{color:#d9ffe6;line-height:1.55;font-size:.9rem}
 .sector09 a{color:#0ff;font-weight:bold}.sector09 a:visited{color:#ff66ff}
 .sector09 a:hover{background:#ff0;color:#000}
-.s9-tag{font-family:"Courier New",monospace;color:#39ff14;letter-spacing:.12em;font-size:.7rem}
+.s9-tag{font-family:"DotGothic16","VT323",monospace;color:#39ff14;letter-spacing:.12em;font-size:.85rem}
 .s9-dossier{border:3px dashed #0ff;background:#050512;padding:1rem;font-family:"Courier New",monospace;color:#d9ffe6;line-height:1.65}
 .s9-dossier li{margin:.45rem 0}
 .s9-redact{background:#000;color:#000;border-bottom:1px dotted #f0f;padding:0 4px}
-.s9-footer{border-top:4px ridge #c0c0c0;background:#1a0026;padding:.7rem;text-align:center;color:#ffff99;font-size:.78rem;margin-top:1.4rem}
+.s9-footer{border-top:4px ridge #c0c0c0;background:#1a0026;padding:.7rem;text-align:center;color:#ffff99;font-family:"VT323","Courier New",monospace;font-size:1rem;margin-top:1.4rem}
 @media(prefers-reduced-motion:reduce){.sector09 *{animation:none!important;transform:none!important}}
+.sector09 h1,.sector09 h2,.sector09 h3{font-family:Impact,"Arial Black",sans-serif}
+.sector09 p,.sector09 li,.sector09 button,.sector09 a{font-family:"Comic Sans MS","Chalkboard SE","Comic Neue",cursive}
+.sector09 .s9-dossier,.sector09 .s9-dossier li{font-family:"Courier New",Courier,monospace}

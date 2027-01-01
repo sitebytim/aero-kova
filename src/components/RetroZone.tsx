@@ -124,7 +124,6 @@ export default function RetroZone() {
                       <li><Link href="/retro/hot-links">🔥 Hot Links — secret members-only catalogue (Kova members, 20+)</Link></li>
                       <li><Link href="/retro/weird-world">🌀 Weird World — high-level science down the rabbit hole (flashy, tacky, psychedelic)</Link></li>
                       <li><Link href="/retro/sector-09">🗄️ Sector-09 — FOIA vault, mysteries, stranger science, agencies to watch (deepest, tackiest)</Link></li>
-                      <li><Link href="/retro/gray-file">🗃️ The Gray File Archive — plain 1997 FOIA/HF/Usenet text mirror (quiet, no glitter)</Link></li>
                       <li><Link href="/zine">★ The Zine — LINE 04 Napoli Archive</Link></li>
                       <li><Link href="/library">★ Library — Indonesian / Cambodian / seitan / pescatarian cookbook shelf</Link></li>
                       <li><Link href="/">★ Gallery Index — back to the catalogue</Link></li>

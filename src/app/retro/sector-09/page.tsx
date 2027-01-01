@@ -120,8 +120,7 @@ export default function Sector09Page() {
 
         <p className="s9-note"><Link href="/retro">← Back to Cyberzone &rsquo;99</Link> ·{" "}
           <Link href="/retro/weird-world">🌀 Weird World science</Link> ·{" "}
-          <Link href="/retro/hot-links">🔥 Hot Links</Link> ·{" "}
-          <Link href="/retro/gray-file">🗃️ Gray File Archive (plain 1997 mirror)</Link></p>
+          <Link href="/retro/hot-links">🔥 Hot Links</Link></p>
         <footer className="s9-footer">FICTIONAL PRE-Y2K PARODY FRAME — REAL PUBLIC ARCHIVES, NO LEAKS, NO MALWARE, NO DARKNET LINKS.
           (C) 1996-1999-2027 SECTOR-09 WEBMASTER</footer>
       </div>

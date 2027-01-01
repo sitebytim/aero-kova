@@ -44,3 +44,24 @@ test("every recipe has an appetizing photo bundle and source credit", () => {
   assert.equal(recipes.match(/creditUrl: "https/g)?.length, 7);
   assert.ok(!/pork/i.test(recipes + comp), "house rule");
 });
+
+test("gray file removed, rabbit hole fonts all retro, hot links extra glitter", () => {
+  assert.ok(!existsSync("src/app/retro/gray-file/page.tsx"), "gray route gone");
+  assert.ok(!existsSync("src/components/GrayFile.tsx"), "gray component gone");
+  assert.ok(!comp.includes("gray-file") && !buildStatic.includes("gray-file"), "no gray links/route");
+  const sector = readFileSync("src/app/retro/sector-09/page.tsx", "utf8");
+  assert.ok(!sector.includes("gray-file"), "no gray link in sector-09");
+  const hotCss = readFileSync("src/app/retro/hot-links/hot-links.css", "utf8");
+  const hotComp = readFileSync("src/components/HotLinksCatalog.tsx", "utf8");
+  const weirdCss = readFileSync("src/app/retro/weird-world/weird-world.css", "utf8");
+  const sectorCss = readFileSync("src/app/retro/sector-09/sector-09.css", "utf8");
+  for (const sheet of [css, hotCss, weirdCss, sectorCss]) {
+    assert.match(sheet, /DotGothic16/); assert.match(sheet, /VT323/);
+    assert.match(sheet, /Impact/); assert.match(sheet, /Comic Sans MS/);
+    assert.ok(!/Tahoma|Times New Roman|Quicksand|Comfortaa/.test(sheet), "no non-retro fonts");
+  }
+  assert.match(hotCss, /hl-twinkle-a/); assert.match(hotCss, /hl-twinkle-b/);
+  assert.match(hotCss, /steps\(2,end\)/);
+  assert.ok((hotComp.match(/💖|💗|🩷/g) ?? []).length >= 10, "denser glitter hearts");
+  assert.match(hotCss, /prefers-reduced-motion:reduce\)\{\.hotlinks::before/);
+});
