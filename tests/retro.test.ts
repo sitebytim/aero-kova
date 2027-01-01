@@ -72,3 +72,14 @@ test("gray file removed, rabbit hole fonts all retro, hot links extra glitter", 
   assert.ok((hotComp.match(/💖|💗|🩷/g) ?? []).length >= 10, "denser glitter hearts");
   assert.match(hotCss, /prefers-reduced-motion:reduce\)\{\.hotlinks::before/);
 });
+
+test("weird facts database searchable, flagged, digital fonts", () => {
+  const facts = readFileSync("src/components/WeirdFacts.tsx", "utf8");
+  const ww = readFileSync("src/app/retro/weird-world/page.tsx", "utf8");
+  const wwcss = readFileSync("src/app/retro/weird-world/weird-world.css", "utf8");
+  assert.match(ww, /WeirdFacts/);
+  assert.match(facts, /WEIRD FACTS DATABASE/);
+  assert.match(facts, /Search weird facts/);
+  for (const s of ["Baader-Meinhof","Mandela Effect","Giggle Factor","Aetherius","MUFON","Torsion Field","Kozyrev","Emoto","PSEUDOSCIENCE"]) assert.ok(facts.includes(s), s);
+  assert.ok(!/cursive|Chalkboard|Comic Neue/.test(wwcss));
+});

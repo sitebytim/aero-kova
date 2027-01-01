@@ -1,4 +1,5 @@
 import Link from "next/link";
+import WeirdFacts from "@/components/WeirdFacts";
 import "./weird-world.css";
 
 export const metadata = {
@@ -34,6 +35,7 @@ export default function WeirdWorldPage() {
             </article>
           ))}
         </div>
+        <WeirdFacts />
         <p className="ww-note"><Link href="/retro">← Back to Cyberzone &rsquo;99</Link> ·{" "}
           <Link href="/retro/hot-links">🔥 Hot Links ladies&rsquo; special catalogue</Link></p>
       </div>

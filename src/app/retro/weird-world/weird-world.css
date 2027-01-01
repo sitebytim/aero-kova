@@ -20,3 +20,14 @@
 @media(prefers-reduced-motion:reduce){.ww-title{animation:none!important}.ww-card{transform:none!important}}
 .weirdworld h1,.weirdworld h2,.weirdworld h3{font-family:Impact,"Comic Sans MS"}
 .weirdworld p,.weirdworld li,.weirdworld button,.weirdworld a{font-family:"Comic Sans MS","Courier New"}
+
+.ww-facts{margin-top:2.5rem;border-top:6px ridge #39ff14;padding-top:1.5rem}
+.ww-facts-title{font-family:Impact,"Comic Sans MS";font-size:clamp(1.8rem,5vw,2.8rem);color:#ff0;text-shadow:3px 3px 0 #f0f,6px 6px 0 #000;transform:skewX(-6deg)}
+.ww-controls{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.ww-controls input{flex:1 1 220px;background:#000;color:#39ff14;border:3px inset #808080;padding:.55rem;font-family:"VT323","Courier New";font-size:1.15rem;letter-spacing:.08em}
+.ww-chip{background:#c0c0c0;color:#000;border:3px outset #fff;padding:.4rem .7rem;cursor:pointer;font-weight:bold}
+.ww-chip.active{background:#39ff14;border-style:inset}
+.ww-count{font-family:"VT323","Courier New";color:#0ff;letter-spacing:.14em}
+.ww-meta{font-family:"VT323","Courier New";color:#f9a8d4}
+.ww-verdict{font-family:"Silkscreen","DotGothic16","VT323";color:#ff0;border-top:2px dashed #f0f;padding-top:.5rem}
+.ww-card h3{font-family:Impact,"Comic Sans MS";color:#0ff;font-size:1.2rem}
