@@ -7,7 +7,7 @@ import { APPLE_SUBFILTERS, CATALOGUE_SEED, publicCatalogue } from "../src/lib/ca
 const bySlug = new Map(CATALOGUE_SEED.map((item) => [item.slug, item]));
 
 test("full public catalogue counts and category coverage", () => {
-  assert.equal(CATALOGUE_SEED.length, 113);
+  assert.equal(CATALOGUE_SEED.length, 115);
   const counts = Object.fromEntries(
     ["Apple", "Louis Vuitton", "Jewelry", "Men's Formal", "Yachts", "Teahouse Tea", "Urban Merch"].map((category) => [
       category,
@@ -72,7 +72,7 @@ test("public seed contains no yen, supplier, product-code or admin fields", () =
 
 test("every catalogue image reference has a materializable asset bundle", () => {
   const refs = new Set(CATALOGUE_SEED.flatMap((item) => item.images.map((image) => image.src)));
-  assert.equal(refs.size, 156);
+  assert.equal(refs.size, 158);
   assert.equal(CATALOGUE_SEED.every((item) => item.images.length > 0), true, "every card has an image");
   for (const ref of refs) {
     assert.match(ref, /^\/catalogue\/[a-z0-9-]+\.webp$/);
@@ -88,4 +88,8 @@ test("every catalogue image reference has a materializable asset bundle", () => 
   assert.equal(bySlug.get("snow-luna-ring")?.images.length, 9);
   assert.equal(bySlug.get("snaptravel-kit-pro-2")?.images.length, 4);
   assert.equal(bySlug.get("onitsuka-mexico-66")?.images.length, 2);
+  assert.equal(bySlug.get("apple-studio-display")?.category, "Tech");
+  assert.deepEqual(bySlug.get("apple-studio-display")?.variants.map((v) => v.baubles), [27, 27, 32, 32, 34, 39]);
+  assert.equal(bySlug.get("apple-studio-display-xdr")?.category, "Tech");
+  assert.deepEqual(bySlug.get("apple-studio-display-xdr")?.variants.map((v) => v.baubles), [48, 53, 55, 60]);
 });

@@ -2307,6 +2307,60 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     ],
     "imageAlt": "Teahouse Tea",
     "sortOrder": 111
+  },
+  {
+    "slug": "apple-studio-display",
+    "name": "Apple Studio Display",
+    "category": "Tech",
+    "subcategory": "Display",
+    "baubles": 27,
+    "detail": "27-inch 5K Retina, calm and exact. Provisional baubles; desk confirms before exchange.",
+    "specs": [
+      "27-inch 5K Retina display, 5120 × 2880",
+      "12MP Center Stage camera with Desk View",
+      "Studio-quality microphones and speakers",
+      "Thunderbolt 5",
+      "Baubles-only in the public catalogue"
+    ],
+    "variants": [
+      { "label": "Standard glass · Tilt stand", "baubles": 27 },
+      { "label": "Standard glass · VESA mount", "baubles": 27 },
+      { "label": "Nano-texture glass · Tilt stand", "baubles": 32 },
+      { "label": "Nano-texture glass · VESA mount", "baubles": 32 },
+      { "label": "Standard glass · Tilt and height stand", "baubles": 34 },
+      { "label": "Nano-texture glass · Tilt and height stand", "baubles": 39 }
+    ],
+    "status": "available",
+    "images": [{ "src": "/catalogue/apple-studio-display-1.webp", "alt": "Apple Studio Display" }],
+    "imageAlt": "Apple Studio Display",
+    "sortOrder": 112
+  },
+  {
+    "slug": "apple-studio-display-xdr",
+    "name": "Apple Studio Display XDR",
+    "category": "Tech",
+    "subcategory": "Display",
+    "baubles": 48,
+    "detail": "27-inch 5K Retina XDR mini-LED for serious desks. Provisional baubles; desk confirms before exchange.",
+    "specs": [
+      "27-inch 5K Retina XDR mini-LED display",
+      "Up to 2000 nits peak HDR brightness",
+      "120Hz refresh rate with Adaptive Sync",
+      "P3 and Adobe RGB wide colour",
+      "12MP Center Stage camera with Desk View",
+      "Thunderbolt 5",
+      "Baubles-only in the public catalogue"
+    ],
+    "variants": [
+      { "label": "Standard glass · VESA mount", "baubles": 48 },
+      { "label": "Nano-texture glass · VESA mount", "baubles": 53 },
+      { "label": "Standard glass · Tilt and height stand", "baubles": 55 },
+      { "label": "Nano-texture glass · Tilt and height stand", "baubles": 60 }
+    ],
+    "status": "available",
+    "images": [{ "src": "/catalogue/apple-studio-display-xdr-1.webp", "alt": "Apple Studio Display XDR" }],
+    "imageAlt": "Apple Studio Display XDR",
+    "sortOrder": 113
   }
 ];
 
