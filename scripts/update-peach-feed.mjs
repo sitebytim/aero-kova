@@ -43,6 +43,7 @@ try {
       <pubDate>${i.date.toUTCString()}</pubDate>
     </item>`).join("\n");
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="peach-feed.xsl"?>
 <rss version="2.0">
   <channel>
     <title>Aero touring — Peach updates</title>

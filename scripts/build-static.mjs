@@ -63,6 +63,7 @@ await cp(path.join(root, ".next", "static"), path.join(out, "_next", "static"), 
 await cp(path.join(root, "public", "catalogue"), path.join(out, "catalogue"), { recursive: true });
 await cp(path.join(root, "public", "concepts"), path.join(out, "concepts"), { recursive: true });
 await cp(path.join(root, "public", "peach-feed.xml"), path.join(out, "peach-feed.xml"));
+await cp(path.join(root, "public", "peach-feed.xsl"), path.join(out, "peach-feed.xsl"));
 await writeFile(path.join(out, ".nojekyll"), "");
 await writeFile(path.join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
 await writeFile(path.join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.map((r) => `  <url><loc>${siteUrl}${r}</loc></url>`).join("\n")}\n</urlset>\n`);

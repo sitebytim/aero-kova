@@ -24,4 +24,9 @@ test("touring route and RSS feed are registered in the static build", () => {
   const feed = readFileSync(new URL("../public/peach-feed.xml", import.meta.url), "utf8");
   assert.match(feed, /<rss version="2\.0">/);
   assert.match(feed, /Aero touring — Peach updates/);
+  assert.match(feed, /<\?xml-stylesheet type="text\/xsl" href="peach-feed\.xsl"\?>/);
+  assert.match(build, /peach-feed\.xsl/);
+  const xsl = readFileSync(new URL("../public/peach-feed.xsl", import.meta.url), "utf8");
+  assert.match(xsl, /xsl:stylesheet/);
+  assert.match(xsl, /rss\/channel\/item/);
 });
