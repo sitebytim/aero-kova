@@ -31,3 +31,41 @@
 .ww-meta{font-family:"VT323","Courier New";color:#f9a8d4}
 .ww-verdict{font-family:"Silkscreen","DotGothic16","VT323";color:#ff0;border-top:2px dashed #f0f;padding-top:.5rem}
 .ww-card h3{font-family:Impact,"Comic Sans MS";color:#0ff;font-size:1.2rem}
+
+/* Lil' PC Shop (Allen, 2027-01-02): retro bag/checkout, psychedelic. */
+.ww-shop{margin:2rem 0}
+.ww-shop-title{font-family:Impact,"Comic Sans MS";font-size:clamp(1.8rem,5vw,2.6rem);color:#ff0;
+  text-shadow:3px 3px 0 #f0f,5px 5px 0 #0ff;letter-spacing:.02em}
+.ww-shop-sub{line-height:1.55;max-width:44rem}
+.ww-shop-warn{border:4px ridge #ff0;background:#2b0050;padding:.8rem 1rem;line-height:1.55;color:#ffe4ef}
+.ww-bagbar{position:sticky;top:.6rem;z-index:5;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;
+  border:4px ridge #0ff;background:#12002b;padding:.55rem .9rem;margin:1rem 0;box-shadow:0 0 22px rgba(0,255,255,.5);
+  font-family:"Silkscreen","VT323","Courier New";color:#ff0}
+.ww-btn{background:#c0c0c0;color:#000;border:3px outset #fff;font-weight:bold;cursor:pointer;
+  font-family:"Comic Sans MS","Courier New";padding:.55rem 1rem;font-size:.9rem}
+.ww-btn:active{border-style:inset}
+.ww-toast{border:3px outset #0ff;background:#1b0036;color:#fff;padding:.55rem .9rem;font-weight:bold}
+.ww-shop-icon{font-size:2.6rem;margin:.2rem 0}
+.ww-shop-card h3{font-family:Impact,"Comic Sans MS";letter-spacing:.02em;line-height:1.35;color:#fff}
+.ww-baubles{font-family:Impact,"Comic Sans MS";font-size:1.3rem;color:#ff0}
+.ww-add{width:100%;background:linear-gradient(90deg,#0ff,#7CFC00,#ff0)}
+.ww-checkout{border:5px ridge #f0f;background:#16002e;padding:1.2rem;margin:1rem 0;box-shadow:0 0 28px rgba(255,0,255,.55)}
+.ww-checkout h3{font-family:Impact,"Comic Sans MS";color:#ff0;letter-spacing:.03em}
+.ww-baglist{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+.ww-baglist li{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;justify-content:space-between;
+  border:3px outset #0ff;background:#10102e;padding:.55rem .8rem}
+.ww-bagname{flex:1 1 14rem;color:#fff}
+.ww-qty{display:inline-flex;gap:.45rem;align-items:center}
+.ww-qty button,.ww-remove{background:#c0c0c0;color:#000;border:3px outset #fff;font-weight:bold;cursor:pointer;
+  font-family:"Comic Sans MS","Courier New";padding:.15rem .6rem}
+.ww-qty button:active,.ww-remove:active{border-style:inset}
+.ww-total{font-family:Impact,"Comic Sans MS";font-size:1.3rem;color:#ff0}
+.ww-total span{font-family:"Comic Sans MS","Courier New";font-size:.8rem;color:#a5f3fc}
+.ww-form{display:grid;gap:.8rem;max-width:34rem}
+.ww-form label{display:grid;gap:.3rem;font-size:.92rem}
+.ww-form input,.ww-form textarea{background:#fff;color:#000;border:3px inset #0ff;padding:.55rem .7rem;
+  font-family:"Courier New";font-size:1rem;width:100%;box-sizing:border-box}
+.ww-checkout-btn{background:linear-gradient(90deg,#f0f,#0ff,#7CFC00);font-size:1rem}
+.ww-ticket{border:4px dashed #ff0;background:#2b0050;padding:1rem}
+.weirdworld button:focus-visible,.weirdworld input:focus-visible,.weirdworld textarea:focus-visible{outline:3px solid #ff0;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.ww-bagbar{position:static}}
