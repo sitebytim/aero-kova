@@ -64,7 +64,7 @@ export default function WeirdPcShop() {
                       <strong>{bag[item.slug]}</strong>
                       <button type="button" aria-label={`One more ${item.name}`} onClick={() => setQty(item.slug, (bag[item.slug] ?? 0) + 1)}>+</button>
                     </span>
-                    <span>{item.baubles === null ? "baubles TBC" : `${(bag[item.slug] ?? 0) * item.baubles} baubles`}</span>
+                    <span>{item.baubles === null ? "baubles TBC" : `${(bag[item.slug] ?? 0) * item.baubles} ${(bag[item.slug] ?? 0) * item.baubles === 1 ? "bauble" : "baubles"}`}</span>
                     <button type="button" className="ww-remove" onClick={() => setQty(item.slug, 0)}>Remove</button>
                   </li>
                 ))}
