@@ -53,6 +53,10 @@ export default function Sector09Page() {
           <h1 className="s9-title">*** SECTOR-09: FOIA &amp; Y2K VAULT ***</h1>
           <p className="s9-sub"><span className="s9-blink">[NEW!]</span> Public records, real mysteries, stranger science —
             hand-coded in Notepad energy. <span className="s9-blink">UNDER CONSTRUCTION!!</span></p>
+          <p className="s9-gifs" aria-hidden="true">
+            <img src="../../catalogue/gif-ufo.gif" alt="" /><img src="../../catalogue/gif-alien.gif" alt="" />
+            <img src="../../catalogue/gif-globe.gif" alt="" /><img src="../../catalogue/gif-starfield.gif" alt="" />
+          </p>
           <p className="s9-counts">SUBSCRIBERS: 00 · VAULTS LISTED: {VAULTS.length} · MYSTERIES: {MYSTERIES.length} ·
             SCIENCE FILES: {SCIENCE.length} · AGENCIES WATCHED: {AGENCIES.length} · .ONION LINKS: 0 (BY DESIGN)</p>
         </header>

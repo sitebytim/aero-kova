@@ -135,3 +135,14 @@ test("lil pc shop every item has seller product image and gpd cards", () => {
   for (const s of ["GPD WIN Mini 2025", "Ryzen AI 9 HX 370", "32GB/2TB", "Ryzen 7 8840U", "16GB/1TB", "専用グリップ"])
     assert.ok(shop.includes(s), s);
 });
+
+test("90s gif emoji strips across rabbit holes", () => {
+  for (const [file, gif] of [
+    ["src/components/RetroZone.tsx", "gif-rotating-computer"],
+    ["src/app/retro/sector-09/page.tsx", "gif-ufo"],
+    ["src/app/retro/weird-world/page.tsx", "gif-alien"],
+    ["src/components/HotLinksCatalog.tsx", "gif-spicy"],
+  ] as const) assert.ok(readFileSync(file, "utf8").includes(gif), file);
+  for (const g of ["cd","starfield","spicy","email","wee-woman","alien","avatar","gem","rotating-computer","computer","globe","ufo"])
+    assert.ok(existsSync(`assets/catalogue/gif-${g}.gif.b64`), g);
+});

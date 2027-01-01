@@ -71,6 +71,11 @@ export default function RetroZone() {
               <p className="r-sub">~*~ The Retro Rabbit Hole: full Zine recipes, appetizing photos, zero dot-matrix broken ~*~</p>
               <p>The Zine stays calm e-ink; the full recipe cards — ingredients, steps and a photo worth
                 cooking from — live down here. Pescatarian, vegan and vegetarian house table, originals in our own words.</p>
+              <p className="r-gifs" aria-hidden="true">
+                <img src="../catalogue/gif-cd.gif" alt="" /><img src="../catalogue/gif-email.gif" alt="" />
+                <img src="../catalogue/gif-rotating-computer.gif" alt="" /><img src="../catalogue/gif-globe.gif" alt="" />
+                <img src="../catalogue/gif-computer.gif" alt="" /><img src="../catalogue/gif-ufo.gif" alt="" />
+              </p>
               <div className="r-construction" aria-hidden="true" />
             </header>
 

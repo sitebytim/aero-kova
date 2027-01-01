@@ -40,3 +40,7 @@
 .sector09 h1,.sector09 h2,.sector09 h3{font-family:Impact,"Comic Sans MS"}
 .sector09 p,.sector09 li,.sector09 button,.sector09 a{font-family:"Comic Sans MS","Courier New"}
 .sector09 .s9-dossier,.sector09 .s9-dossier li{font-family:"Courier New"}
+
+.s9-gifs{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:center;margin:.8rem 0}
+.s9-gifs img{height:56px;width:auto;image-rendering:pixelated}
+@media(prefers-reduced-motion:reduce){.s9-gifs{display:none}}

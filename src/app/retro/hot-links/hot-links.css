@@ -95,3 +95,7 @@
 .hl-ticket h3{margin-top:0}
 .hotlinks button:focus-visible,.hotlinks input:focus-visible,.hotlinks textarea:focus-visible{outline:3px solid #ff0;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.hl-bagbar{position:static}}
+
+.hl-gifs{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:center;margin:.8rem 0}
+.hl-gifs img{height:56px;width:auto;image-rendering:pixelated}
+@media(prefers-reduced-motion:reduce){.hl-gifs{display:none}}

@@ -106,3 +106,7 @@
 .retro99 p,.retro99 li,.retro99 label,.retro99 button,.retro99 a{font-family:"Comic Sans MS","Courier New"}
 .retro99 .r-marquee,.retro99 .r-live{font-family:"VT323","Courier New";font-size:1.1rem;letter-spacing:.05em}
 .retro99 .r-badges-wall span{font-family:"Silkscreen","DotGothic16","VT323"}
+
+.r-gifs{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:center;margin:.8rem 0}
+.r-gifs img{height:56px;width:auto;image-rendering:pixelated}
+@media(prefers-reduced-motion:reduce){.r-gifs{display:none}}
