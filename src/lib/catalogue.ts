@@ -2361,6 +2361,26 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     "images": [{ "src": "/catalogue/apple-studio-display-xdr-1.webp", "alt": "Apple Studio Display XDR" }],
     "imageAlt": "Apple Studio Display XDR",
     "sortOrder": 113
+  },
+  {
+    "slug": "gucci-mask-frame-sunglasses",
+    "name": "Gucci Mask Frame Sunglasses",
+    "category": "Women's Most Requested",
+    "subcategory": "Eyewear",
+    "baubles": 8,
+    "detail": "Brown metal mask frame, brown lens. Provisional baubles; desk confirms exact piece and Japan price before exchange.",
+    "specs": [
+      "Brown metal frame and temples",
+      "Brown lens, 100% UVA/UVB protection",
+      "Adjustable nosepads",
+      "Made in Japan",
+      "Baubles-only in the public catalogue"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [{ "src": "/catalogue/gucci-mask-frame-sunglasses-1.webp", "alt": "Gucci Mask Frame Sunglasses" }],
+    "imageAlt": "Gucci Mask Frame Sunglasses",
+    "sortOrder": 114
   }
 ];
 
