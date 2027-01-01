@@ -20,8 +20,8 @@ test("watchlist countries carry no invented fare", () => {
 test("touring route and RSS feed are registered in the static build", () => {
   const build = readFileSync(new URL("../scripts/build-static.mjs", import.meta.url), "utf8");
   assert.match(build, /"\/aero\/touring\/"/);
-  assert.match(build, /public", "aero"/);
-  const feed = readFileSync(new URL("../public/aero/touring/feed.xml", import.meta.url), "utf8");
+  assert.match(build, /peach-feed\.xml/);
+  const feed = readFileSync(new URL("../public/peach-feed.xml", import.meta.url), "utf8");
   assert.match(feed, /<rss version="2\.0">/);
   assert.match(feed, /Aero touring — Peach updates/);
 });

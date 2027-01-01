@@ -8,7 +8,7 @@ import "./touring.css";
 export const metadata: Metadata = {
   title: "Aero touring — Peach routes from Tokyo",
   description: "Peach flights from Tokyo toward Korea, Taiwan, Thailand, Hong Kong and the Cambodia, Malaysia, Java, Mongolia and Bhutan watchlist, cheapest first, with a 3D route globe and live RSS updates. Preview only; no paid Aero bookings yet.",
-  alternates: { canonical: "/aero/touring/", types: { "application/rss+xml": "/aero/touring/feed.xml" } },
+  alternates: { canonical: "/aero/touring/", types: { "application/rss+xml": "/peach-feed.xml" } },
 };
 
 const STATUS_LABEL = {
@@ -28,7 +28,7 @@ export default function AeroTouringPage() {
           <p>Minimum one-way Peach fares, 2026 winter schedule (25 Oct 2026 – 27 Mar 2027), checked 1 Jan 2027. Fees extra; fares move with seat availability. Aero preview only — no paid bookings before establishment.</p>
           <p className="touring-actions">
             <Link href="/aero" className="pill pill--sky">← Aero preview</Link>
-            <a href="feed.xml" className="pill pill--white">RSS updates</a>
+            <a href="../../peach-feed.xml" className="pill pill--white">RSS updates</a>
           </p>
         </div>
         <RouteGlobe />

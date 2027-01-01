@@ -18,7 +18,7 @@ export function PeachFeed() {
   const load = useCallback(async () => {
     try {
       const base = process.env.NEXT_PUBLIC_STATIC_BASE_PATH || "";
-      const res = await fetch(`${base}/aero/touring/feed.xml`, { cache: "no-cache" });
+      const res = await fetch(`${base}/peach-feed.xml`, { cache: "no-cache" });
       if (!res.ok) throw new Error(String(res.status));
       const doc = new DOMParser().parseFromString(await res.text(), "text/xml");
       const parsed = Array.from(doc.querySelectorAll("item")).slice(0, 8).map((n) => ({
@@ -49,7 +49,7 @@ export function PeachFeed() {
       </ul>
       <p className="touring-actions">
         <button type="button" className="pill pill--sky" onClick={() => void load()}>Refresh feed</button>
-        <a className="pill pill--white" href="feed.xml">Subscribe · RSS</a>
+        <a className="pill pill--white" href="../../peach-feed.xml">Subscribe · RSS</a>
       </p>
     </div>
   );

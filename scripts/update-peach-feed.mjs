@@ -1,4 +1,4 @@
-// Refresh public/aero/touring/feed.xml from Peach news + press pages.
+// Refresh public/peach-feed.xml from Peach news + press pages.
 // Peach publishes no official RSS; this republishes headlines only,
 // linking back to flypeach.com. Fail-soft: on any error the existing
 // feed is left untouched and the script exits 0.
@@ -54,7 +54,7 @@ ${items}
   </channel>
 </rss>
 `;
-  await writeFile(new URL("../public/aero/touring/feed.xml", import.meta.url), xml);
+  await writeFile(new URL("../public/peach-feed.xml", import.meta.url), xml);
   console.log(`Peach feed updated: ${all.length} items`);
 } catch (error) {
   console.warn(`Peach feed refresh skipped: ${error.message}`);
