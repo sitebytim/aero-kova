@@ -48,7 +48,7 @@ test("bottom bar Space style: dark glass capsule, white inactive, branch active"
   assert.match(css, /\.bottom-bar\{[^}]*z-index:40/);
   assert.match(css, /bottom:calc\(12px \+ env\(safe-area-inset-bottom\)\)/);
   assert.match(css, /@media\(min-width:1024px\)\{\.bottom-bar\{display:none\}/);
-  assert.match(css, /\.bottom-item\{[^}]*min-height:52px[^}]*color:#fff[^}]*font-size:12px[^}]*font-weight:700/);
+  assert.match(css, /\.bottom-item\{[^}]*min-height:52px[^}]*color:#fff[^}]*font-size:clamp\(10px,3vw,12px\)[^}]*font-weight:700/);
   assert.match(css, /\.bottom-icon\{font-size:19px/);
   assert.match(css, /bottom-item--gallery\.active[^}]*background:#fff;color:#14100a/);
   assert.match(css, /bottom-item--wishlist\.active\{background:#f9a8d4;color:#2a0e1c/);
@@ -58,4 +58,10 @@ test("bottom bar Space style: dark glass capsule, white inactive, branch active"
     assert.ok(chrome.includes(cls), cls);
   }
   assert.ok(chrome.includes("💬"));
+});
+
+test("bottom bar all five buttons fit mobile widths", () => {
+  assert.match(css, /\.bottom-item\{flex:1 1 0;min-width:0/);
+  assert.match(css, /\.bottom-label\{max-width:100%[^}]*overflow-wrap:anywhere\}/);
+  assert.match(css, /@media\(max-width:640px\)\{\.bottom-bar\{[^}]*gap:2px;padding:5px\}/);
 });
