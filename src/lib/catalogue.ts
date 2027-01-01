@@ -2244,6 +2244,36 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     "sortOrder": 104
   },
   {
+    "slug": "toyota-e-palette",
+    "name": "Toyota e-Palette",
+    "category": "Vehicles",
+    "subcategory": "Aero Tour Shuttle",
+    "baubles": 2900,
+    "detail": "Battery-electric mobility-service shuttle to sit next to the Kova Vitrine: employed members run small-group Aero tour chaperone trips from the vitrine counter. Baubles-only in the public catalogue; desk confirms specification, subsidy eligibility, driver licensing, insurance and tour licensing before any exchange or paid tour.",
+    "specs": [
+      "Capacity: 17 (4 seated + 12 standing + 1 driver)",
+      "Size: 4,950 x 2,080 x 2,650 mm · weight 2,950 kg",
+      "Interior: 2,865 x 1,780 x 2,135 mm",
+      "Motor: AC synchronous, 150 kW · 266 N·m",
+      "Battery: lithium-ion, 67.49 kWh total",
+      "Top speed 80 km/h · turning radius 6.5 m",
+      "Charging: DC 90 kW about 40 min to 80% · AC 6 kW about 12 h",
+      "Low floor 370 mm (273 mm with height adjustment) · door opening 1,280 x 1,900 mm",
+      "Multi-use cabin: shuttle, mobile shop or service space"
+    ],
+    "variants": [],
+    "status": "available",
+    "images": [
+      {"src": "/catalogue/e-palette-1.webp", "alt": "Toyota e-Palette white electric shuttle, front three-quarter view"},
+      {"src": "/catalogue/e-palette-2.webp", "alt": "Toyota e-Palette autonomous shuttle exterior"},
+      {"src": "/catalogue/e-palette-3.webp", "alt": "Toyota e-Palette side doors open with boarding ramp and seats"},
+      {"src": "/catalogue/e-palette-4.webp", "alt": "Toyota e-Palette multi-use concepts: e-commerce, fab lab, pizza, logistics"},
+      {"src": "/catalogue/e-palette-5.webp", "alt": "Toyota e-Palette concept display vehicle"}
+    ],
+    "imageAlt": "Toyota e-Palette white electric shuttle, front three-quarter view",
+    "sortOrder": 104
+  },
+  {
     "slug": "vehicles-shelf",
     "name": "Vehicles shelf",
     "category": "Vehicles",

@@ -30,7 +30,7 @@ export default async function VitrinePage() {
 
       <KovaNav active="Service Vitrine" />
       <PagePills label="ALSO IN" links={[["Kova overview", "/kova#overview"], ["◆ Shop", "/"], ["Aero", "/aero"]]} />
-      <PagePills label="ON THIS PAGE" links={[["Host roles", "#host-roles"], ["Certification", "#certification"], ["Register interest", "#register-interest"]]} />
+      <PagePills label="ON THIS PAGE" links={[["Host roles", "#host-roles"], ["Aero tour shuttle", "#tour-shuttle"], ["Certification", "#certification"], ["Register interest", "#register-interest"]]} />
 
       <section className="host-grid" id="host-roles" aria-label="Vitrine host roles">
         <article className="host-card host-card--kova">
@@ -43,6 +43,19 @@ export default async function VitrinePage() {
           <h2 className="brand-heading">Travel interest</h2>
           <p>The Aero host registers travel interest and recruits guides and members, with no paid bookings before licensing and stage gates allow them.</p>
         </article>
+      </section>
+
+
+      <section className="panel vitrine-panel" id="tour-shuttle">
+        <p className="eyebrow eyebrow--sky">NEXT TO THE VITRINE · AERO TOUR SHUTTLE</p>
+        <h2 className="brand-heading">Toyota e-Palette chaperone shuttle</h2>
+        <figure className="vitrine-image">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`${process.env.NEXT_PUBLIC_STATIC_BASE_PATH || ""}/catalogue/e-palette-1.webp`} alt="Toyota e-Palette white electric shuttle parked for Aero tour chaperone duty" />
+          <figcaption>e-Palette · small-group Aero tour chaperone shuttle</figcaption>
+        </figure>
+        <p>Parked next to the Kova Vitrine, the battery-electric e-Palette is the Aero tour chaperone shuttle: employed members run small-group tours from the vitrine counter — 17 capacity (4 seated, 12 standing, 1 driver), low floor with boarding ramp, wide 1,280 mm door opening, 150 kW motor and 67.49 kWh battery.</p>
+        <p>Chaperone duty is employed-member work under Aero roles — Tour Guide, Escort, Liaison, Chauffeur and Driver — with driver licensing, insurance and tour licensing confirmed by the desk before any paid tour. No paid bookings before licensing and stage gates allow them. The shuttle is listed in the Vehicles catalogue, baubles-only.</p>
       </section>
 
       <section className="panel vitrine-panel" id="certification">
