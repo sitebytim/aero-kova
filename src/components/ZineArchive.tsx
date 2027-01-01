@@ -63,7 +63,7 @@ export default function ZineArchive() {
   const [volume, setVolume] = useState(35);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const clickCtx = useRef<AudioContext | null>(null);
-  const synth = useRef<{ ctx: AudioContext; master: GainNode; filter: BiquadFilter;
+  const synth = useRef<{ ctx: AudioContext; master: GainNode; filter: BiquadFilterNode;
     timer: ReturnType<typeof setInterval> | null; step: number; noise: AudioBufferSourceNode | null } | null>(null);
 
   useEffect(() => {
