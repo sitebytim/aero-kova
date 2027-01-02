@@ -1,21 +1,11 @@
-import Link from "next/link";
-import { assetPath } from "@/lib/site";
-export const metadata={title:"Teahouse Tea",description:"A luxurious Chinese tea gift: jasmine scented eight times, embossed gift tin, family tea house. Limited preorder for Lunar New Year and Valentine's giving."};
-export default function TeaPage(){return <section className="simple-page">
-<p className="eyebrow eyebrow--gold">TEAHOUSE TEA · FIRST ENTERPRISE</p><h1>Teahouse Tea</h1>
-<p className="hero-lede">Not a grocery. A gift — Chinese tea as ceremony, from a family tea house, presented to be given.</p>
-<figure className="feature-card feature-card--tea"><img src={assetPath("/catalogue/teahouse-tea-leaves.webp")} alt="Loose white tea leaves in hand" /><div>
-<h2>The art of giving tea</h2><p>In China, fine tea is never merely bought — it is presented. A tin carried across a threshold says what words cannot: respect, gratitude, celebration. Our teas come from a family tea house and are chosen the way gifts are chosen — for the hands that made them, the craft in the leaf, and the moment they will be opened.</p>
-<p>Wasteland Snow Bud is scented eight times with fresh jasmine, layer upon layer, until flower and leaf are one fragrance. It arrives in an embossed green tin made to be kept long after the last cup. Floral Souchong and Wukongbai Shou Mei follow in gift boxes of red, black and gold — each one a small ceremony, ready to give.</p>
-<p>For Lunar New Year, for Valentine’s Day, for the teacher, the host, the one who has everything — a limited preorder, one honest price with shipping included, delivered in Japan by Kova.</p></div></figure>
-<div className="tier-grid">
-<article className="info-block"><img src={assetPath("/catalogue/wasteland-snow-bud-1.webp")} alt="Wasteland Snow Bud jasmine tea gift tin" /><h2>Wasteland Snow Bud 荒山雪芽</h2><p>Eight scentings of fresh jasmine over green tea — the Fujian craft at its most patient — sealed in an embossed green tin to keep. 50g. A gift for Lunar New Year and Valentine’s giving. Limited preorder ¥6,980, tax and shipping included; ships after import and labelling are complete.</p><a className="pill pill--gold" href="https://aero-kova.stores.jp/" target="_blank" rel="noreferrer">Kova shop ↗</a></article>
-<article className="info-block"><img src={assetPath("/catalogue/floral-souchong-1.webp")} alt="Floral Souchong red tea sachet" /><h2>Floral Souchong 野生红茶</h2><p>Wild-gathered black tea from the Lapsang Souchong series — sweet, fragrant, ceremonial — thirty red sachets in a gift box made for presenting. 150g. Coming soon — price to confirm.</p><a className="pill pill--white" href="https://aero-kova.stores.jp/" target="_blank" rel="noreferrer">Kova shop ↗</a></article>
-<article className="info-block"><img src={assetPath("/catalogue/wukongbai-shou-mei-1.webp")} alt="Wukongbai Shou Mei white tea gift box" /><h2>Wukongbai Shou Mei 悟空白寿眉</h2><p>Shou Mei white tea, 2024, under the Monkey King mark — black and gold gift box with gift bag, ready to hand over with both hands. 50g. Coming soon — price to confirm.</p><a className="pill pill--white" href="https://aero-kova.stores.jp/" target="_blank" rel="noreferrer">Kova shop ↗</a></article>
-</div>
-<div className="tier-grid">
-<article className="info-block"><h2>First enterprise member</h2><p>One desk-designated First Enterprise Member — a tea house — recruited by administrative action, free of charge. Seat stays desk-designated; public copy stays generic.</p><Link className="pill pill--gold" href="/join">Join / recruiting</Link></article>
-<article className="info-block"><h2>Limited preorder</h2><p>Small lots, imported and labelled by Kova in Japan. Wasteland Snow Bud preorder opens first at the Kova shop; when a lot is spoken for, it is gone until the tea house prepares the next.</p><a className="pill pill--white" href="https://aero-kova.stores.jp/" target="_blank" rel="noreferrer">aero-kova.stores.jp ↗</a></article>
-<article className="info-block"><h2>Work in progress</h2><p>Aero &amp; Kova is still being built, expected fully operational March 2027. No tea price, stock, job, income or membership outcome is promised here.</p><Link className="pill pill--white" href="/vitrine">Service Vitrine</Link></article>
-<article className="info-block"><h2>Customer service</h2><p>Late, damaged, lost or wrong item? See how resolution works — no penalty for seller late shipment or late replies.</p><Link className="pill pill--gold" href="/support">Support / resolution →</Link></article>
-</div></section>}
+import TeaExperience from "./TeaExperience";
+
+export const metadata = {
+  title: "YUANTANG · 源堂 — Chinese Tea as a Luxurious Gift",
+  description:
+    "Wasteland Snow Bud jasmine tea scented eight times, Floral Souchong, and Wukongbai Shou Mei — Chinese gift teas from a Fujian family tea house, presented by Aero & Kova. Limited preorder ¥6,980.",
+};
+
+export default function TeaPage() {
+  return <TeaExperience />;
+}
