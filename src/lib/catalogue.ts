@@ -2475,11 +2475,12 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     "category": "Teahouse Tea",
     "subcategory": "Jasmine Tea",
     "baubles": null,
-    "detail": "Jasmine flowers and green tea, scented eight times in the traditional Fujian craft, in an embossed green gift tin. A small luxury from the tea house, presented as a gift — not a grocery. Preorder coming soon at the Kova shop; ships after import and labelling are complete.",
+    "detail": "A luxurious gift, not a grocery: jasmine scented eight times over green tea in the Fujian craft, sealed in an embossed green tin to keep. From a family tea house, for Lunar New Year and Valentine’s giving. Limited preorder at the Kova shop; ships after import and labelling are complete.",
     "specs": [
       "Jasmine-scented green tea, eight scentings （八窨）",
       "50g embossed gift tin",
-      "Preorder ¥6,980 tax included, shipping included — coming soon",
+      "Limited preorder ¥6,980 tax and shipping included",
+      "Gift tin — ceremony, not commodity",
       "Shop: aero-kova.stores.jp"
     ],
     "variants": [],
@@ -2497,7 +2498,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     "category": "Teahouse Tea",
     "subcategory": "Black Tea",
     "baubles": null,
-    "detail": "A black tea from the Lapsang Souchong series, sweet and fragrant, in red single-serve sachets gathered in a gift box. Coming soon at the Kova shop; ships after import and labelling are complete.",
+    "detail": "A luxurious gift: wild black tea from the Lapsang Souchong series, sweet and fragrant, thirty red sachets in a presentation gift box. For the host, the teacher, the celebration. Coming soon at the Kova shop; ships after import and labelling are complete.",
     "specs": [
       "Lapsang Souchong series black tea",
       "30 sachets, 150g gift box",
@@ -2519,7 +2520,7 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     "category": "Teahouse Tea",
     "subcategory": "White Tea",
     "baubles": null,
-    "detail": "Shou Mei white tea, 2024, in a black and gold gift box with gift bag — the Monkey King mark, presented as a gift. Coming soon at the Kova shop; ships after import and labelling are complete.",
+    "detail": "A luxurious gift: Shou Mei white tea, 2024, under the Monkey King mark, in a black and gold gift box with gift bag — ready to present with both hands. Coming soon at the Kova shop; ships after import and labelling are complete.",
     "specs": [
       "Shou Mei white tea, 2024",
       "50g gift box with gift bag",
