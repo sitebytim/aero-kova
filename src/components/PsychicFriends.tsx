@@ -17,6 +17,7 @@ import { useMemo, useRef, useState } from "react";
 
 type Book = { id: string; title: string; author: string; category: string; format: string; lux: number; episodeId: string; episodeNum: string; coverBg: string; glyph: string };
 type Episode = { id: string; num: string; title: string; date: string; duration: string; durationSec: number; audio: string; tags: string[]; summary: string; timestamps: string[]; transcript: string; bookIds: string[] };
+type Resource = { id: string; title: string; category: string; source: string; sourceUrl: string; detail: string; lux: number; coverBg: string; glyph: string };
 type Reader = { id: string; name: string; lane: "live" | "async"; specialty: string; length: string; turnaround: string; lux: number; boundaries: string; bio: string };
 type PEvent = { id: string; title: string; dates: string; location: string; org: string; type: string; status: string; official: boolean };
 
@@ -28,6 +29,31 @@ const BOOKS: Book[] = [
   { id: "b5", title: "Zine Issue #07: Alien Cults", author: "Dispatch Editors", category: "Back Issues / Zines", format: "Print", lux: 9, episodeId: "ep11", episodeNum: "11", coverBg: "linear-gradient(135deg,#590d22,#ff00ff)", glyph: "🛸" },
   { id: "b6", title: "MUFON Field Investigator Manual", author: "Midwest Research Press", category: "Field Guides & Lore", format: "PDF", lux: 22, episodeId: "ep13", episodeNum: "13", coverBg: "linear-gradient(135deg,#10002b,#00ffff)", glyph: "📡" },
 ];
+
+/* Resource shelf (Allen, 2027-01-02): Arthur Findlay College shop
+   categories — Books, Crystals, Jewellery, CDs, Incense, Oils. AFC
+   sells these in-store; online selection redirects to the SNU shop,
+   so books are real SNU listings and the rest are real products from
+   reputable UK spiritual shops (The Psychic Tree, Sacred Essence,
+   HolisticTree, MJ Dobson). Provisional lux ~ seller price, desk
+   confirms stock/shipping before anything is sold. No health claims:
+   objects for ritual, reflection and gift. */
+const RESOURCES: Resource[] = [
+  { id: "res-book-1", title: "On the Edge of the Etheric — Arthur Findlay", category: "Books", source: "SNU Shop (AFC online route)", sourceUrl: "https://www.snu.org.uk/shop", detail: "Findlay's classic survival account, £10.50 at SNU.", lux: 21, coverBg: "linear-gradient(135deg,#240046,#00ffff)", glyph: "📖" },
+  { id: "res-book-2", title: "Pathway to Mediumship — Jackie Wright", category: "Books", source: "SNU Shop (AFC online route)", sourceUrl: "https://www.snu.org.uk/shop", detail: "Development pathway guide, £10.00 at SNU.", lux: 20, coverBg: "linear-gradient(135deg,#3c096c,#ff00ff)", glyph: "🕯️" },
+  { id: "res-crystal-1", title: "Amethyst Rough 'n' Tumble Crystal Pack", category: "Crystals", source: "The Psychic Tree", sourceUrl: "https://www.thepsychictree.co.uk/", detail: "One rough, one polished amethyst in organza bag with guide, £3.99.", lux: 8, coverBg: "linear-gradient(135deg,#5a189a,#c77dff)", glyph: "🔮" },
+  { id: "res-crystal-2", title: "Rose Aura Quartz Energy Point", category: "Crystals", source: "The Psychic Tree", sourceUrl: "https://www.thepsychictree.co.uk/", detail: "Polished point for desk or altar shelf, from £8.49.", lux: 17, coverBg: "linear-gradient(135deg,#590d22,#ff8fab)", glyph: "💎" },
+  { id: "res-jewel-1", title: "Amethyst Angel Wing Pendant with Chain", category: "Jewellery", source: "The Psychic Tree", sourceUrl: "https://www.thepsychictree.co.uk/", detail: "Carved wing pendant on chain, £8.49.", lux: 17, coverBg: "linear-gradient(135deg,#10002b,#9d4edd)", glyph: "🪽" },
+  { id: "res-jewel-2", title: "Amethyst Evil Eye Charm Bracelet", category: "Jewellery", source: "The Psychic Tree", sourceUrl: "https://www.thepsychictree.co.uk/", detail: "Beaded charm bracelet, £6.99.", lux: 14, coverBg: "linear-gradient(135deg,#003566,#00ffff)", glyph: "🧿" },
+  { id: "res-cd-1", title: "Meditations for Breaking the Habit — 2 CD Set", category: "CDs", source: "HolisticTree (Hay House)", sourceUrl: "https://holistictree.co.uk/products/meditations-for-breaking-the-habit-of-being-yourself", detail: "Two guided meditation CDs, four-week companion, £16.95.", lux: 34, coverBg: "linear-gradient(135deg,#004b23,#00ff66)", glyph: "💿" },
+  { id: "res-cd-2", title: "Meet Your Guardian Angel — Guided Meditation CD", category: "CDs", source: "MJ Dobson", sourceUrl: "https://mjdobson.co.uk/shop/guardian-angels-meditation-free-postage/", detail: "30-minute guided meditation on audio CD, £14.95.", lux: 30, coverBg: "linear-gradient(135deg,#7f4f24,#ffd60a)", glyph: "🎧" },
+  { id: "res-incense-1", title: "Satya Nag Champa Incense Sticks 100g", category: "Incense", source: "Sacred Essence", sourceUrl: "https://www.sacredessence.co.uk/sale/satya-incense-m51?page=3", detail: "Original classic Nag Champa, 100g box, £7.48.", lux: 15, coverBg: "linear-gradient(135deg,#370617,#faa307)", glyph: "🪔" },
+  { id: "res-incense-2", title: "Satya Frankincense Incense Sticks 15g", category: "Incense", source: "Sacred Essence", sourceUrl: "https://www.sacredessence.co.uk/sale/satya-incense-m51?page=3", detail: "Frankincense sticks for quiet reflection, £1.25.", lux: 3, coverBg: "linear-gradient(135deg,#212529,#adb5bd)", glyph: "🌫️" },
+  { id: "res-oil-1", title: "Bergamot Essential Oil 10ml", category: "Oils", source: "The Psychic Tree", sourceUrl: "https://www.thepsychictree.co.uk/", detail: "Single-note diffuser oil, £4.49. Fragrance only.", lux: 9, coverBg: "linear-gradient(135deg,#386641,#a7c957)", glyph: "🍋" },
+  { id: "res-oil-2", title: "Sandalwood Essential Oil 10ml", category: "Oils", source: "The Psychic Tree", sourceUrl: "https://www.thepsychictree.co.uk/", detail: "Warm wood diffuser oil, £8.49. Fragrance only.", lux: 17, coverBg: "linear-gradient(135deg,#582f0e,#dda15e)", glyph: "🪵" },
+];
+const RESOURCE_CATS = ["All", "Books", "Crystals", "Jewellery", "CDs", "Incense", "Oils"];
+const SHOP_ITEMS: { id: string; title: string; lux: number }[] = [...BOOKS, ...RESOURCES];
 
 const EPISODES: Episode[] = [
   { id: "ep14", num: "14", title: "Kozyrev's Mirrors & Telepathic Armor", date: "1994-10-31", duration: "1:23", audio: "/audio/psychic-friends/ep14.mp3", durationSec: 83, tags: ["Remote Viewing", "Zine Companion"], summary: "We unpack Siberian aluminum cylinder experiments, Aldous Huxley's \"reducing valve\" theory, and why skepticism might be an evolutionary firewall against telepathic overload.", timestamps: ["00:00 Intro & Zine Dispatch", "08:40 The Reducing Valve Concept", "19:15 Kozyrev's Mirrors in Siberia", "34:10 Listener Q&A"], transcript: "\"If the conscious mind is really a filter designed for survival, then laughing off remote viewing might not be ignorance—it might be armor...\"", bookIds: ["b1"] },
@@ -56,7 +82,7 @@ const EVENTS: PEvent[] = [
 const BOOK_CATS = ["All", "Field Guides & Lore", "Decks & Divination", "Consciousness & Skepticism", "Back Issues / Zines"];
 const EP_TAGS = ["All", "Remote Viewing", "Alien Cults", "Biology & Psi", "Zine Companion"];
 const EVENT_STATUSES = ["All", "Upcoming", "Open Booths", "Room-Share", "Online Salon", "Archived"];
-type Tab = "all" | "bookshop" | "podcast" | "readings" | "events" | "institutes";
+type Tab = "all" | "bookshop" | "resources" | "podcast" | "readings" | "events" | "institutes";
 type Institute = { name: string; kind: string; accent: string; blurb: string; links: { label: string; url: string }[] };
 
 /* Institutes directory (Allen, 2027-01-01 additional links). Note kept
@@ -94,13 +120,14 @@ export default function PsychicFriends() {
   };
 
   const [bookCat, setBookCat] = useState("All");
+  const [resCat, setResCat] = useState("All");
   const [cart, setCart] = useState<Record<string, number>>({});
   const [cartOpen, setCartOpen] = useState(false);
   const cartCount = Object.values(cart).reduce((a, b) => a + b, 0);
-  const cartTotal = Object.entries(cart).reduce((sum, [id, qty]) => sum + (BOOKS.find((b) => b.id === id)?.lux ?? 0) * qty, 0);
+  const cartTotal = Object.entries(cart).reduce((sum, [id, qty]) => sum + (SHOP_ITEMS.find((b) => b.id === id)?.lux ?? 0) * qty, 0);
   const addToCart = (id: string) => {
     setCart((c) => ({ ...c, [id]: (c[id] ?? 0) + 1 }));
-    showToast(`Added "${BOOKS.find((b) => b.id === id)?.title}" to bag!`);
+    showToast(`Added "${SHOP_ITEMS.find((b) => b.id === id)?.title}" to bag!`);
   };
   const changeQty = (id: string, delta: number) =>
     setCart((c) => { const next = { ...c, [id]: (c[id] ?? 0) + delta }; if (next[id] <= 0) delete next[id]; return next; });
@@ -138,6 +165,7 @@ export default function PsychicFriends() {
   const [pending, setPending] = useState<PEvent[]>([]);
   const [eventFormOpen, setEventFormOpen] = useState(false);
 
+  const resources = useMemo(() => (resCat === "All" ? RESOURCES : RESOURCES.filter((r) => r.category === resCat)), [resCat]);
   const books = useMemo(() => (bookCat === "All" ? BOOKS : BOOKS.filter((b) => b.category === bookCat)), [bookCat]);
   const episodes = useMemo(() => (epTag === "All" ? EPISODES : EPISODES.filter((e) => e.tags.includes(epTag))), [epTag]);
   const readers = READERS.filter((r) => r.lane === lane);
@@ -162,12 +190,12 @@ export default function PsychicFriends() {
           </div>
           <h1 className="pf-title">PSYCHIC FRIENDS <span>DISPATCH</span></h1>
           <p className="pf-sub">&gt;&gt; Bookshop • Podcast Hub • Readings Desk • Convention &amp; Event Boards &lt;&lt;</p>
-          <p className="pf-counts">SECTOR-09 RABBIT HOLE · KOVA MEMBERS · SUBSCRIBERS: 00 · BOOKS: {BOOKS.length} ·
+          <p className="pf-counts">SECTOR-09 RABBIT HOLE · KOVA MEMBERS · SUBSCRIBERS: 00 · BOOKS: {BOOKS.length} · RESOURCES: {RESOURCES.length} ·
             EPISODES: {EPISODES.length} · READERS: {READERS.length} · EVENTS: {EVENTS.length} · INSTITUTES: {INSTITUTES.length}</p>
         </header>
 
         <nav className="pf-tabs" aria-label="Dispatch modules">
-          {([["all", "★ OVERVIEW / ALL"], ["bookshop", "📚 BOOKSHOP"], ["podcast", "🎙️ PODCAST HUB"], ["readings", "🔮 READINGS DESK"], ["events", "🎪 EVENT BOARDS"], ["institutes", "🏛️ INSTITUTES"]] as [Tab, string][]).map(([t, label]) => (
+          {([["all", "★ OVERVIEW / ALL"], ["bookshop", "📚 BOOKSHOP"], ["resources", "✨ RESOURCES"], ["podcast", "🎙️ PODCAST HUB"], ["readings", "🔮 READINGS DESK"], ["events", "🎪 EVENT BOARDS"], ["institutes", "🏛️ INSTITUTES"]] as [Tab, string][]).map(([t, label]) => (
             <button key={t} type="button" aria-pressed={tab === t}
               className={`pf-btn pf-tab ${tab === t ? "pf-tab-active" : ""}`} onClick={() => setTab(t)}>{label}</button>
           ))}
@@ -203,7 +231,45 @@ export default function PsychicFriends() {
                   <div className="pf-card-foot">
                     <button type="button" className="pf-jump" onClick={() => jumpToEpisode(book.episodeId)}>
                       ↳ Referenced in Ep. #{book.episodeNum} (Jump!)</button>
-                    <button type="button" className="pf-btn pf-btn-cyan pf-btn-wide" onClick={() => addToCart(book.id)}>+ ADD TO BAG</button>
+                    <button type="button" className="pf-btn pf-btn-cyan pf-btn-wide" onClick={() => addToCart(book.id)}>+ ADD TO CART</button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {show("resources") && (
+          <section className="pf-module pf-bevel-gold" aria-label="Psychic resources shelf">
+            <div className="pf-module-head pf-head-gold">
+              <div><h2 className="pf-h2 pf-glow-gold">✨ RESOURCE SHELF</h2>
+                <p>Books, crystals, jewellery, CDs, incense &amp; oils — the Arthur Findlay College
+                  shop categories. AFC sells in-store and routes online orders to the SNU shop;
+                  these are real listings from SNU and reputable UK spiritual shops, desk confirms
+                  stock before sale. Objects for ritual, reflection &amp; gift — no health claims. 20+.</p></div>
+              <span className="pf-badge pf-badge-magenta pf-blink">NEW!</span>
+            </div>
+            <div className="pf-filters">
+              {RESOURCE_CATS.map((c) => (
+                <button key={c} type="button" aria-pressed={resCat === c}
+                  className={`pf-btn pf-filter pf-filter-gold ${resCat === c ? "pf-filter-active-gold" : ""}`}
+                  onClick={() => setResCat(c)}>{c}</button>
+              ))}
+            </div>
+            <div className="pf-grid pf-grid-3">
+              {resources.map((item) => (
+                <article key={item.id} className="pf-card pf-inset">
+                  <div className="pf-cover" style={{ background: item.coverBg }}>
+                    <span className="pf-glyph">{item.glyph}</span>
+                    <span className="pf-format">{item.category.toUpperCase()}</span>
+                  </div>
+                  <div className="pf-card-row"><h3>{item.title}</h3><span className="pf-price">{item.lux} lux</span></div>
+                  <p className="pf-author">{item.detail}</p>
+                  <span className="pf-chip pf-chip-gold">{item.category}</span>
+                  <div className="pf-card-foot">
+                    <a className="pf-jump" href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
+                      ↳ Source: {item.source} ↗</a>
+                    <button type="button" className="pf-btn pf-btn-gold pf-btn-wide" onClick={() => addToCart(item.id)}>+ ADD TO CART</button>
                   </div>
                 </article>
               ))}
@@ -433,9 +499,9 @@ export default function PsychicFriends() {
             <div className="pf-modal-head pf-head-cyan"><h3>🛒 YOUR SHOPPING BAG</h3>
               <button type="button" className="pf-btn pf-btn-magenta" onClick={() => setCartOpen(false)}>X</button></div>
             <div className="pf-modal-body">
-              {cartCount === 0 ? <p className="pf-empty">Your bag is empty! Add a book or zine.</p> :
+              {cartCount === 0 ? <p className="pf-empty">Your bag is empty! Add a book, crystal, CD or incense.</p> :
                 Object.entries(cart).map(([id, qty]) => {
-                  const item = BOOKS.find((b) => b.id === id)!;
+                  const item = SHOP_ITEMS.find((b) => b.id === id)!;
                   return (
                     <div key={id} className="pf-cart-row">
                       <div><div className="pf-cart-title">{item.title}</div>
