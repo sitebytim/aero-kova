@@ -55,6 +55,7 @@ export default function ZineArchive() {
   const [toast, setToast] = useState("");
   const [queue, setQueue] = useState<string[]>([]);
   const [expanded, setExpanded] = useState(false);
+  const [psiOpen, setPsiOpen] = useState(false);
   const [signals, setSignals] = useState<{ handle: string; msg: string; time: string }[]>([]);
   const [playing, setPlaying] = useState(false);
   const [preset, setPreset] = useState(0);
@@ -275,6 +276,52 @@ export default function ZineArchive() {
 
         {tab === "dispatches" && (
           <div role="tabpanel" id="zine-panel-dispatches" aria-labelledby="zine-tab-dispatches">
+            <article className="z-card z-card-t" style={{ marginBottom: "1rem" }}>
+              <div>
+                <div className="z-meta"><span className="z-tag z-tag-t">FOUNDER&rsquo;S NOTE · 2027-01-02</span><span>THOUGHTS, NOT DOCTRINE</span></div>
+                <h2>Bred to Fail at Flight</h2>
+                <p>A lot of advanced study and development looks like fiction to minds not well
+                  labored in the field. The pyramids and African architecture are so advanced
+                  people would rather believe aliens made them than accept the results of hard
+                  work and mental effort over long, laborious spans of time.</p>
+                {psiOpen && <>
+                  <p>Martial artists control their organs in ways an undisciplined and
+                    underdeveloped body simply cannot. Sleight of hand — a highly developed
+                    skill of hand-eye coordination — is sold as entertainment. Pop culture
+                    over-exaggerates what is typically possible in both martial arts and psi.
+                    Nobody is blasting ki waves as an offensive beam projectile, but the heat
+                    from the speed and friction of a high-speed jab your eyes can&rsquo;t track
+                    may still cut your face if it barely misses you.</p>
+                  <p>I think psychic phenomenon is an aspect of the human synapses that is
+                    either highly understood to the point of being downplayed systematically
+                    for predatory reasons, or our science isn&rsquo;t equipped to reconcile the
+                    nature of psi with the scope of its parameters for verification. With
+                    psychics, I think people do channel, but it is more like a tuning
+                    frequency that sends you information you may not understand what to do
+                    with — because disciplining the mind is difficult, and the subconscious
+                    is being impressed upon by a world of information on a daily basis.</p>
+                  <p>There could be people better at psi at such a level governance finds it
+                    threatening and unruly. There are so many people in the world, they may
+                    have studied the mind long enough to cultivate a stock of humans for the
+                    greater population that is effectively inept at psi — like how chickens
+                    were bred to fail at flight. This could have happened so long ago it is
+                    practically legend to the people who inherited the power from the
+                    original masters.</p>
+                  <p>It is not out of the realm of possibility that psychics were either too
+                    sensitive to inhumane acts of war, easily coerced, or simply unwilling to
+                    fight, and were mostly hunted out of existence. Or maybe civilization
+                    doesn&rsquo;t foster the needs of an effective psychic. These are my
+                    thoughts, stored for worldbuilding — speculation, not established fact.
+                    I should be writing my novel.</p>
+                  <p>— Allen, founder</p>
+                </>}
+              </div>
+              <div className="z-meta"><span>LINE 04 // FOUNDER DISPATCH</span>
+                <button type="button" className="z-btn" aria-expanded={psiOpen}
+                  onClick={() => { setPsiOpen(!psiOpen); click(psiOpen ? 560 : 740); }}>
+                  {psiOpen ? "COLLAPSE NOTE −" : "READ THE NOTE +"}
+                </button></div>
+            </article>
             <div className="z-grid z-grid-2">
               <article className="z-card z-card-a">
                 <div>
