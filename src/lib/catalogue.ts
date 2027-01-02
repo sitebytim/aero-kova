@@ -2468,6 +2468,72 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     "images": [{ "src": "/catalogue/gucci-mask-frame-sunglasses-1.webp", "alt": "Gucci Mask Frame Sunglasses" }],
     "imageAlt": "Gucci Mask Frame Sunglasses",
     "sortOrder": 114
+  },
+  {
+    "slug": "wasteland-snow-bud",
+    "name": "Wasteland Snow Bud 荒山雪芽",
+    "category": "Teahouse Tea",
+    "subcategory": "Jasmine Tea",
+    "baubles": null,
+    "detail": "Jasmine flowers and green tea, scented eight times in the traditional Fujian craft, in an embossed green gift tin. A small luxury from the tea house, presented as a gift — not a grocery. Preorder coming soon at the Kova shop; ships after import and labelling are complete.",
+    "specs": [
+      "Jasmine-scented green tea, eight scentings （八窨）",
+      "50g embossed gift tin",
+      "Preorder ¥6,980 tax included, shipping included — coming soon",
+      "Shop: aero-kova.stores.jp"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [
+      { "src": "/catalogue/wasteland-snow-bud-1.webp", "alt": "Wasteland Snow Bud jasmine tea gift tin" },
+      { "src": "/catalogue/wasteland-snow-bud-2.webp", "alt": "Wasteland Snow Bud tin with loose leaf" }
+    ],
+    "imageAlt": "Wasteland Snow Bud jasmine tea gift tin",
+    "sortOrder": 115
+  },
+  {
+    "slug": "floral-souchong",
+    "name": "Floral Souchong 野生红茶",
+    "category": "Teahouse Tea",
+    "subcategory": "Black Tea",
+    "baubles": null,
+    "detail": "A black tea from the Lapsang Souchong series, sweet and fragrant, in red single-serve sachets gathered in a gift box. Coming soon at the Kova shop; ships after import and labelling are complete.",
+    "specs": [
+      "Lapsang Souchong series black tea",
+      "30 sachets, 150g gift box",
+      "Coming soon — price to confirm",
+      "Shop: aero-kova.stores.jp"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [
+      { "src": "/catalogue/floral-souchong-1.webp", "alt": "Floral Souchong red tea sachet" },
+      { "src": "/catalogue/floral-souchong-2.webp", "alt": "Floral Souchong sachets in gift box" }
+    ],
+    "imageAlt": "Floral Souchong red tea sachet",
+    "sortOrder": 116
+  },
+  {
+    "slug": "wukongbai-shou-mei",
+    "name": "Wukongbai Shou Mei 悟空白寿眉",
+    "category": "Teahouse Tea",
+    "subcategory": "White Tea",
+    "baubles": null,
+    "detail": "Shou Mei white tea, 2024, in a black and gold gift box with gift bag — the Monkey King mark, presented as a gift. Coming soon at the Kova shop; ships after import and labelling are complete.",
+    "specs": [
+      "Shou Mei white tea, 2024",
+      "50g gift box with gift bag",
+      "Coming soon — price to confirm",
+      "Shop: aero-kova.stores.jp"
+    ],
+    "variants": [],
+    "status": "held",
+    "images": [
+      { "src": "/catalogue/wukongbai-shou-mei-1.webp", "alt": "Wukongbai Shou Mei white tea gift box" },
+      { "src": "/catalogue/wukongbai-shou-mei-2.webp", "alt": "Wukongbai Shou Mei gift box and bag with loose leaf" }
+    ],
+    "imageAlt": "Wukongbai Shou Mei white tea gift box",
+    "sortOrder": 117
   }
 ];
 
