@@ -174,16 +174,20 @@ background-image:radial-gradient(rgba(30,28,26,.03) 1px,transparent 0);backgroun
 .yt-tea{display:grid;gap:2.5rem;align-items:center;margin-bottom:6rem}
 .yt-tea:last-child{margin-bottom:0}
 @media(min-width:1024px){.yt-tea{grid-template-columns:1fr 1fr;gap:4rem}.yt-tea.rev .yt-frame{order:2}}
-.yt-frame{position:relative;border-radius:1rem;border:1px solid var(--hairline);overflow:hidden;box-shadow:0 1px 3px rgba(30,28,26,.06)}
+.yt-frame{position:relative;border-radius:1rem;border:1px solid var(--hairline);overflow:hidden;box-shadow:0 1px 3px rgba(30,28,26,.06);display:grid;grid-template-columns:minmax(0,1fr) 4.25rem}
+@media(min-width:640px){.yt-frame{grid-template-columns:minmax(0,1fr) 5rem}}
 .yt-art-snowbud{background:radial-gradient(ellipse at 50% 15%,rgba(255,255,255,.85) 0%,transparent 60%),radial-gradient(ellipse at 80% 75%,rgba(74,93,82,.18) 0%,transparent 65%),linear-gradient(170deg,#EBF0EC 0%,#D8E2DC 48%,#C3CFC8 100%)}
 .yt-art-souchong{background:radial-gradient(ellipse at 70% 25%,rgba(140,90,50,.30) 0%,transparent 55%),radial-gradient(ellipse at 20% 85%,rgba(74,93,82,.22) 0%,transparent 60%),linear-gradient(145deg,#2D241E 0%,#3F2E23 52%,#593D2A 100%)}
 .yt-art-wukongbai{background:radial-gradient(ellipse at 30% 20%,rgba(168,139,93,.22) 0%,transparent 60%),radial-gradient(ellipse at 80% 80%,rgba(140,90,50,.18) 0%,transparent 65%),linear-gradient(160deg,#EFEAE1 0%,#E3D9C9 50%,#D6C7B2 100%)}
-.yt-frame img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
-@media(min-width:640px){.yt-frame img{aspect-ratio:5/4}}
-@media(min-width:1024px){.yt-frame img{aspect-ratio:4/5}}
-.yt-frame .yt-vertical{position:absolute;top:1.6rem;right:1.6rem;font-family:"Noto Serif SC",serif;font-size:1.7rem;font-weight:300;letter-spacing:.35em;color:rgba(248,245,240,.95);text-shadow:0 1px 10px rgba(30,28,26,.55)}
-.yt-frame .lot{position:absolute;top:1.6rem;left:1.6rem;font-size:10px;text-transform:uppercase;letter-spacing:.25em;color:rgba(248,245,240,.95);text-shadow:0 1px 8px rgba(30,28,26,.6)}
-.yt-frame .seal2{position:absolute;bottom:1.4rem;right:1.4rem;width:2rem;height:2rem;border-radius:2px;border:1px solid rgba(248,245,240,.85);display:flex;align-items:center;justify-content:center;font-family:"Noto Serif SC",serif;color:#F8F5F0;text-shadow:0 1px 6px rgba(30,28,26,.5)}
+.yt-photo{display:flex;align-items:center;justify-content:center;padding:1rem;min-width:0}
+@media(min-width:640px){.yt-photo{padding:1.5rem}}
+.yt-photo img{width:100%;height:100%;max-height:34rem;aspect-ratio:4/5;object-fit:contain;display:block;border-radius:.5rem}
+@media(min-width:640px) and (max-width:1023px){.yt-photo img{aspect-ratio:5/4}}
+.yt-rail{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:1rem;padding:1.2rem .5rem;background:rgba(248,245,240,.62);border-left:1px solid var(--hairline)}
+.yt-frame .yt-vertical{font-family:"Noto Serif SC",serif;font-size:1.45rem;font-weight:300;letter-spacing:.35em;color:var(--ink)}
+@media(min-width:640px){.yt-frame .yt-vertical{font-size:1.7rem}}
+.yt-frame .lot{writing-mode:vertical-rl;font-size:10px;text-transform:uppercase;letter-spacing:.25em;color:var(--ink-muted);white-space:nowrap}
+.yt-frame .seal2{flex:none;width:2rem;height:2rem;border-radius:2px;border:1px solid rgba(140,90,50,.75);display:flex;align-items:center;justify-content:center;font-family:"Noto Serif SC",serif;color:var(--amber)}
 .yt-tea h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(2.1rem,4.5vw,3rem);font-weight:300;margin:.5rem 0 0}
 .yt-tea .cn{font-family:"Noto Serif SC",serif;color:var(--jade);letter-spacing:.25em;margin-top:.4rem}
 .yt-tea .desc{font-weight:300;line-height:1.8;color:var(--ink-muted);margin:1.4rem 0 0}
@@ -466,10 +470,14 @@ export default function TeaExperience() {
           {TEAS.map((tea, index) => (
             <article key={tea.id} className={index % 2 === 1 ? "yt-tea rev" : "yt-tea"}>
               <div className={`yt-frame ${tea.artClass}`}>
-                <img src={assetPath(tea.image)} alt={tea.imageAlt} loading="lazy" />
-                <span className="lot">Lot 0{index + 1} · {tea.format}</span>
-                <span className="yt-vertical" aria-hidden="true">{tea.cn}</span>
-                <span className="seal2" aria-hidden="true">{tea.seal}</span>
+                <div className="yt-photo">
+                  <img src={assetPath(tea.image)} alt={tea.imageAlt} loading="lazy" />
+                </div>
+                <div className="yt-rail">
+                  <span className="lot">Lot 0{index + 1}</span>
+                  <span className="yt-vertical" aria-hidden="true">{tea.cn}</span>
+                  <span className="seal2" aria-hidden="true">{tea.seal}</span>
+                </div>
               </div>
               <div>
                 <p className="yt-eyebrow">{tea.type}</p>
