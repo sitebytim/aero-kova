@@ -18,7 +18,7 @@ test("full public catalogue counts and category coverage", () => {
   assert.deepEqual(CATALOGUE_SEED.filter((i) => i.category === "Urban Merch").map((i) => i.name), ["Ring & Gem Mug", "Ring & Gem Long Glass Cup", "Ring & Gem Keychain"]);
   assert.deepEqual(CATALOGUE_SEED.filter((i) => i.category === "Louis Vuitton").map((i) => i.baubles), [5, 5, 16, 17, 18, 18, 22, 29, 34, 41, 43]);
   assert.equal(bySlug.get("ponam-35sv")?.baubles, 12000);
-  assert.equal(bySlug.get("teahouse-tea")?.status, "held");
+  assert.equal(bySlug.get("wasteland-snow-bud")?.status, "held");
   assert.deepEqual([...APPLE_SUBFILTERS], ["All", "iPhone", "iPad", "Mac", "AirPods", "Watch", "Pencil", "Home"]);
   for (const subfilter of APPLE_SUBFILTERS.slice(1)) {
     assert.equal(
