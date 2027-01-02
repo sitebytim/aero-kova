@@ -9,7 +9,8 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-const ARTICLES = [
+const ARTICLES: { tag: string; title: string; body: string; href?: string; source?: string }[] = [
+  { tag: "DECLASSIFIED · PARAPSYCHOLOGY", title: "Science of the Anomalous, or Search for the Soul?", body: "New dispatch: psychologist James E. Alcock's 1987 Behavioral and Brain Sciences critique, filed in the CIA's Stargate-era records and approved for release in 2000. His verdict after a century of formal inquiry: parapsychology had produced no single reliable demonstration of psi — and looked less like anomaly-hunting than a search for a nonmaterial soul. The weirdest part is not the claim. It is that the spies kept the receipts. Verdict: pseudoscience, honestly flagged — read the primary source and judge.", href: "https://www.cia.gov/readingroom/docs/CIA-RDP96-00789R002200120001-4.pdf", source: "CIA Reading Room · CIA-RDP96-00789R002200120001-4 ↗" },
   { tag: "QUANTUM", title: "Entanglement Is Not a Telephone", body: "Two particles, one shared state, zero faster-than-light messages. Bell tests keep ruling out local hidden variables — the universe is weirder than Einstein wanted, but relativity still holds the phone lines." },
   { tag: "ASTROPHYSICS", title: "Black Holes Evaporate (Slowly)", body: "Hawking radiation means a stellar black hole takes around 10^67 years to evaporate. The information paradox — what happens to what fell in — is still an open fight among physicists." },
   { tag: "EXTREMOPHILES", title: "Tardigrades Survived Open Space", body: "Water bears endured vacuum, cosmic radiation and near-absolute-zero in orbit experiments, then revived. Cryptobiosis: they dry into a glass-like tun and wait out the apocalypse." },
@@ -38,6 +39,7 @@ export default function WeirdWorldPage() {
               <p className="ww-tag">★ {a.tag} ★</p>
               <h2>{a.title}</h2>
               <p>{a.body}</p>
+              {a.href ? <p><a href={a.href} target="_blank" rel="noreferrer">{a.source}</a></p> : null}
             </article>
           ))}
         </div>
