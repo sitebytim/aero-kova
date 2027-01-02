@@ -2374,28 +2374,6 @@ export const CATALOGUE_SEED: CatalogueItem[] = [
     "sortOrder": 110
   },
   {
-    "slug": "teahouse-tea",
-    "name": "Teahouse Tea",
-    "category": "Teahouse Tea",
-    "baubles": null,
-    "detail": "A luxurious bespoke gift, sourced in the centuries-old tradition of fine Chinese tea. Customer price includes shipping, OpenLogi actual logistics and the Kova 3.0% fee; Kova buys inventory, seller ships only to Kova and is paid directly before shipping. Not yet for sale pending product, labelling and import details.",
-    "specs": [
-      "Shipping + OpenLogi actual + Kova 3.0% fee included in customer price",
-      "Seller may accept or decline each inventory order",
-      "Temporary sales site: aero-kova.stores.jp"
-    ],
-    "variants": [],
-    "status": "held",
-    "images": [
-      {
-        "src": "/catalogue/teahouse-tea-leaves.webp",
-        "alt": "Loose white tea leaves in hand"
-      }
-    ],
-    "imageAlt": "Teahouse Tea",
-    "sortOrder": 111
-  },
-  {
     "slug": "apple-studio-display",
     "name": "Apple Studio Display",
     "category": "Tech",
