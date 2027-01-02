@@ -212,7 +212,10 @@ export function Catalogue({ items }: { items: PublicCatalogueItem[] }) {
             )}
             <h2>{selected.name}</h2>
             <p className="gold">{baubleLabel(selected)}</p>
-            <button type="button" className="pill pill--gold" onClick={()=>toggleWish(selected.slug)}>{wishlist.includes(selected.slug)?"♥ On your wishlist":"♡ Add to wishlist"}</button>
+            <div className="hero-actions">
+              <a className="pill pill--gold" href="https://aero-kova.stores.jp/" target="_blank" rel="noreferrer">Buy baubles ↗</a>
+              <button type="button" className="pill" onClick={()=>toggleWish(selected.slug)}>{wishlist.includes(selected.slug)?"♥ On your wishlist":"♡ Add to wishlist"}</button>
+            </div>
             <p className="muted">Reactions and comments open with the live member rooms — saved for March release or domain launch. Wishlist hearts stay on this device in the static preview.</p>
             <p>{selected.detail}</p>
             {selected.specs.length > 0 && (
